@@ -1,0 +1,41 @@
+section{padding:128px;background:#0C090B;color:#F7F0F1;font-family:'Noto Sans KR',Arial,sans-serif;font-size:30px;line-height:1.45;display:flex;flex-direction:column}
+section.light{background:#F5EEEF;color:#1A1215}
+h1,h2,h3{font-family:'Black Han Sans','Noto Sans KR',Arial,sans-serif;font-weight:400;margin:0;line-height:1.08}
+h1{font-size:132px}
+h2{font-size:80px;margin-bottom:24px}
+h3{font-size:40px;margin-bottom:14px;color:#F2C14E}
+.light h3{color:#B3192A}
+p{margin:0;font-size:30px}
+.eyebrow{font-size:28px;font-weight:700;color:#E3263A;margin-bottom:14px}
+.lede{font-size:34px;color:#CDB9BE}
+.light .lede{color:#5A474C}
+.gold{color:#F2C14E}
+.red{color:#E3263A}
+.mut{color:#CDB9BE}
+.light .mut{color:#5A474C}
+.cols{display:flex;gap:56px;flex:1}
+.col{flex:1;display:flex;flex-direction:column}
+.card{background:#1B1317;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:10px}
+.light .card{background:#FBF7F8;border:3px solid #E7D7DB}
+.card p{font-size:28px}
+ol,ul{margin:0;padding-left:44px;font-size:30px}
+li{margin-bottom:14px}
+.tag{display:inline-block;background:#2A1C22;color:#F7F0F1;border-radius:14px;padding:6px 18px;font-size:26px;margin:0 10px 10px 0}
+.light .tag{background:#E3263A;color:#FBF7F8}
+.q{font-size:32px;font-weight:700;color:#F7F0F1;border-left:8px solid #E3263A;padding-left:24px}
+table{border-collapse:collapse;width:100%;font-size:26px}
+th{background:#1A1215;color:#F2C14E;text-align:left;padding:14px 18px;font-weight:700}
+td{padding:12px 18px;border-bottom:2px solid #E7D7DB;color:#1A1215}
+.lesson .lhead{margin-bottom:36px}
+.lesson h2{font-size:96px;margin-bottom:10px}
+.lesson .num{position:absolute;right:128px;top:96px;width:400px;text-align:right;font-family:'Black Han Sans',Arial,sans-serif;font-size:220px;line-height:1;color:#2A1C22}
+.zone{flex:1;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px}
+.zone p{font-size:28px}
+.step{flex:1;background:#FBF7F8;border:3px solid #E7D7DB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.step .min{font-family:'Black Han Sans',Arial,sans-serif;font-size:64px;color:#E3263A;line-height:1}
+.step p{font-size:26px}
+.cover h1{color:#F7F0F1}
+.cover .accent{color:#F2C14E}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#CDB9BE}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.lesson .lcols{animation:rise .6s ease-out .15s both}
