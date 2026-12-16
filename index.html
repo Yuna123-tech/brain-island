@@ -146,6 +146,12 @@ th{color:var(--mut);font-size:14px;font-weight:700}
 .tok i{width:14px;height:14px;border-radius:50%}
 .tok .row{grid-column:1/-1;gap:6px}
 .tok button{min-height:36px;padding:4px 10px;font-size:14px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:720px}
+.mc{aspect-ratio:4/3;border-radius:14px;background:#2a1c22;border:3px solid #40272f;font-family:"Black Han Sans";font-size:clamp(22px,4vw,40px);color:var(--mut)}
+.mc.up{background:var(--ink);color:#0c090b}.mc.done{opacity:.75;border-width:5px}
+.zone input,.zone select{width:100%}
+.zone .ncards{gap:6px}.zone .ncard{flex:none}
+@media(max-width:600px){.zone .ncard{width:50px!important;height:66px!important;font-size:34px!important}}
 </style>
 <div class="toast" id="toast"></div>
 
@@ -181,6 +187,9 @@ g4:`<svg viewBox="0 0 64 64"><rect x="10" y="50" width="44" height="8" rx="3" fi
 g5:`<svg viewBox="0 0 64 64"><path d="M32 8v48M14 56h36M10 20h44" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M10 20l-7 16h14zM54 20l-7 16h14z" fill="#3ee0b5"/></svg>`,
 g6:`<svg viewBox="0 0 64 64"><rect x="30" y="8" width="4" height="48" fill="#5a3a42"/><rect x="10" y="48" width="44" height="9" rx="3" fill="#ff4d6d"/><rect x="16" y="38" width="32" height="9" rx="3" fill="#ffd23f"/><rect x="22" y="28" width="20" height="9" rx="3" fill="#3ee0b5"/></svg>`,
 g7:`<svg viewBox="0 0 64 64"><rect x="6" y="14" width="24" height="36" rx="6" fill="#4cc9f0"/><rect x="34" y="14" width="24" height="36" rx="6" fill="#ff4d6d"/><text x="18" y="40" font-size="20" font-weight="900" fill="#0f0b22" text-anchor="middle">A</text><text x="46" y="40" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">B</text></svg>`,
+g8:`<svg viewBox="0 0 64 64"><rect x="6" y="10" width="22" height="30" rx="4" fill="#4cc9f0"/><rect x="36" y="10" width="22" height="30" rx="4" fill="#4cc9f0"/><text x="17" y="31" font-size="12" font-weight="900" fill="#0c090b" text-anchor="middle">1/2</text><text x="47" y="31" font-size="12" font-weight="900" fill="#0c090b" text-anchor="middle">0.5</text><path d="M14 50q18 12 36 0" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+g9:`<svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="36" rx="6" fill="#9a7d85"/><rect x="10" y="20" width="44" height="10" fill="#5a3a42"/><circle cx="32" cy="42" r="7" fill="#f2c14e"/><circle cx="20" cy="10" r="6" fill="#f2c14e"/><circle cx="44" cy="10" r="6" fill="#f2c14e"/></svg>`,
+g10:`<svg viewBox="0 0 64 64"><g fill="#f7f0f1">${[10,32,54].map(x=>[10,32,54].map(y=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')).join('')}</g><rect x="12" y="12" width="18" height="18" fill="#e3263a"/><path d="M10 10h22v22H10zM32 10h22" stroke="#f2c14e" stroke-width="4" fill="none"/></svg>`,
 final:`<svg viewBox="0 0 64 64"><path d="M16 10h32v10a16 16 0 0 1-32 0z" fill="#ffd23f"/><rect x="28" y="34" width="8" height="12" fill="#ffd23f"/><rect x="18" y="46" width="28" height="8" rx="3" fill="#ff9f43"/><path d="M16 14H8a8 8 0 0 0 8 10M48 14h8a8 8 0 0 1-8 10" stroke="#ffd23f" stroke-width="4" fill="none"/></svg>`
 };
 const GM=[
@@ -198,10 +207,17 @@ const GM=[
  r:['왼쪽 기둥의 원판을 모두 오른쪽 기둥으로 옮깁니다.','한 번에 한 장, 맨 위의 원판만 옮길 수 있습니다.','큰 원판을 작은 원판 위에 올릴 수 없습니다.','최소 이동 횟수로 성공하면 피스 3개, 그냥 성공하면 피스 1개입니다.']},
 {id:'g7',no:7,t:'소수의 선택',s:'적은 쪽을 고른 모둠이 이긴다',subj:['사회 · 다수결과 소수 의견','국어 · 근거를 들어 말하기'],
  r:['두 가지 선택지가 나옵니다.','각 모둠은 몰래 A 또는 B를 고릅니다.','공개했을 때 더 적은 모둠이 고른 쪽이 이깁니다. 같으면 아무도 얻지 못합니다.','다른 모둠의 생각을 예측하는 것이 핵심입니다.']},
+{id:'g8',no:'A',t:'기억의 방',s:'같은 값을 가진 카드 짝을 찾아라',subj:['수학 · 분수와 소수','수학 · 곱셈구구'],
+ r:['카드 16장이 뒤집혀 있어요. 모둠이 돌아가며 두 장을 뒤집어요.','값이 같은 두 장(예: 1/2과 0.5)을 찾으면 피스 1개를 얻고 한 번 더!','다르면 카드는 다시 덮이고 다음 모둠 차례예요.','어느 카드가 어디 있었는지 기억하는 것이 전략이에요.']},
+{id:'g9',no:'B',t:'모두의 금고',s:'나눌까, 지킬까',subj:['사회 · 공동체와 공공의 이익','수학 · 나눗셈의 몫'],
+ r:['매 라운드 각 모둠은 몰래 피스 0~2개를 공동 금고에 넣어요.','금고에 모인 피스는 두 배가 되어 모든 모둠에게 똑같이 나눠져요(나머지는 사라져요).','많이 넣을수록 모두가 이득이지만, 안 넣고 받기만 하면 나만 더 이득일 수도 있어요.','3라운드 진행 후, 반 전체가 가장 많이 얻는 방법을 이야기해요.']},
+{id:'g10',no:'C',t:'선 긋기 땅따먹기',s:'마지막 선을 긋는 쪽이 땅을 차지한다',subj:['수학 · 도형과 측정(사각형)','수학 · 전략과 규칙 찾기'],
+ r:['두 모둠이 번갈아 점과 점 사이에 선을 하나씩 그어요.','네 변이 모두 닫힌 칸을 만들면 그 땅을 차지하고 한 번 더 그어요.','모든 칸이 채워지면 땅이 더 많은 모둠이 피스 3개!','상대에게 세 번째 변을 넘겨주지 않는 것이 핵심이에요.']},
 {id:'final',no:8,t:'최종 결전',s:'피스 순위 발표와 결승전',subj:['창체 · 공동체 활동','국어 · 소감 발표하기'],
  r:['피스 순위를 발표합니다.','상위 두 모둠이 네 자리 숫자 탐정으로 결승전을 치릅니다.','결승 승리 모둠은 피스 5개를 더 받습니다.','모든 모둠이 가장 기억에 남는 전략을 발표합니다.']}
 ];
-const head=g=>`<div class="ghead">${IC[g.id]}<div><div class="no">${g.no}차시 · ${g.no<8?'메인 매치':'파이널'}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${g.subj.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
+const LB=g=>typeof g.no==='number'?`${g.no}차시 · ${g.no<8?'메인 매치':'파이널'}`:`추가 매치 ${g.no}`;
+const head=g=>`<div class="ghead">${IC[g.id]}<div><div class="no">${LB(g)}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${g.subj.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
 <div class="row" style="margin:-6px 0 12px"><a href="#map"><button>섬 지도 · 감옥 매치로</button></a></div><details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>게임 규칙 보기</summary><ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
 const gm=id=>GM.find(g=>g.id===id);
 
@@ -215,7 +231,7 @@ function home(){
  ${[[60,60,16],[120,30,9],[360,150,12],[90,130,10],[240,40,8]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) scale(${r/10})" d="M0-10l2.9 6 6.6.9-4.8 4.6 1.2 6.5L0 4.9l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#f2c14e"/>`).join('')}
  <text x="200" y="250" text-anchor="middle" fill="#c4adb3" font-size="14">피스를 모아 최후의 결전까지 살아남아라</text></svg></section>
 
- <section class="sec"><h2>차시별 게임</h2><div class="grid">${GM.map(g=>`<a class="card" href="#${g.id}">${IC[g.id]}<span class="no">${g.no}차시</span><h3>${g.t}</h3><span class="mut small">${g.s}</span><div>${g.subj.map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`).join('')}</div></section>
+ <section class="sec"><h2>차시별 게임</h2><div class="grid">${GM.map(g=>`<a class="card" href="#${g.id}">${IC[g.id]}<span class="no">${LB(g)}</span><h3>${g.t}</h3><span class="mut small">${g.s}</span><div>${g.subj.map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`).join('')}</div></section>
 
  <section class="sec" id="teams"><h2>모둠과 피스</h2>
  <div class="row pan" style="margin-bottom:12px"><label>모둠 수 <select id="tn">${[2,3,4,5,6,7,8].map(n=>`<option ${n===S.teams.length?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -255,7 +271,7 @@ const G2={nums:[],target:24,mode:'24',ops:'all',sol:'',show:false,solved:[],rewa
 function reach(nums,ops){const res=new Map();
  const rec=L=>{if(L.length===1){const x=L[0];if(!res.has(x.v))res.set(x.v,x.e);return}
   for(let i=0;i<L.length;i++)for(let j=0;j<L.length;j++){if(i===j)continue;const a=L[i],b=L[j],R=L.filter((_,k)=>k!==i&&k!==j),C=[];
-   if(i<j){C.push({v:a.v+b.v,e:`(${a.e}+${b.e})`});C.push({v:a.v*b.v,e:`${wrap(a)}×${wrap(b)}`})}
+   if(i<j){C.push({v:a.v+b.v,e:`(${a.e}+${b.e})`});if(ops!=='add')C.push({v:a.v*b.v,e:`${wrap(a)}×${wrap(b)}`})}
    if(a.v>=b.v)C.push({v:a.v-b.v,e:`(${a.e}−${b.e})`});
    if(ops==='all'&&b.v>0&&a.v%b.v===0)C.push({v:a.v/b.v,e:`${wrap(a)}÷${wrap(b)}`});
    C.forEach(c=>rec([...R,c]))}};
@@ -294,7 +310,7 @@ function g2(){if(!G2.nums.length)g2new();
 const G3={n:21,k:3,left:21,turn:0,mode:'team',p:[0,1],lvl:'easy',over:false,log:[],started:false};
 function g3(){
  const nm=j=>G3.mode==='cpu'&&j===1?'컴퓨터':tname(G3.p[j]);
- $('#view').innerHTML=head(gm('g3'))+`<div class="stage">${G3.prison&&G3.started?'<div class="msg bad">감옥 매치 — 지는 모둠은 유배지로!</div>':''}
+ $('#view').innerHTML=head(gm('g3'))+`<div class="stage">${G3.prison&&G3.started?'<div class="msg bad">감옥 매치 — 지는 모둠은 유배지로!</div>':''}${G3.exile&&G3.started?'<div class="msg ok">유배지 매치 — 이기는 모둠은 생활동 복귀!</div>':''}
  ${!G3.started?`<div class="row"><label>대결 <select id="g3m"><option value="team">모둠 vs 모둠</option><option value="cpu" ${G3.mode==='cpu'?'selected':''}>모둠 vs 컴퓨터</option></select></label>
  ${teamSel('g3a')} ${G3.mode==='team'?teamSel('g3b'):`<label>컴퓨터 <select id="g3v"><option value="easy">보통</option><option value="hard" ${G3.lvl==='hard'?'selected':''}>고수</option></select></label>`}
  <label>돌 <input id="g3n" type="number" min="7" max="40" value="${G3.n}" style="width:70px"></label>
@@ -425,10 +441,10 @@ window.A={
  g3start:()=>{const a=+$('#g3a').value,b=$('#g3b')?+$('#g3b').value:null;if(G3.mode==='team'&&a===b){toast('서로 다른 모둠을 고르세요');return}
   G3.p=[a,b];G3.n=Math.min(40,Math.max(7,+$('#g3n').value||21));G3.k=+$('#g3k').value;if($('#g3v'))G3.lvl=$('#g3v').value;
   G3.left=G3.n;G3.turn=0;G3.over=false;G3.log=[];G3.started=true;g3()},
- g3reset:()=>{G3.started=false;G3.prison=false;g3()},
+ g3reset:()=>{G3.started=false;G3.prison=false;G3.exile=false;g3()},
  g3take:(m,cpu)=>{if(G3.over||(G3.mode==='cpu'&&G3.turn===1&&!cpu))return;G3.left-=m;
   const who=G3.mode==='cpu'&&G3.turn===1?'컴퓨터':S.teams[G3.p[G3.turn]].name;G3.log.push(`${who} ${m}`);
-  if(G3.left<=0){G3.over=true;G3.win=1-G3.turn;const wi=G3.mode==='cpu'&&G3.win===1?null:G3.p[G3.win];if(G3.prison)jailEnd(G3.p[G3.win],G3.p[1-G3.win]);else if(wi!=null)award(wi,3,'마지막 돌')}else G3.turn=1-G3.turn;
+  if(G3.left<=0){G3.over=true;G3.win=1-G3.turn;const wi=G3.mode==='cpu'&&G3.win===1?null:G3.p[G3.win];if(G3.prison)jailEnd(G3.p[G3.win],G3.p[1-G3.win]);else if(G3.exile)exileEnd(G3.p[G3.win]);else if(wi!=null)award(wi,3,'마지막 돌')}else G3.turn=1-G3.turn;
   g3();g3cpu()},
  g4reset:()=>{g4new();g4()},
  g4reveal:()=>{const bids=S.teams.map((_,i)=>{const v=Math.floor(+($('#bd'+i).value)||0);return Math.max(0,Math.min(v,G4.coins[i]))});
@@ -465,16 +481,17 @@ function g2r(raw){g2();$('#g2in').value=raw;$('#g2in').focus()}
 
 /* ---------- 섬 지도 / 감옥 매치 / 유배지 ---------- */
 function jailEnd(w,l){S.teams[w].zone='life';S.teams[l].zone='exile';save();award(w,1,'감옥 매치 승리');setTimeout(()=>toast(`${S.teams[w].name} 생활동 복귀 · ${S.teams[l].name} 유배지행`),2300)}
-function map(){const T=S.teams.map((t,i)=>({...t,i})),J=T.filter(t=>zof(t)==='jail');
+function map(){const T=S.teams.map((t,i)=>({...t,i})),J=T.filter(t=>zof(t)==='jail'),X=T.filter(t=>zof(t)==='exile');
  const col=(k,d)=>`<div class="zone" style="border-top:8px solid ${ZC[k]}"><h2>${ZN[k]}</h2><p class="mut small" style="margin:0">${d}</p>${T.filter(t=>zof(t)===k).map(t=>`<div class="tok">${dot(t.i)}<b>${esc(t.name)}</b><span class="B">★${t.stars}</span><span class="row">${Object.keys(ZN).filter(x=>x!==k).map(x=>`<button onclick="A.zone(${t.i},'${x}')">${ZN[x]}로</button>`).join('')}</span></div>`).join('')||'<p class="mut">비어 있음</p>'}</div>`;
  $('#view').innerHTML=`<div class="ghead">${IC.final}<div><div class="no">매 차시 공통</div><h1>섬 지도</h1><div class="mut">메인 매치가 끝나면 섬의 운명이 갈린다</div></div></div>
- <div class="flow"><span>메인 매치</span><i>→</i><span>피스 하위 2모둠 감옥동</span><i>→</i><span>감옥 매치</span><i>→</i><span>진 모둠 유배지</span><i>→</i><span>부활 미션 성공 시 생활동</span></div>
+ <div class="flow"><span>메인 매치</span><i>→</i><span>피스 하위 2모둠 감옥동</span><i>→</i><span>감옥 매치</span><i>→</i><span>진 모둠 유배지</span><i>→</i><span>유배지 매치 또는 부활 미션</span><i>→</i><span>모든 층 맞춤 과제</span></div>
  <div class="zones">${col('life','안전한 곳. 메인 매치에 참여하고 결승에 나갈 수 있어요.')}${col('jail','감옥 매치를 치르는 곳. 이기면 생활동, 지면 유배지로.')}${col('exile','탈락이 아니에요! 메인 매치는 계속 참여하고, 부활 미션에 성공하면 돌아와요.')}</div>
  <div class="stage" style="margin-top:18px">
- <div class="row"><button class="hot" onclick="A.jailCall()">감옥 매치 소집 (생활동 피스 하위 2모둠)</button><a href="#exile"><button>유배지 부활 미션</button></a><button onclick="A.zoneReset()">모두 생활동으로</button></div>
+ <div class="row"><button class="hot" onclick="A.jailCall()">감옥 매치 소집 (생활동 피스 하위 2모둠)</button><a href="#tasks"><button class="gold">층별 맞춤 과제</button></a><a href="#exile"><button>유배지 부활 미션</button></a><button onclick="A.zoneReset()">모두 생활동으로</button></div>
  ${J.length>=2?`<div class="turn">감옥 매치: <span>${esc(J[0].name)}</span> vs <span>${esc(J[1].name)}</span></div>
  <div class="row"><button class="gold" onclick="A.jailGo('stone')">마지막 돌로 결투</button><button class="gold" onclick="A.jailGo('num')">숫자 탐정으로 결투</button></div>`:'<p class="mut">감옥동에 두 모둠이 모이면 결투 방식을 고를 수 있어요. 동점이면 선생님이 직접 옮겨 주세요.</p>'}
- <p class="mut small">감옥 매치 승리 모둠은 피스 1개를 받고 생활동으로 돌아갑니다.</p></div>`;
+ ${X.length>=2?`<div class="turn">유배지 매치: <span>${esc(X[0].name)}</span> vs <span>${esc(X[1].name)}</span></div><div class="row"><button class="mint" onclick="A.exileGo()">마지막 돌로 유배지 매치</button></div>`:''}
+ <p class="mut small">감옥 매치 승리 모둠은 피스 1개를 받고 생활동으로 돌아갑니다. 유배지에 두 모둠 이상 있으면 유배지 매치(이기면 복귀), 한 모둠이면 부활 미션으로 진행해요.</p></div>`;
 }
 const GX={team:'',nums:[],target:0,sol:'',msg:'',show:false};
 function gxnew(){for(let k=0;k<500;k++){const n=Array.from({length:4},()=>1+rnd(9)),m=reach(n,'b'),c=[...m.keys()].filter(v=>v>=10&&v<=40);if(c.length){GX.nums=n;GX.target=c[rnd(c.length)];GX.sol=clean(m.get(GX.target));break}}GX.msg='';GX.show=false}
@@ -506,6 +523,110 @@ Object.assign(A,{
   else{GX.msg=`계산하면 ${Math.round(v*100)/100}이에요. 다시!`;exile();$('#gxin').value=raw}}
 });
 
+
+/* ---------- 층별 맞춤 과제 ---------- */
+function exileEnd(w){S.teams[w].zone='life';save();award(w,1,'유배지 매치 승리');setTimeout(()=>toast(`${S.teams[w].name} 생활동 복귀!`),2300)}
+const TL={exile:{nm:'유배지 · 기초 다지기',n:3,ops:'add',lo:5,hi:20,rw:0,hint:true,d:'카드 3장, 더하기·빼기만. 힌트를 볼 수 있어요. 성공하면 생활동 복귀!'},
+ jail:{nm:'감옥동 · 개념 확인',n:4,ops:'b',lo:10,hi:40,rw:1,d:'카드 4장, 더하기·빼기·곱하기. 성공하면 피스 1개.'},
+ life:{nm:'생활동 · 심화 도전',n:5,ops:'all',lo:30,hi:99,rw:2,d:'카드 5장, 사칙연산 모두. 큰 목표수에 도전! 성공하면 피스 2개.'}};
+const GT={};
+function gtnew(k){const L=TL[k];for(let t=0;t<300;t++){const n=Array.from({length:L.n},()=>1+rnd(9)),m=reach(n,L.ops),c=[...m.keys()].filter(v=>v>=L.lo&&v<=L.hi);if(c.length){const v=c[rnd(c.length)];GT[k]={nums:n,target:v,sol:clean(m.get(v)),msg:'',hint:false,show:false};return}}}
+function tasks(){['exile','jail','life'].forEach(k=>{if(!GT[k])gtnew(k)});
+ const T=S.teams.map((t,i)=>({...t,i}));
+ const col=k=>{const L=TL[k],g=GT[k],M=T.filter(t=>zof(t)===k);return `<div class="zone" style="border-top:8px solid ${ZC[k]}"><h2 style="font-size:28px">${L.nm}</h2><p class="mut small" style="margin:0">${L.d}</p>
+ <div class="ncards">${g.nums.map(n=>`<div class="ncard" style="width:58px;height:76px;font-size:40px">${n}</div>`).join('')}</div>
+ <div class="row"><span class="mut">목표</span><div class="target" style="width:84px;height:84px;font-size:38px">${g.target}</div></div>
+ ${g.hint?`<p class="B">힌트: ${esc(g.sol.slice(0,Math.ceil(g.sol.length/2)))}…</p>`:''}${g.show?`<p class="ok">${esc(g.sol)} = ${g.target}</p>`:''}
+ ${M.length?`<select id="tt_${k}">${M.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</select><input id="ti_${k}" placeholder="식을 입력"><div class="row"><button class="gold" onclick="A.tcheck('${k}')">확인</button>${L.hint?`<button onclick="A.thint('${k}')">힌트</button>`:''}<button onclick="A.tnew('${k}')">새 문제</button><button onclick="A.tshow('${k}')">풀이</button></div>`:'<p class="mut">이 층에 있는 모둠이 없어요.</p>'}
+ <div class="msg small ${g.msg.startsWith('성공')?'ok':'bad'}">${esc(g.msg)}</div></div>`};
+ $('#view').innerHTML=`<div class="ghead">${IC.g2}<div><div class="no">매 차시 정리 활동</div><h1>층별 맞춤 과제</h1><div class="mut">모든 모둠이 지금 있는 층에 맞는 문제에 동시에 도전해요</div></div></div>
+ <details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>진행 방법</summary><ol><li>상단 타이머로 3분을 맞추고 세 층이 동시에 도전합니다.</li><li>카드를 모두 한 번씩 써서 목표수를 만들고, 모둠을 고른 뒤 식을 입력해 확인합니다.</li><li>층은 실력이 아니라 게임 결과일 뿐이에요. 어느 층이든 성공하면 칭찬해 주세요.</li></ol></details>
+ <div class="zones">${col('exile')}${col('jail')}${col('life')}</div><div class="row" style="margin-top:14px"><a href="#map"><button>섬 지도로</button></a></div>`;
+}
+function exprOK(raw,nums,target){const e=raw.replace(/[×xX]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-');
+ if(!/^[\d+\-*/()\s]+$/.test(e))return'숫자와 + − × ÷ ( ) 만 쓸 수 있어요.';
+ if((e.match(/\d+/g)||[]).map(Number).sort((a,b)=>a-b).join()!==nums.slice().sort((a,b)=>a-b).join())return'카드를 모두 정확히 한 번씩 써야 해요.';
+ let v;try{v=evalExpr(e)}catch(x){return'식의 모양이 올바르지 않아요.'}
+ return Math.abs(v-target)<1e-9?true:`계산하면 ${Math.round(v*100)/100}이에요. 다시!`}
+
+/* ---------- g8 기억의 방 ---------- */
+const PR={frac:[['1/2','0.5'],['1/4','0.25'],['3/4','0.75'],['1/5','0.2'],['2/5','0.4'],['1/10','0.1'],['3/10','0.3'],['7/10','0.7']],
+ mul:[['3×4','12'],['6×7','42'],['8×9','72'],['5×6','30'],['7×8','56'],['4×9','36'],['6×8','48'],['9×3','27']]};
+const G8={mode:'frac',cards:[],first:null,turn:0,lock:false};
+function g8new(){G8.cards=shuffle(PR[G8.mode].flatMap((p,k)=>p.map(t=>({t,k,open:false,done:false,who:null}))));G8.first=null;G8.lock=false}
+function g8(){if(!G8.cards.length)g8new();const P=S.teams.length,cur=G8.turn%P,left=G8.cards.filter(c=>!c.done).length;
+ $('#view').innerHTML=head(gm('g8'))+`<div class="stage">
+ <div class="row"><label>카드 <select id="g8m"><option value="frac">분수 ↔ 소수</option><option value="mul" ${G8.mode==='mul'?'selected':''}>곱셈 ↔ 답</option></select></label><button class="hot" onclick="A.g8reset()">새 판</button></div>
+ ${left?`<div class="turn">지금 차례: <span>${tname(cur)}</span></div>`:'<div class="big ok">모든 짝을 찾았어요!</div>'}
+ <div class="mem">${G8.cards.map((c,i)=>`<button class="mc ${c.open||c.done?'up':''} ${c.done?'done':''}" style="${c.done?`border-color:${COL[c.who%8]}`:''}" onclick="A.g8flip(${i})" aria-label="카드 ${i+1}">${c.open||c.done?esc(c.t):'?'}</button>`).join('')}</div></div>`;
+ $('#g8m').onchange=e=>{G8.mode=e.target.value;g8new();g8()};
+}
+
+/* ---------- g9 모두의 금고 ---------- */
+const G9={round:1,max:3,phase:'pick',res:null};
+function g9(){const n=S.teams.length;
+ $('#view').innerHTML=head(gm('g9'))+`<div class="stage">
+ <div class="row"><span class="tag">라운드 ${Math.min(G9.round,G9.max)} / ${G9.max}</span><button class="hot" onclick="A.g9reset()">처음부터</button></div>
+ ${G9.round>G9.max?`<div class="big">금고 게임 종료</div><p>질문: 모든 모둠이 2개씩 넣었다면 각 모둠은 몇 개를 받았을까요? (${n}모둠 × 2개 × 2배 ÷ ${n} = 4개)</p>`:
+ G9.phase==='pick'?`<p class="mut">각 모둠은 다른 모둠이 보지 않게 금고에 넣을 피스(0, 1, 2)를 입력하세요.</p>
+ <div class="bids">${S.teams.map((t,i)=>`<label class="bid"><span>${dot(i)} <b>${esc(t.name)}</b> <span class="mut small">★${t.stars}</span></span><input id="pg${i}" type="password" inputmode="numeric" placeholder="0 ~ 2"></label>`).join('')}</div>
+ <button class="gold" style="font-size:20px" onclick="A.g9reveal()">금고 열기</button>`:
+ `<div class="row" style="gap:30px"><div><span class="mut">모인 피스</span> <span class="big">${G9.res.sum}</span></div><div><span class="mut">두 배</span> <span class="big" style="color:var(--gold)">${G9.res.sum*2}</span></div><div><span class="mut">한 모둠 몫</span> <span class="big ok">${G9.res.share}</span></div></div>
+ <div class="scroll"><table><thead><tr><th>모둠</th><th>넣은 피스</th><th>받은 피스</th><th>결과</th></tr></thead><tbody>${S.teams.map((t,i)=>{const d=G9.res.share-G9.res.c[i];return`<tr><td>${esc(t.name)}</td><td>${G9.res.c[i]}</td><td>${G9.res.share}</td><td class="${d>=0?'ok':'bad'}">${d>0?'+':''}${d}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="mut small">나머지 ${G9.res.sum*2-G9.res.share*n}개는 사라졌어요. (${G9.res.sum*2} ÷ ${n} = ${G9.res.share} … ${G9.res.sum*2-G9.res.share*n})</p>
+ <button class="hot" onclick="A.g9next()">${G9.round<G9.max?'다음 라운드':'결과 정리'}</button>`}</div>`;
+}
+
+/* ---------- g10 선 긋기 땅따먹기 ---------- */
+const G10={R:3,C:4,h:[],v:[],box:[],p:[0,1],turn:0,started:false,over:false};
+function g10new(){const{R,C}=G10;G10.h=Array.from({length:R+1},()=>Array(C).fill(-1));G10.v=Array.from({length:R},()=>Array(C+1).fill(-1));G10.box=Array.from({length:R},()=>Array(C).fill(-1));G10.turn=0;G10.over=false}
+function g10(){const{R,C}=G10,U=100,O=30,W=C*U+2*O,H=R*U+2*O;
+ if(!G10.started){$('#view').innerHTML=head(gm('g10'))+`<div class="stage"><div class="row">${teamSel('ga')}<span class="vs">VS</span>${teamSel('gb')}
+ <label>크기 <select id="gs"><option value="3x4">3×4 (12칸)</option><option value="4x5">4×5 (20칸)</option><option value="2x3">2×3 (6칸, 연습)</option></select></label><button class="hot" onclick="A.g10start()">대결 시작</button></div></div>`;$('#gb').value=1;return}
+ const sc=j=>G10.box.flat().filter(x=>x===j).length,cl=j=>COL[G10.p[j]%8];
+ let g='';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(G10.box[r][c]>=0)g+=`<rect x="${O+c*U+6}" y="${O+r*U+6}" width="${U-12}" height="${U-12}" rx="8" fill="${cl(G10.box[r][c])}" opacity=".85"/>`;
+ const ln=(x1,y1,x2,y2,o,k)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o>=0?cl(o):'#40272f'}" stroke-width="${o>=0?10:4}" stroke-linecap="round" ${o>=0?'':'stroke-dasharray="2 12"'}/>`+(o<0&&!G10.over?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="34" style="cursor:pointer" onclick="A.g10line('${k}')"/>`:'');
+ for(let r=0;r<=R;r++)for(let c=0;c<C;c++)g+=ln(O+c*U,O+r*U,O+(c+1)*U,O+r*U,G10.h[r][c],`h${r}_${c}`);
+ for(let r=0;r<R;r++)for(let c=0;c<=C;c++)g+=ln(O+c*U,O+r*U,O+c*U,O+(r+1)*U,G10.v[r][c],`v${r}_${c}`);
+ for(let r=0;r<=R;r++)for(let c=0;c<=C;c++)g+=`<circle cx="${O+c*U}" cy="${O+r*U}" r="9" fill="#f7f0f1"/>`;
+ $('#view').innerHTML=head(gm('g10'))+`<div class="stage">
+ <div class="row" style="justify-content:space-between"><div class="row" style="gap:20px">${[0,1].map(j=>`<span class="turn" style="color:${cl(j)}">${tname(G10.p[j])} ${sc(j)}칸</span>`).join('')}</div><button onclick="A.g10reset()">다시 설정</button></div>
+ ${G10.over?`<div class="big ok">${sc(0)===sc(1)?'무승부!':tname(G10.p[sc(0)>sc(1)?0:1])+' 승리!'}</div>`:`<div class="turn">지금 차례: <span style="color:${cl(G10.turn)}">${tname(G10.p[G10.turn])}</span></div>`}
+ <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${C*150}px;margin:0 auto;display:block;touch-action:manipulation" aria-label="점과 선 게임판">${g}</svg>
+ <p class="mut small">점선을 눌러 선을 그어요. 칸을 닫으면 한 번 더!</p></div>`;
+}
+
+Object.assign(A,{
+ exileGo:()=>{const X=S.teams.map((t,i)=>({...t,i})).filter(t=>zof(t)==='exile');Object.assign(G3,{mode:'team',p:[X[0].i,X[1].i],n:15,k:3,left:15,turn:0,over:false,log:[],started:true,prison:false,exile:true});location.hash='g3'},
+ tnew:k=>{gtnew(k);tasks()},thint:k=>{GT[k].hint=true;tasks()},tshow:k=>{GT[k].show=!GT[k].show;tasks()},
+ tcheck:k=>{const g=GT[k],t=+$('#tt_'+k).value,raw=$('#ti_'+k).value,r=exprOK(raw,g.nums,g.target);
+  if(r===true){if(k==='exile'){S.teams[t].zone='life';save();chips();toast(`${S.teams[t].name} 생활동 복귀!`)}else award(t,TL[k].rw,TL[k].nm);
+   gtnew(k);GT[k].msg=`성공! ${S.teams[t].name}`;tasks()}else{g.msg=r;tasks();$('#ti_'+k).value=raw;$('#tt_'+k).value=t}},
+ g8reset:()=>{g8new();g8()},
+ g8flip:i=>{const c=G8.cards[i];if(G8.lock||c.done||c.open)return;c.open=true;
+  if(G8.first==null){G8.first=i;return g8()}
+  const f=G8.cards[G8.first],P=S.teams.length,cur=G8.turn%P;G8.first=null;
+  if(f.k===c.k){f.done=c.done=true;f.who=c.who=cur;award(cur,1,'기억의 방');g8()}
+  else{G8.lock=true;g8();setTimeout(()=>{f.open=c.open=false;G8.lock=false;G8.turn++;g8()},1300)}},
+ g9reset:()=>{Object.assign(G9,{round:1,phase:'pick',res:null});g9()},
+ g9reveal:()=>{const n=S.teams.length,c=S.teams.map((t,i)=>Math.max(0,Math.min(2,Math.floor(+$('#pg'+i).value||0),Math.max(0,t.stars))));
+  const sum=c.reduce((a,b)=>a+b,0),share=Math.floor(sum*2/n);G9.res={c,sum,share};
+  S.teams.forEach((t,i)=>{const d=share-c[i];if(d)award(i,d,'모두의 금고')});G9.phase='show';g9()},
+ g9next:()=>{G9.round++;G9.phase='pick';G9.res=null;g9()},
+ g10start:()=>{const a=+$('#ga').value,b=+$('#gb').value;if(a===b)return toast('서로 다른 모둠을 고르세요');const[R,C]=$('#gs').value.split('x').map(Number);Object.assign(G10,{R,C,p:[a,b],started:true});g10new();g10()},
+ g10reset:()=>{G10.started=false;g10()},
+ g10line:k=>{if(G10.over)return;const[r,c]=k.slice(1).split('_').map(Number),T=G10.turn,{R,C}=G10;
+  if(k[0]==='h'){if(G10.h[r][c]>=0)return;G10.h[r][c]=T}else{if(G10.v[r][c]>=0)return;G10.v[r][c]=T}
+  const full=(r,c)=>r>=0&&c>=0&&r<R&&c<C&&G10.box[r][c]<0&&G10.h[r][c]>=0&&G10.h[r+1][c]>=0&&G10.v[r][c]>=0&&G10.v[r][c+1]>=0;
+  const cand=k[0]==='h'?[[r-1,c],[r,c]]:[[r,c-1],[r,c]];let got=0;
+  cand.forEach(([a,b])=>{if(full(a,b)){G10.box[a][b]=T;got++}});
+  if(!got)G10.turn=1-T;
+  if(G10.box.flat().every(x=>x>=0)){G10.over=true;const s0=G10.box.flat().filter(x=>x===0).length,s1=R*C-s0;
+   if(s0===s1){award(G10.p[0],1,'땅따먹기 무승부');award(G10.p[1],1,'땅따먹기 무승부')}else award(G10.p[s0>s1?0:1],3,'선 긋기 땅따먹기')}
+  g10()}
+});
+
 /* ---------- timer ---------- */
 let T={total:60,left:60,run:false,h:null};
 const tshow=()=>{const e=$('#tt');e.textContent=Math.floor(T.left/60)+':'+String(T.left%60).padStart(2,'0');e.classList.toggle('end',T.left<=5);$('#tgo').textContent=T.run?'멈춤':(T.left===0?'다시':'시작')};
@@ -515,7 +636,7 @@ $('#tgo').onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAud
  if(T.run){clearInterval(T.h);T.run=false}else{if(T.left===0)T.left=T.total;T.run=true;T.h=setInterval(()=>{T.left--;if(T.left<=0){T.left=0;clearInterval(T.h);T.run=false;beep();toast('시간 종료!')}tshow()},1000)}tshow()};
 
 /* ---------- router ---------- */
-const V={home,teams:home,map,exile,g1,g2,g3,g4,g5,g6,g7,final:fin};
+const V={home,teams:home,map,exile,tasks,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,final:fin};
 function route(){const h=location.hash.slice(1)||'home';(V[h]||home)();if(h==='teams')$('#teams')?.scrollIntoView();else window.scrollTo(0,0)}
 addEventListener('hashchange',route);chips();tshow();route();
 }
