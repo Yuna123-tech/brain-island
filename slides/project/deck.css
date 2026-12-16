@@ -61,3 +61,14 @@ td{padding:12px 18px;border-bottom:2px solid #E7D7DB;color:#1A1215}
 .guide ol{font-size:29px;padding-left:44px}
 .guide li{margin-bottom:16px}
 .guide .gtip{font-size:27px;color:#F2C14E;border-left:6px solid #F2C14E;padding-left:18px;margin-top:8px}
+.plan h2{font-size:64px;margin-bottom:22px}
+.tl{display:flex;gap:14px;flex:1}
+.blk{background:#1B1317;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border-top:8px solid #E3263A}
+.blk .min{font-family:'Black Han Sans',Arial,sans-serif;font-size:34px;color:#F2C14E}
+.blk h3{font-size:34px;margin:0;color:#F7F0F1}
+.blk p{font-size:27px;color:#CDB9BE;line-height:1.35}
+.blk.par{border-top-color:#3EE0B5}
+.pinfo{display:flex;gap:14px;margin-top:18px}
+.pinfo .card{flex:1;padding:22px 24px;gap:4px}
+.pinfo .card h3{font-size:30px;margin:0}
+.pinfo .card p{font-size:26px;color:#CDB9BE;line-height:1.35}
