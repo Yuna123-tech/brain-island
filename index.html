@@ -333,7 +333,7 @@ function g3(){
   $('#g3m').onchange=e=>{G3.mode=e.target.value;g3()}}
 }
 function g3cpu(){if(G3.over||G3.mode!=='cpu'||G3.turn!==1)return;
- setTimeout(()=>{let m=(G3.left-1)%(G3.k+1);if(m===0||(G3.lvl==='easy'&&Math.random()<.45))m=1+rnd(Math.min(G3.k,G3.left));m=Math.min(m,G3.left);A.g3take(m,true)},900)}
+ setTimeout(()=>{if(location.hash!=='#g3')return;let m=(G3.left-1)%(G3.k+1);if(m===0||(G3.lvl==='easy'&&Math.random()<.45))m=1+rnd(Math.min(G3.k,G3.left));m=Math.min(m,G3.left);A.g3take(m,true)},900)}
 
 /* ---------- g4 비밀 경매 ---------- */
 const G4={coins:[],round:0,items:[],phase:'bid',res:null,budget:10};
@@ -614,7 +614,7 @@ Object.assign(A,{
   if(G8.first==null){G8.first=i;return g8()}
   const f=G8.cards[G8.first],P=S.teams.length,cur=G8.turn%P;G8.first=null;
   if(f.k===c.k){f.done=c.done=true;f.who=c.who=cur;award(cur,1,'기억의 방');g8()}
-  else{G8.lock=true;g8();setTimeout(()=>{f.open=c.open=false;G8.lock=false;G8.turn++;g8()},1300)}},
+  else{G8.lock=true;g8();setTimeout(()=>{f.open=c.open=false;G8.lock=false;G8.turn++;if(location.hash==='#g8')g8()},1300)}},
  g9reset:()=>{Object.assign(G9,{round:1,phase:'pick',res:null});g9()},
  g9reveal:()=>{const n=S.teams.length,c=S.teams.map((t,i)=>Math.max(0,Math.min(2,Math.floor(+$('#pg'+i).value||0),Math.max(0,t.stars))));
   const sum=c.reduce((a,b)=>a+b,0),share=Math.floor(sum*2/n);G9.res={c,sum,share};

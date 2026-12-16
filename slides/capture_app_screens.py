@@ -1,0 +1,46 @@
+import asyncio
+from playwright.async_api import async_playwright
+CSS=open('/home/claude/vid/fonts.css').read()+'.toast{display:none!important}'
+O='/home/claude/guide/'
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1440,'height':900},device_scale_factor=4/3)
+    errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.route("**/fonts.googleapis.com/**",lambda r:r.abort())
+    await pg.goto('file:///home/claude/brain-island/index.html'); await pg.evaluate("localStorage.clear()"); await pg.reload()
+    for i,n in enumerate(['번개팀','두뇌팀','별빛팀','불꽃팀','바람팀','파도팀']): await pg.evaluate(f"A.rename({i},'{n}')")
+    for i,d in enumerate([4,2,5,1,3,0]):
+      for _ in range(d): await pg.evaluate(f"A.adj({i},1)")
+    async def go(h,prep=None,scroll='.stage',close=True):
+      await pg.evaluate(f"location.hash='{h}'"); await pg.wait_for_timeout(250); await pg.add_style_tag(content=CSS)
+      if prep: await pg.evaluate(prep); await pg.wait_for_timeout(250)
+      if close: await pg.evaluate("document.querySelectorAll('details.rule').forEach(d=>d.open=false)")
+      if scroll: await pg.evaluate(f"(()=>{{const e=document.querySelector('{scroll}');if(e){{e.scrollIntoView();window.scrollBy(0,-120)}}}})()")
+      await pg.wait_for_timeout(500)
+      await pg.screenshot(path=O+h+'.jpg',type='jpeg',quality=88)
+    await go('teams',None,'#teams',False)
+    await pg.evaluate("location.hash='home'"); await pg.wait_for_timeout(100)
+    await go('map',"A.jailCall()",None,False)
+    await pg.evaluate("A.zone(2,'life');A.zone(3,'exile');A.zone(1,'life')")
+    await go('tasks',None,'.zones')
+    await go('g1',None,None)
+    await pg.fill('#g1in','123'); await pg.click('button.gold:has-text("확인")'); await pg.fill('#g1in','456'); await pg.click('button.gold:has-text("확인")')
+    await go('g1',None,'.stage')
+    await go('g2',None,'.stage')
+    await pg.fill('#g2in','(8-2)×'); await pg.screenshot(path=O+'g2.jpg',type='jpeg',quality=88)
+    await go('g3',None,None)
+    await pg.select_option('#g3m','cpu'); await pg.click('text=대결 시작'); await pg.evaluate("A.g3take(2)"); await pg.wait_for_timeout(1300)
+    await go('g3',None,'.stage')
+    await go('g4',None,'.stage')
+    await pg.fill('#bd0','3'); await pg.fill('#bd1','5'); await pg.screenshot(path=O+'g4.jpg',type='jpeg',quality=88)
+    await go('g5',"A.g5pick('0a','C');A.g5pick('1b','D')",'.pairs')
+    await go('g6',"A.g6click(0);A.g6click(2);A.g6click(0)",'.stage')
+    await go('g7',"A.g7pick(0,'A');A.g7pick(2,'B');A.g7pick(3,'A')",'.ab')
+    await go('g8',"A.g8flip(0);A.g8flip(5)",'.stage')
+    await pg.wait_for_timeout(1500); await go('g9',None,'.stage')
+    await go('g10',None,None)
+    await pg.click('text=대결 시작'); await pg.evaluate("['h0_0','v0_0','h1_0','v0_1','h0_2','v1_3'].forEach(k=>A.g10line(k))")
+    await go('g10',None,'.stage')
+    await go('final',None,'.stage')
+    print('errors',errs); await b.close()
+asyncio.run(main())
