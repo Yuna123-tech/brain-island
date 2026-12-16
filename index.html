@@ -35,7 +35,9 @@ input,select{background:#100b0d;border:2px solid var(--line);border-radius:12px;
 .chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
 .chip b{color:var(--gold)}
 .timer{display:flex;gap:6px;align-items:center;flex:none}
-.timer .t{font-family:"Black Han Sans";font-size:26px;min-width:70px;text-align:center}
+.timer{position:relative}.timer .t{font-family:"Black Han Sans";font-size:26px;min-width:76px;text-align:center;background:none;padding:4px 6px;border:2px dashed transparent}.timer .t:hover{border-color:var(--line)}
+.tpop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(340px,92vw);background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;box-shadow:0 14px 40px #000a}.tpop[hidden]{display:none}
+.tpop input{width:80px;font-size:20px;text-align:center}.tpop .qs{min-height:38px;padding:4px 10px;font-size:14px}
 .timer .t.end{color:var(--red)}
 .timer button{min-height:38px;padding:4px 10px;font-size:14px}
 @media(max-width:700px){.bar .wrap{flex-wrap:wrap;gap:8px 10px;padding-block:6px}.brand{font-size:19px}.chips{order:3;flex:0 0 100%;padding-block:2px}.timer{margin-left:auto}.timer button.opt{display:none}.timer .t{font-size:22px;min-width:56px}}
@@ -44,9 +46,13 @@ input,select{background:#100b0d;border:2px solid var(--line);border-radius:12px;
 <header class="bar"><div class="wrap">
 <a class="brand" href="#home">브레인 아일랜드</a><a href="#map" class="maplink">섬 지도</a>
 <div class="chips" id="chips"></div>
-<div class="timer"><span class="t" id="tt">1:00</span>
-<button class="opt" data-sec="30">30초</button><button class="opt" data-sec="60">1분</button><button class="opt" data-sec="120">2분</button>
-<button id="tgo" class="mint">시작</button></div>
+<div class="timer"><button class="t" id="tt" title="눌러서 시간 설정" aria-label="타이머 시간 설정">1:00</button>
+<button class="opt" data-sec="60">1분</button><button class="opt" data-sec="180">3분</button><button class="opt" data-sec="300">5분</button>
+<button id="tset" aria-expanded="false">설정</button><button id="tgo" class="mint">시작</button>
+<div class="tpop" id="tpop" hidden><b>타이머 시간</b>
+<div class="row"><label><input id="tm" type="number" min="0" max="99" inputmode="numeric"> 분</label><label><input id="ts2" type="number" min="0" max="59" step="5" inputmode="numeric"> 초</label></div>
+<div class="row"><button data-sec="30" class="qs">30초</button><button data-sec="60" class="qs">1분</button><button data-sec="120" class="qs">2분</button><button data-sec="180" class="qs">3분</button><button data-sec="300" class="qs">5분</button><button data-sec="420" class="qs">7분</button><button data-sec="600" class="qs">10분</button><button data-sec="900" class="qs">15분</button></div>
+<div class="row"><button id="tminus">−30초</button><button id="tplus">+30초</button><button id="tok" class="gold">적용</button></div></div></div>
 </div></header>
 
 <style>
@@ -629,9 +635,20 @@ Object.assign(A,{
 
 /* ---------- timer ---------- */
 let T={total:60,left:60,run:false,h:null};
-const tshow=()=>{const e=$('#tt');e.textContent=Math.floor(T.left/60)+':'+String(T.left%60).padStart(2,'0');e.classList.toggle('end',T.left<=5);$('#tgo').textContent=T.run?'멈춤':(T.left===0?'다시':'시작')};
+try{const v=+localStorage.getItem('brainIslandTimer');if(v>0)T={total:v,left:v,run:false,h:null}}catch(e){}
+const tshow=()=>{const e=$('#tt');e.textContent=Math.floor(T.left/60)+':'+String(T.left%60).padStart(2,'0');e.classList.toggle('end',T.left<=5&&T.run);$('#tgo').textContent=T.run?'멈춤':(T.left===0?'다시':'시작')};
+const tsetv=sec=>{sec=Math.max(5,Math.min(5999,Math.round(sec)));clearInterval(T.h);T={total:sec,left:sec,run:false,h:null};try{localStorage.setItem('brainIslandTimer',sec)}catch(e){};tshow();tfill()};
+const tfill=()=>{$('#tm').value=Math.floor(T.total/60);$('#ts2').value=T.total%60};
+const tpop=o=>{const p=$('#tpop');p.hidden=o===undefined?!p.hidden:!o;$('#tset').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){tfill();$('#tm').focus()}};
 let actx;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.value=.15;o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.2)})}catch(e){}}
-document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{clearInterval(T.h);T={total:+b.dataset.sec,left:+b.dataset.sec,run:false};tshow()});
+document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{tsetv(+b.dataset.sec);if(b.classList.contains('qs'))tpop(false)});
+$('#tt').onclick=()=>tpop();$('#tset').onclick=()=>tpop();
+const tread=()=>(+$('#tm').value||0)*60+(+$('#ts2').value||0);
+$('#tok').onclick=()=>{tsetv(tread());tpop(false)};
+$('#tplus').onclick=()=>{const v=tread()+30;$('#tm').value=Math.floor(v/60);$('#ts2').value=v%60};
+$('#tminus').onclick=()=>{const v=Math.max(5,tread()-30);$('#tm').value=Math.floor(v/60);$('#ts2').value=v%60};
+$('#tpop').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#tok').click()}if(e.key==='Escape')tpop(false)};
+document.addEventListener('click',e=>{if(!e.target.closest('.timer'))tpop(false)});
 $('#tgo').onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
  if(T.run){clearInterval(T.h);T.run=false}else{if(T.left===0)T.left=T.total;T.run=true;T.h=setInterval(()=>{T.left--;if(T.left<=0){T.left=0;clearInterval(T.h);T.run=false;beep();toast('시간 종료!')}tshow()},1000)}tshow()};
 
