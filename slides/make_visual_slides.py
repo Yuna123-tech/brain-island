@@ -28,7 +28,7 @@ G.append(dict(id='s3v',no=3,t='마지막 돌',steps=[
 # 4 비밀 경매
 G.append(dict(id='s4v',no=4,t='비밀 경매',steps=[
  ('코인 10개로 시작',"보물 5개에 나눠 써요. 피스와는 달라요",svg('금화 열 개',''.join(coin(70+(i%5)*79,110+(i//5)*90) for i in range(10))+txt(228,310,'10코인',48,'#F2C14E'))),
- ('몰래 금액을 적어요',"화이트보드에 쓰고 다 함께 들어요",svg('화이트보드에 적은 숫자 4','<rect x="98" y="30" width="260" height="210" rx="20" fill="#F7F0F1"/><rect x="98" y="30" width="260" height="210" rx="20" fill="none" stroke="#9A7D85" stroke-width="8"/>'+txt(228,190,'4',150,'#0C090B')+txt(228,305,'쉿! 비밀',44,'#F2C14E'))),
+ ('몰래 금액을 적어요',"숫자 카드를 엎어 두고 동시에 뒤집어요",svg('엎어 둔 숫자 카드 4','<rect x="98" y="30" width="260" height="210" rx="20" fill="#F7F0F1"/><rect x="98" y="30" width="260" height="210" rx="20" fill="none" stroke="#9A7D85" stroke-width="8"/>'+txt(228,190,'4',150,'#0C090B')+txt(228,305,'쉿! 비밀',44,'#F2C14E'))),
  ('가장 많이 쓴 모둠이 낙찰',"최고 금액이 같으면 무효!",svg('막대 그래프 4, 2, 3 중 4가 낙찰',''.join(f'<rect x="40" y="{40+i*90}" width="{w}" height="60" rx="12" fill="{c}"/>'+txt(60+w,82+i*90,v,44,'#F7F0F1','start') for i,(w,c,v) in enumerate([(250,'#F2C14E','4 낙찰'),(125,'#4CC9F0','2'),(188,'#4CC9F0','3')]))))]))
 # 5 신뢰의 저울
 def duo(a,b,sa,sb):

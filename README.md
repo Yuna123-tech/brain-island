@@ -63,3 +63,7 @@
 
 ## 이용 조건
 CC BY-NC-SA 4.0 — 비영리 수업 사용 자유, 판매 금지, 출처 표시. 자세한 내용은 [LICENSE.md](LICENSE.md).
+
+
+## 준비물 키트
+- [준비물 키트 PDF (A4 10쪽)](https://yuna123-tech.github.io/brain-island/worksheets/brain-island-kit.pdf) — 인쇄 + 가위만 있으면 8차시 모두 진행할 수 있어요.

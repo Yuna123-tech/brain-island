@@ -9,7 +9,7 @@ G.append(dict(id='x1v',no='추가 매치 A',t='기억의 방',steps=[
 def safe(x,y,n,w=220):
   return f'<rect x="{x}" y="{y}" width="{w}" height="170" rx="20" fill="#9A7D85"/><rect x="{x}" y="{y}" width="{w}" height="40" rx="20" fill="#5A3A42"/><circle cx="{x+w/2}" cy="{y+105}" r="34" fill="#5A3A42"/>'+txt(x+w/2,y+122,n,46,'#F2C14E')
 G.append(dict(id='x2v',no='추가 매치 B',t='모두의 금고',steps=[
- ('몰래 0~2개를 넣어요',"각 모둠이 화이트보드에 적어요",svg('모둠들이 금고에 피스를 넣는 모습',safe(118,140,'?')+''.join(coin(80+i*100,70,28) for i in range(4))+''.join(f'<path d="M{80+i*100} 105L{190+i*25} 150" stroke="#F2C14E" stroke-width="5" stroke-dasharray="6 8"/>' for i in range(4)))),
+ ('몰래 0~2개를 넣어요',"선택 카드 0·1·2 중 하나를 엎어 둬요",svg('모둠들이 금고에 피스를 넣는 모습',safe(118,140,'?')+''.join(coin(80+i*100,70,28) for i in range(4))+''.join(f'<path d="M{80+i*100} 105L{190+i*25} 150" stroke="#F2C14E" stroke-width="5" stroke-dasharray="6 8"/>' for i in range(4)))),
  ('금고는 두 배가 돼요',"모인 피스 6개 → 12개",svg('금고 6이 12로 두 배',safe(10,80,'6',190)+txt(228,185,'×2',60,'#F2C14E')+safe(256,80,'12',190))),
  ('모두에게 똑같이 나눠요',"12개 ÷ 6모둠 = 한 모둠에 2개",svg('여섯 모둠에게 2개씩',''.join(f'<circle cx="{58+i*68}" cy="90" r="26" fill="{c}"/>' for i,c in enumerate(['#E3263A','#F2C14E','#3EE0B5','#4CC9F0','#B388FF','#FF9F43']))+''.join(coin(44+i*68,170,16)+coin(72+i*68,170,16) for i in range(6))+txt(228,300,'12 ÷ 6 = 2',56,'#F7F0F1')))]))
 def dots(R,C,lines,boxes,U=90,ox=0,oy=0):
