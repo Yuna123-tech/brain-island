@@ -18,7 +18,7 @@ add('cover',f'''<section id="cover" style="justify-content:center">
 <p class="foot">{SRC}</p>
 <aside>학기말 4차시 동안 모둠별로 칩을 모으는 두뇌 리그입니다. 웹앱은 https://yuna123-tech.github.io/brain-island/mind-league/ 에서 열고, 활동지 PDF는 같은 주소의 worksheets 폴더에 있습니다.</aside></section>''')
 add('overview','''<section id="overview" class="light">
-<p class="eyebrow">4차시 한눈에 · 2022 개정 교육과정 연계</p>
+<p class="eyebrow">4차시 + 추가 3차시(*) 한눈에 · 2022 개정 교육과정 연계</p>
 <h2>무엇을 배우나요</h2>
 <table>
 <tr><th>차시</th><th>게임</th><th>3~4학년군</th><th>5~6학년군</th></tr>
@@ -26,6 +26,9 @@ add('overview','''<section id="overview" class="light">
 <tr><td>2</td><td><b>숫자 카드 입찰전</b></td><td>수의 크기 비교 · 카드 1~7</td><td>수의 크기 비교 · 카드 1~10 · 합리적 선택</td></tr>
 <tr><td>3</td><td><b>마음 읽기 수</b></td><td>혼자인 가장 작은 수(1~20)</td><td>평균 × 1/2 (0~100) · 평균, [6수01-09] 분수의 곱셈</td></tr>
 <tr><td>4</td><td><b>주사위 경주</b></td><td>두 수의 덧셈 · 자료 정리(그래프)</td><td>가능성 비교 · 경우의 수 탐색</td></tr>
+<tr><td>5*</td><td><b>수 빙고</b></td><td>곱셈구구 · 수의 범위 · [4수01-04]</td><td>약수 · 배수 · 공약수 · 공배수 · [6수01-04·05]</td></tr>
+<tr><td>6*</td><td><b>어림 저격</b></td><td>덧셈·뺄셈·곱셈 어림, 점 세기</td><td>곱셈·나눗셈 어림 · 분수만큼 [6수01-09]</td></tr>
+<tr><td>7*</td><td><b>보물섬 좌표</b></td><td>위치 나타내기 · 6×6 · 덧셈</td><td>위치와 좌표 · 8×8 · 추론</td></tr>
 <tr><td>★</td><td><b>시상식</b></td><td colspan="2">칩 순위 · 전략 발표(국어 · 근거 들어 말하기) · 상장·수료증</td></tr>
 </table>
 <aside>웹앱 모둠 설정에서 학년군을 고르면 문제 범위와 성취기준 표시가 바뀝니다. 성취기준 코드는 교육부 고시 제2022-33호 수학과 교육과정 기준이며, 교과서 단원에 맞춰 확인해 주세요. 평균·가능성은 5~6학년군 ‘자료와 가능성’ 영역입니다.</aside></section>''')
@@ -86,13 +89,45 @@ L=[
   ('결승선 먼저!','합의 경우가 많을수록 자주 나와요',svg('합 7은 6가지',t(228,120,'합 7을 만드는 방법',36,'#B7C0CE')+t(228,200,'1+6 2+5 3+4',52)+t(228,270,'4+3 5+2 6+1',52)))],
  ['모둠마다 말 두 마리를 고르고 <b>경주 시작</b>.','<b>굴리기</b>(또는 <b>자동 진행</b>)로 경주해요. 기록자는 나온 합을 활동지 표에 표시해요.','1등 말이 나오면 칩이 자동 지급돼요.','<b>나온 합 그래프</b>를 펼쳐 가능성을 이야기해요.'],'5~6은 36가지 경우 표와 그래프를 비교해 보세요.'),
 ]
+L+=[
+('5','수 빙고','단서마다 딱 한 칸, 줄을 먼저 완성하라',['수학 · 곱셈구구 / 약수·배수','전략적 사고'],'g5',
+ '단서(3~4: 곱셈구구·수의 범위 / 5~6: 약수·배수·공약수·공배수)에 맞는 수를 찾을 수 있다',
+ [(5,'도입','“12는 몇 단에 나올까?” 약수·배수 복습'),(5,'규칙·시범','빙고판 채우기(3분), 단서 1개 시범'),(20,'게임','단서 공개 → 모둠마다 수 하나에 ○ → 빙고 확인'),(5,'개념 정리','“가장 쓸모 있던 수와 그 까닭” 발표'),(5,'성찰','출구 카드(21쪽)')],
+ '활동지 18쪽 빙고판(한 장에 2모둠)','○ 칠 수를 정할 때 모둠원 모두 손가락으로 후보 가리키기','단서에 맞는 수를 빠짐없이 찾는가, 수의 성질을 근거로 배치하는가',
+ ['빙고판에 서로 다른 수 16개(3~4: 1~30 / 5~6: 1~50)','단서가 공개되면 맞는 수 하나에만 ○','한 줄을 완성하면 “빙고!” → 웹앱에서 네 수 확인','빙고 순서대로 +5 · +3 · +2칩, 그다음은 +1칩'],
+ '“어떤 수를 빙고판에 넣어야 유리할까?”',
+ [('빙고판 채우기','1~30(5~6: 1~50) 중 16개',svg('4×4 빙고판',''.join(tile(60+(k%4)*84,10+(k//4)*78,v,w=74,h=70,fs=36) for k,v in enumerate([12,7,24,18,5,30,9,16,21,4,15,28,8,27,10,20])))),
+  ('단서 공개','맞는 수 딱 하나에 ○',svg('6의 배수 단서','<rect x="40" y="40" width="376" height="90" rx="20" fill="#0D0F13" stroke="#FFC94A" stroke-width="5"/>'+t(228,102,'6의 배수',52,'#FFC94A')+tile(80,170,'12','#2a2410','#FFC94A',w=90,h=90,fs=48,stroke='#FFC94A')+tile(190,170,'18')+tile(300,170,'24')+'<circle cx="125" cy="215" r="52" fill="none" stroke="#2FD6A3" stroke-width="7"/>')),
+  ('한 줄 완성!','가로·세로·대각선',svg('빙고',''.join(tile(30+k*102,100,v,'#2FD6A3' if True else '','#062b20',w=88,h=88,fs=44,stroke='#2FD6A3') for k,v in enumerate([12,30,21,8]))+t(228,280,'빙고! +5칩',56,'#FFC94A')))],
+ ['모둠이 빙고판을 채우면 <b>첫 단서 공개</b>.','단서마다 <b>맞는 수 보기</b>로 확인하고 <b>다음 단서</b>.','빙고를 외친 모둠: 모둠을 고르고 줄의 네 수를 적어 <b>빙고 확인</b>.','맞으면 칩이 자동 지급(+5 · +3 · +2 · +1).'],'빙고 확인은 네 수가 이미 나온 서로 다른 단서에 하나씩 맞는지 웹앱이 따져 줘요.'),
+('6','어림 저격','정확히 셀 시간은 없다, 어림으로 맞혀라',['수학 · 어림하기','곱셈 · 분수의 곱셈'],'g6',
+ '수를 몇십·몇백으로 어림하여 계산 결과를 예상할 수 있다',
+ [(5,'도입','“387 + 412는 대략 얼마?” 어림 시범'),(5,'규칙·시범','10초 문제 맛보기 1번'),(20,'게임','5라운드. 문제 보기 → 비밀 쪽지에 어림 → 동시에 공개'),(5,'개념 정리','가장 가까웠던 모둠의 어림 방법 발표, 기록지 정리'),(5,'성찰','출구 카드(21쪽)')],
+ '활동지 19쪽 기록지 + 7쪽 비밀 쪽지','모둠원이 각자 어림한 값을 말하고 가운데 값을 고르기','몇십·몇백으로 바꾸는 근거를 말하는가',
+ ['계산식이나 점 그림이 10~12초만 보여요','정확히 계산하지 말고 어림해서 비밀 쪽지에','동시에 공개하면 실제 값과의 차이가 막대로','가장 가까운 모둠 +2칩(같으면 함께)'],
+ '“어느 자리까지 어림하면 더 가까울까?”',
+ [('잠깐만 보여요','10~12초 뒤 사라져요',svg('48 × 7','<rect x="40" y="70" width="376" height="140" rx="24" fill="#0D0F13" stroke="#FFC94A" stroke-width="5"/>'+t(228,170,'48 × 7',80)+t(228,290,'10초!',50,'#FF6B5B'))),
+  ('어림해서 적기','몇십·몇백으로 바꿔요',svg('50 × 7 = 350',t(228,130,'48 → 50',60,'#B7C0CE')+t(228,230,'50 × 7 = 350',64,'#FFC94A'))),
+  ('가장 가까운 모둠','차이가 가장 작으면 +2칩',svg('차이 막대','<rect x="40" y="60" width="330" height="40" rx="10" fill="#FFC94A"/><rect x="40" y="130" width="220" height="40" rx="10" fill="#3D6BFF"/><rect x="40" y="200" width="120" height="40" rx="10" fill="#3D6BFF"/>'+t(228,300,'실제 값 336',44,'#2FD6A3')))],
+ ['<b>문제 보여 주기</b>: 숫자가 거꾸로 세어지고, 끝나면 문제가 사라져요.','모둠별 칸에 어림한 수를 입력(가려짐).','<b>동시에 공개</b>: 실제 값, 어림 예시, 차이 막대가 보여요. 가장 가까운 모둠 자동 +2칩.','<b>다음 라운드</b>로 5라운드.'],'점 그림 문제도 섞여 나와요. 10개 묶음을 떠올리게 해 주세요.'),
+('7','보물섬 좌표','숫자 단서로 숨은 보물의 칸을 찾아라',['수학 · 위치 나타내기','덧셈 · 추론'],'g7',
+ '가로·세로 칸 수로 위치와 거리를 나타내고 단서로 추론할 수 있다',
+ [(5,'도입','“다4는 어디일까?” 좌표 읽기 연습'),(5,'규칙·시범','칸 하나 열어 숫자 뜻 시범'),(20,'게임','모둠이 차례로 좌표 말하기 → 숫자를 지도에 옮겨 적고 추리'),(5,'개념 정리','“숫자 1이 나온 칸 주변 보물 후보” 함께 찾기'),(5,'성찰','출구 카드(21쪽)')],
+ '활동지 20쪽 지도(한 장에 2모둠)','좌표를 말하기 전 모둠 안에서 후보 칸 한 번씩 말하기','가로 칸 수 + 세로 칸 수로 거리를 바르게 세는가',
+ ['바다(3~4: 6×6 보물 2개 / 5~6: 8×8 보물 3개)','모둠이 차례로 좌표(예: 다4)를 말해요','빈칸이면 가장 가까운 보물까지 가로 + 세로 칸 수가 나와요','보물을 찾은 모둠 +3칩'],
+ '“숫자 1이 나왔다면 보물은 어디에 있을 수 있을까?”',
+ [('좌표 말하기','가~바, 1~6 (5~6: 가~아, 1~8)',svg('좌표판',''.join(f'<rect x="{70+c*62}" y="{20+r*62}" width="56" height="56" rx="8" fill="{"#FFC94A" if (r,c)==(3,2) else "#0f2a3a"}" stroke="#1d4660" stroke-width="3"/>' for r in range(5) for c in range(5))+''.join(t(98+c*62,14,"가나다라마"[c],22,'#B7C0CE') for c in range(5))+''.join(t(50,56+r*62,str(r+1),22,'#B7C0CE') for r in range(5)))),
+  ('숫자 단서','가로 칸 수 + 세로 칸 수',svg('거리 3','<rect x="60" y="60" width="100" height="100" rx="14" fill="#16323f" stroke="#1d4660" stroke-width="4"/>'+t(110,135,'3',64,'#FFC94A')+'<path d="M110 170v60h150" stroke="#2FD6A3" stroke-width="8" fill="none" stroke-dasharray="14 10"/>'+t(330,250,'★',80,'#FFC94A')+t(228,310,'아래로 1 + 옆으로 2 = 3',30,'#B7C0CE'))),
+  ('보물 발견!','찾은 모둠 +3칩',svg('보물','<rect x="158" y="60" width="140" height="140" rx="24" fill="#FFC94A"/>'+t(228,170,'★',110,'#2a1d00')+t(228,280,'+3칩!',60,'#2FD6A3')))],
+ ['<b>새 바다</b>로 시작. 지금 차례 모둠이 말한 좌표의 칸을 눌러요.','빈칸이면 숫자가, 보물이면 ★과 칩이 자동 지급돼요.','숫자는 남은 보물 기준으로 바뀌어요. 모둠은 지도에 옮겨 적어요.','모든 보물을 찾으면 끝.'],'처음엔 가운데보다 넓게 흩어진 칸을 고르는 것이 유리해요.'),
+]
 for (k,title,sub,tags,img,goal,blocks,mat,inc,obs,rules,q,vis,wsteps,tip) in L:
   assert sum(b[0] for b in blocks)==40
-  add('d'+k,f'<section id="d{k}" class="divider" style="background:#3D6BFF">\n<p class="dbig">0{k}</p>\n<p class="dno">{k}차시</p>\n<h1>{title}</h1>\n<p class="dsub">{sub}</p>\n<p class="dtags">{"".join(f"<span>{x}</span>" for x in tags)}</p>\n<aside>{k}차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>\n</section>\n')
+  add('d'+k,f'<section id="d{k}" class="divider" style="background:#3D6BFF">\n<p class="dbig">0{k}</p>\n<p class="dno">{k}차시{" (추가)" if int(k)>4 else ""}</p>\n<h1>{title}</h1>\n<p class="dsub">{sub}</p>\n<p class="dtags">{"".join(f"<span>{x}</span>" for x in tags)}</p>\n<aside>{k}차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>\n</section>\n')
   tt=0;bh=''
   for m,h,d in blocks: bh+=f'<div class="blk" style="flex:{max(m,4)}"><span class="min">{tt}–{tt+m}분</span><h3>{h}</h3><p>{d}</p></div>'; tt+=m
   add('p'+k,f'<section id="p{k}">\n<p class="eyebrow">{k}차시 · 40분 수업 흐름 (교사용)</p>\n<h2 style="font-size:60px">{goal}</h2>\n<div class="tl">{bh}</div>\n<div class="pinfo"><div class="card"><h3>준비물</h3><p>{mat}</p></div><div class="card"><h3>모두 참여 장치</h3><p>{inc}</p></div><div class="card"><h3>관찰 포인트</h3><p>{obs}</p></div></div>\n<aside>모둠전으로 운영합니다. 라운드마다 대표 번호를 바꾸고, 활동지는 모둠 기록지와 개인 출구 카드로 씁니다.</aside>\n</section>\n')
-  add('s'+k,f'<section id="s{k}" class="lesson">\n<p class="num">0{k}</p>\n<div class="lhead"><p class="eyebrow">{k}차시 · 게임 방법</p><h2>{title}</h2><p class="lede">{sub}</p></div>\n<div class="cols"><div class="col"><h3>게임 방법</h3><ol>{"".join(f"<li>{r}</li>" for r in rules)}</ol></div><div class="col"><h3>교과 연계</h3><p>{"".join(f"<span class=\"tag\">{x}</span>" for x in tags)}</p><h3 style="margin-top:20px">학습 목표</h3><p>{goal}</p><h3 style="margin-top:28px">생각 질문</h3><p class="q">{q}</p></div></div>\n<aside>규칙은 그림 슬라이드로 한 번 더 보여 주세요.</aside>\n</section>\n')
+  add('s'+k,f'<section id="s{k}" class="lesson">\n<p class="num">0{k}</p>\n<div class="lhead"><p class="eyebrow">{k}차시{" (추가)" if int(k)>4 else ""} · 게임 방법</p><h2>{title}</h2><p class="lede">{sub}</p></div>\n<div class="cols"><div class="col"><h3>게임 방법</h3><ol>{"".join(f"<li>{r}</li>" for r in rules)}</ol></div><div class="col"><h3>교과 연계</h3><p>{"".join(f"<span class=\"tag\">{x}</span>" for x in tags)}</p><h3 style="margin-top:20px">학습 목표</h3><p>{goal}</p><h3 style="margin-top:28px">생각 질문</h3><p class="q">{q}</p></div></div>\n<aside>규칙은 그림 슬라이드로 한 번 더 보여 주세요.</aside>\n</section>\n')
   add('v'+k,f'<section id="v{k}">\n<p class="eyebrow">{k}차시 · 그림으로 보는 게임 방법</p>\n<h2>{title}</h2>\n<div class="row3">{"".join(f"<div class=\"vstep\">{s}<h3><span class=\"n\">{i+1}</span> {h}</h3><p>{p}</p></div>" for i,(h,p,s) in enumerate(vis))}</div>\n<aside>학생이 보는 화면입니다. 1, 2, 3 순서로 설명하세요.</aside>\n</section>\n')
   add('w'+k,f'<section id="w{k}" class="guide">\n<p class="eyebrow">{k}차시 · 웹앱 사용법</p>\n<h2>웹앱에서 이렇게 진행해요</h2>\n<div class="gcols"><img src="IMG:{img}" alt="{title} 웹앱 화면"><div class="gsteps"><ol>{"".join(f"<li>{s}</li>" for s in wsteps)}</ol><p class="gtip">{tip}</p></div></div>\n<aside>버튼 이름은 굵게 표시했습니다.</aside>\n</section>\n')
 add('dF','<section id="dF" class="divider" style="background:#FF6B5B">\n<p class="dbig">★</p>\n<p class="dno">마무리</p>\n<h1>시상식</h1>\n<p class="dsub">칩 순위 발표, 전략 발표, 상장과 수료증</p>\n<p class="dtags"><span>국어 · 근거 들어 발표하기</span><span>창체 · 학기말 공동체</span></p>\n<aside>4차시 마지막 10분이나 별도 1차시로 운영합니다.</aside>\n</section>\n')

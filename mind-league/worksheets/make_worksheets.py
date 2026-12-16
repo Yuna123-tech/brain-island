@@ -19,7 +19,7 @@ def grid(T,cols):
   return '<div class="bd" style="grid-template-columns:repeat(%d,1fr)">'%cols+''.join(f'<div class="tl"><small>{L(i)}</small>{v}</div>' for i,v in enumerate(T))+'</div>'
 pages=[]
 # 표지
-pages.append('''<div class="page cover"><h1>마인드 리그</h1><p class="sub">학기말 교과 연계 두뇌 리그 · 초등 3~6학년 · 4차시 활동지</p>
+pages.append('''<div class="page cover"><h1>마인드 리그</h1><p class="sub">학기말 교과 연계 두뇌 리그 · 초등 3~6학년 · 4차시 + 추가 3차시 활동지</p>
 <table class="toc"><tr><th>쪽</th><th>내용</th><th>인쇄 수량</th></tr>
 <tr><td>2~3</td><td>1차시 세 칸의 합 모둠 기록지 (3~4 / 5~6)</td><td>모둠당 1장</td></tr>
 <tr><td>4~5</td><td>2차시 숫자 카드 입찰전 모둠 기록지 (3~4 / 5~6)</td><td>모둠당 1장</td></tr>
@@ -29,7 +29,11 @@ pages.append('''<div class="page cover"><h1>마인드 리그</h1><p class="sub">
 <tr><td>10~11</td><td>4차시 주사위 경주 모둠 기록지 (3~4 / 5~6)</td><td>모둠당 1장</td></tr>
 <tr><td>12~15</td><td>개인 출구 카드 (차시별, 한 장에 4명)</td><td>학생 수 ÷ 4</td></tr>
 <tr><td>16</td><td>리그 칩 기록표 (교사용)</td><td>1장</td></tr>
-<tr><td>17</td><td>개념 확인 정답</td><td>교사용</td></tr></table><p class="sub" style="margin-top:3mm"><b>준비물은 이 활동지 + 가위가 전부예요.</b> 주사위·숫자판·정답 확인은 웹앱 화면에 나와요.</p>
+<tr><td>17</td><td>개념 확인 정답</td><td>교사용</td></tr>
+<tr><td>18</td><td>5차시(추가) 수 빙고판 (한 장에 2모둠)</td><td>3장</td></tr>
+<tr><td>19</td><td>6차시(추가) 어림 저격 기록지 (+ 7쪽 비밀 쪽지)</td><td>모둠당 1장</td></tr>
+<tr><td>20</td><td>7차시(추가) 보물섬 지도 (한 장에 2모둠)</td><td>3장</td></tr>
+<tr><td>21</td><td>추가 차시 출구 카드</td><td>학생 수 ÷ 4</td></tr></table><p class="sub" style="margin-top:3mm"><b>준비물은 이 활동지 + 가위가 전부예요.</b> 주사위·숫자판·정답 확인은 웹앱 화면에 나와요.</p>
 <div class="box"><b>쓰는 법</b><ol><li>웹앱: yuna123-tech.github.io/brain-island/mind-league/ (모둠 설정에서 학년군 선택)</li><li>모둠 기록지는 게임 중 기록자(2번)가 쓰고, 뒷부분 ‘개념 확인’은 교과 정리 시간에 모둠이 함께 풀어요.</li><li>출구 카드는 매 차시 마지막 5분, 개인별로 써요.</li><li>활동지의 연습 숫자판은 웹앱 문제와 달라요. 게임 전 연습이나 모둠 내 연습에 써요.</li><li>2차시 숫자 카드는 엎어 두었다가 동시에 뒤집어요(화이트보드 필요 없음). 3차시는 비밀 쪽지를 써요.</li></ol></div>
 <p class="fine">「마인드 리그」 · 개굴쌤 · CC BY-NC-SA 4.0 (비영리 수업 사용 자유, 판매 금지, 출처 표시). 두뇌 서바이벌 예능 장르에서 영감을 받아 고전 게임 구조로 새로 만든 창작 게임이며, 특정 방송의 공식 콘텐츠가 아니에요.</p></div>''')
 # 1차시
@@ -101,9 +105,33 @@ for ch,q in EX:
   one=f'<div class="exit"><div class="eh"><b>출구 카드</b> · {ch}</div><p>이름 <span class="bl"></span></p><p>1. {q}</p><div class="ln2"></div><p>2. 우리 모둠에서 내가 한 역할과 잘한 점</p><div class="ln2"></div><p>3. 오늘 나의 참여: ○ 조금 ○ 보통 ○ 열심히</p></div>'
   pages.append(f'<div class="page exits">{one*4}</div>')
 # 점수표
-pages.append('<div class="page"><header><div><b>마인드 리그</b> · 리그 칩 기록표</div><div class="kind">교사용</div></header><p class="rule">웹앱 칩과 함께 적어 두면 컴퓨터를 바꿔도 이어 갈 수 있어요.</p><table class="rec big"><tr><th>모둠</th><th>1차시</th><th>2차시</th><th>3차시</th><th>4차시</th><th>합계</th><th>상 이름</th></tr>'+''.join('<tr>'+'<td></td>'*7+'</tr>' for _ in range(8))+'</table><h3>모둠 번호 역할</h3><p>1 대표(발표·화이트보드) · 2 기록(활동지) · 3 전략(작전 회의) · 4 시간·재료</p></div>')
+pages.append('<div class="page"><header><div><b>마인드 리그</b> · 리그 칩 기록표</div><div class="kind">교사용</div></header><p class="rule">웹앱 칩과 함께 적어 두면 컴퓨터를 바꿔도 이어 갈 수 있어요.</p><table class="rec big"><tr><th>모둠</th><th>1차시</th><th>2차시</th><th>3차시</th><th>4차시</th><th>추가 5~7</th><th>합계</th><th>상 이름</th></tr>'+''.join('<tr>'+'<td></td>'*8+'</tr>' for _ in range(8))+'</table><h3>모둠 번호 역할</h3><p>1 대표(발표·카드 공개) · 2 기록(활동지) · 3 전략(작전 회의) · 4 시간·재료</p></div>')
 # 정답
 pages.append('<div class="page"><header><div><b>마인드 리그</b> · 개념 확인 정답</div><div class="kind">교사용</div></header><div class="anscol">'+''.join(f'<h3>{t}</h3><ul class="ans">'+''.join(f'<li>{a}</li>' for a in a_)+'</ul>' for t,a_ in ANS)+'</div></div>')
+
+# ---------- 추가 차시 (5~7) ----------
+XH=lambda t,k:f'<header><div><b>마인드 리그</b> · {t}</div><div class="kind">{k}</div></header>'
+bb='<table class="bingo">'+''.join('<tr>'+'<td></td>'*4+'</tr>' for _ in range(4))+'</table>'
+one=lambda: f'<div class="bgo"><div class="who">모둠 <span></span> 범위 ☐ 1~30 (3~4) ☐ 1~50 (5~6)</div>{bb}<p class="sm">서로 다른 수 16개를 적어요. 단서마다 맞는 수 하나에만 ○ (옆에 단서 번호를 작게 써 두면 빙고 확인이 쉬워요).</p></div>'
+pages.append(f'<div class="page">{XH("5차시(추가) 수 빙고","모둠 빙고판 · 한 장에 2모둠")}<p class="rule">팁 3~4: 여러 단의 곱셈구구에 나오는 수(12, 18, 24 …) · 5~6: 약수가 많은 수, 여러 수의 공배수(12, 24, 30, 36 …)</p>{one()}<div class="cutline"></div>{one()}</div>')
+rows=''.join(f'<tr><td>{i+1}</td><td class="w2"></td><td></td><td></td><td></td><td class="w2"></td></tr>' for i in range(5))
+pages.append(f"""<div class="page">{XH("6차시(추가) 어림 저격","모둠 기록지")}<div class="who">모둠 <span></span> 날짜 <span class="s"></span></div>
+<p class="rule">문제는 10~12초만 보여요. 정확히 계산하지 말고 <b>어림</b>해서 비밀 쪽지(7쪽)에 적어요. 공개한 뒤 이 표에 정리해요.</p>
+<table class="rec"><tr><th>라운드</th><th>문제</th><th>우리 어림</th><th>실제 값</th><th>차이</th><th>어떻게 어림했나요?</th></tr>{rows}</table>
+<h3>어림하는 방법 <span class="tg">3~4</span></h3><ul class="pr"><li>몇백으로 어림: 387 + 412 → 400 + 400 = 800</li><li>몇십으로 어림: 48 × 7 → 50 × 7 = 350</li><li>점 세기: 10개쯤 되는 묶음 하나를 보고, 그런 묶음이 몇 개인지 세어요</li></ul>
+<h3>어림하는 방법 <span class="tg">5~6</span></h3><ul class="pr"><li>반올림해서 곱하기: 47 × 38 → 50 × 40 = 2000</li><li>나눗셈 몫: 1335 ÷ 22 → 1300 ÷ 20 = 65쯤</li><li>분수만큼: 472의 3/8 → 480 ÷ 8 × 3 = 180쯤</li></ul>
+<h3>생각해 보기</h3><ol class="pr"><li>어림한 값이 실제 값보다 컸던 까닭은? <span class="ln"></span></li><li>다음에는 어느 자리까지 어림하면 더 가까울까요? <span class="ln"></span></li></ol></div>""")
+COLS='가나다라마바사아'
+def sea(n):
+  return '<table class="sea"><tr><th></th>'+''.join(f'<th>{COLS[c]}</th>' for c in range(n))+'</tr>'+''.join(f'<tr><th>{r+1}</th>'+'<td></td>'*n+'</tr>' for r in range(n))+'</table>'
+pages.append(f"""<div class="page">{XH("7차시(추가) 보물섬 좌표","모둠 지도 · 한 장에 2모둠")}
+<p class="rule">웹앱에 나온 숫자를 그 칸에 옮겨 적어요. 숫자 = 가장 가까운 보물까지 <b>가로 칸 수 + 세로 칸 수</b>. 그 숫자만큼 떨어진 칸들을 연필로 표시하면 보물 칸이 좁혀져요.</p>
+<div class="seas"><div><div class="who">모둠 <span></span></div>{sea(8)}</div><div><div class="who">모둠 <span></span></div>{sea(8)}</div></div>
+<p class="sm">3~4학년군은 가~바, 1~6만 써요(6×6, 보물 2개) · 5~6학년군은 8×8 전체(보물 3개).</p>
+<h3>생각해 보기</h3><ol class="pr"><li>‘라4’ 칸의 숫자가 1이었다면, 보물이 있을 수 있는 칸을 모두 쓰세요. <span class="ln"></span></li><li>숫자가 큰 칸 다음에는 어디를 고르면 좋을까요? 까닭은? <span class="ln"></span></li></ol></div>""")
+EX2=[('5차시 수 빙고','어떤 수를 빙고판에 넣었을 때 유리했나요? 까닭은?'),('6차시 어림 저격','오늘 가장 잘 어림한 방법을 식으로 써 보세요.'),('7차시 보물섬 좌표','숫자 단서로 보물 칸을 좁힌 방법을 설명해 보세요.')]
+one2=''.join(f'<div class="exit"><div class="eh"><b>출구 카드</b> · {ch}</div><p>이름 <span class="bl"></span></p><p>1. {q}</p><div class="ln2"></div><p>2. 오늘 나의 참여: ○ 조금 ○ 보통 ○ 열심히</p></div>' for ch,q in EX2)
+pages.append(f'<div class="page exits">{one2}<div class="exit"><div class="eh"><b>출구 카드</b> · 추가 차시 (자유)</div><p>이름 <span class="bl"></span></p><p>1. 오늘 게임에서 쓴 수학 개념은?</p><div class="ln2"></div><p>2. 다음에 바꿔 볼 전략은?</p><div class="ln2"></div></div></div>')
 CSS='''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#121418;background:#888}
 .page{width:210mm;height:297mm;padding:14mm 14mm 12mm;background:#fff;margin:0 auto 6mm;page-break-after:always;break-after:page;position:relative;overflow:hidden;font-size:11.5pt}
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #3D6BFF;padding-bottom:3mm;margin-bottom:3mm;font-size:12pt}header b{font-family:'Do Hyeon';font-size:17pt;color:#3D6BFF;font-weight:400}
@@ -128,6 +156,9 @@ table.toc{border-collapse:collapse;width:100%;font-size:11pt}table.toc th,table.
 .box{border:2px solid #3D6BFF;border-radius:4mm;padding:4mm 6mm;margin-top:8mm;font-size:11pt}.fine{position:absolute;bottom:12mm;left:14mm;right:14mm;font-size:8.5pt;color:#666}
 .slips{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px dashed #666;border-left:1px dashed #666}.slip{border-right:1px dashed #666;border-bottom:1px dashed #666;height:37mm;padding:2mm;display:flex;flex-direction:column;font-size:8.5pt;color:#666}.slip b{flex:1}
 .ans{margin:0 0 1mm;padding-left:6mm;font-size:9.5pt;line-height:1.35}.anscol{columns:2;column-gap:8mm}.anscol h3{font-size:12pt;margin:2mm 0 1mm;break-after:avoid}
+table.bingo{border-collapse:collapse;margin:2mm auto}table.bingo td{width:22mm;height:22mm;border:2px solid #121418}table.rec td.w2{width:28%}
+.bgo{height:110mm}.cutline{border-top:1px dashed #666;margin:2mm 0 4mm}
+.seas{display:grid;grid-template-columns:1fr 1fr;gap:6mm}table.sea{border-collapse:collapse;width:100%}table.sea th{font-size:10pt;padding:0;height:9mm}table.sea td{border:1px solid #333;height:9.2mm}
 @media print{body{background:#fff}.page{margin:0}}'''
 open(D+'/worksheets.html','w').write(f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>마인드 리그 활동지</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700;900&display=swap"><style>{CSS}</style></head><body>{"".join(pages)}</body></html>')
 print(len(pages),'pages')

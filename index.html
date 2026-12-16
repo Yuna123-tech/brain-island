@@ -138,6 +138,7 @@ th{color:var(--mut);font-size:14px;font-weight:700}
 .podium{display:flex;gap:12px;align-items:flex-end;justify-content:center;min-height:260px}
 .pod{flex:1;max-width:200px;border-radius:16px 16px 0 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:12px;text-align:center}
 .pod b{font-family:"Black Han Sans";font-size:28px}
+.vmod{position:fixed;inset:0;background:#000c;z-index:60;display:grid;place-items:center;padding:16px}.vmod[hidden]{display:none}.vbox{width:min(1100px,100%)}.vbox video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:28px;transform:translate(-50%,calc(100% + 60px));background:var(--gold);color:#241a00;font-weight:900;font-size:22px;padding:14px 26px;border-radius:99px;transition:transform .35s;z-index:50;box-shadow:0 10px 30px #0008}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
 @media(max-width:600px){.ghead{gap:12px}.ghead svg{width:60px;height:60px}.stage{padding:16px;border-radius:18px;gap:14px}.pan{padding:14px}.wrap{padding:0 14px}.slot{width:60px;height:74px;font-size:40px}.ncard{width:66px;height:88px;font-size:44px}.target{width:92px;height:92px;font-size:40px}.item{grid-template-columns:64px minmax(0,1fr);padding:12px}.item svg{width:64px;height:64px}.peg{height:210px}.toast{font-size:18px;padding:10px 18px;bottom:16px;max-width:92vw;text-align:center}.barrow{grid-template-columns:5.5em minmax(0,1fr) 2.5em}.abopt{padding:16px}.podium{min-height:200px}.pod b{font-size:22px}}
@@ -156,6 +157,13 @@ th{color:var(--mut);font-size:14px;font-weight:700}
 .tok i{width:14px;height:14px;border-radius:50%}
 .tok .row{grid-column:1/-1;gap:6px}
 .tok button{min-height:36px;padding:4px 10px;font-size:14px}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.found span{background:#2a1c22;border:2px solid #5a3a42;padding:4px 12px;border-radius:99px;font-weight:900;font-size:20px}
+.pyr{display:grid;gap:8px;justify-items:center}.prow{display:flex;gap:8px}
+.pb{width:clamp(52px,9vw,96px);height:clamp(46px,7vw,72px);min-height:0;padding:0;border-radius:12px;background:#2a1c22;border:3px solid #5a3a42;color:var(--ink);font:400 clamp(22px,3.6vw,40px) "Black Han Sans"}
+.pb.h{background:#0c090b;border-style:dashed;border-color:var(--gold);color:var(--gold)}.pb.rev{color:var(--mint);border-style:solid}
+.msq{display:grid;grid-template-columns:repeat(3,clamp(70px,12vw,120px));gap:8px}
+.mc2{aspect-ratio:1;border-radius:14px;background:#2a1c22;border:3px solid #5a3a42;display:grid;place-items:center;font:400 clamp(28px,5vw,54px) "Black Han Sans";color:var(--ink)}
+.mc2.h{background:#0c090b;border-style:dashed;border-color:var(--gold)}.mc2.rev{color:var(--mint)}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:720px}
 .mc{aspect-ratio:4/3;border-radius:14px;background:#2a1c22;border:3px solid #40272f;font-family:"Black Han Sans";font-size:clamp(22px,4vw,40px);color:var(--mut)}
 .mc.up{background:var(--ink);color:#0c090b}.mc.long{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(12px,1.7vw,19px);line-height:1.25;padding:4px}.mc.done{opacity:.75;border-width:5px}
@@ -165,6 +173,7 @@ th{color:var(--mut);font-size:14px;font-weight:700}
 #printArea{display:none}
 @media print{@page{size:A4 landscape;margin:0}body>*{display:none!important}#printArea{display:block!important}#printArea img{width:100%;height:auto;display:block;page-break-after:always;break-after:page}}
 </style>
+<div id="vmod" class="vmod" hidden onclick="if(event.target===this)A.vclose()"><div class="vbox"><video id="vv" controls playsinline preload="none"></video><div class="row" style="justify-content:space-between;margin-top:10px"><span class="small" style="color:#bbb">소리 없이 자막으로 설명해요. 전체 화면으로 보여 주세요.</span><button onclick="A.vclose()">닫기</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -203,6 +212,8 @@ g7:`<svg viewBox="0 0 64 64"><rect x="6" y="14" width="24" height="36" rx="6" fi
 g8:`<svg viewBox="0 0 64 64"><rect x="6" y="10" width="22" height="30" rx="4" fill="#4cc9f0"/><rect x="36" y="10" width="22" height="30" rx="4" fill="#4cc9f0"/><text x="17" y="31" font-size="12" font-weight="900" fill="#0c090b" text-anchor="middle">1/2</text><text x="47" y="31" font-size="12" font-weight="900" fill="#0c090b" text-anchor="middle">0.5</text><path d="M14 50q18 12 36 0" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
 g9:`<svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="36" rx="6" fill="#9a7d85"/><rect x="10" y="20" width="44" height="10" fill="#5a3a42"/><circle cx="32" cy="42" r="7" fill="#f2c14e"/><circle cx="20" cy="10" r="6" fill="#f2c14e"/><circle cx="44" cy="10" r="6" fill="#f2c14e"/></svg>`,
 g10:`<svg viewBox="0 0 64 64"><g fill="#f7f0f1">${[10,32,54].map(x=>[10,32,54].map(y=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')).join('')}</g><rect x="12" y="12" width="18" height="18" fill="#e3263a"/><path d="M10 10h22v22H10zM32 10h22" stroke="#f2c14e" stroke-width="4" fill="none"/></svg>`,
+g11:`<svg viewBox="0 0 64 64"><g fill="#f2c14e"><rect x="24" y="8" width="16" height="12" rx="3"/></g><g fill="#e3263a"><rect x="15" y="23" width="16" height="12" rx="3"/><rect x="33" y="23" width="16" height="12" rx="3"/></g><g fill="#9a7d85"><rect x="6" y="38" width="16" height="12" rx="3"/><rect x="24" y="38" width="16" height="12" rx="3"/><rect x="42" y="38" width="16" height="12" rx="3"/></g></svg>`,
+g12:`<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="8" fill="#2a1c22" stroke="#f2c14e" stroke-width="3"/><path d="M23 8v48M41 8v48M8 23h48M8 41h48" stroke="#f2c14e" stroke-width="2"/><text x="32" y="38" font-size="13" font-weight="900" fill="#f7f0f1" text-anchor="middle">5</text><circle cx="49" cy="49" r="7" fill="#e3263a"/></svg>`,
 final:`<svg viewBox="0 0 64 64"><path d="M16 10h32v10a16 16 0 0 1-32 0z" fill="#ffd23f"/><rect x="28" y="34" width="8" height="12" fill="#ffd23f"/><rect x="18" y="46" width="28" height="8" rx="3" fill="#ff9f43"/><path d="M16 14H8a8 8 0 0 0 8 10M48 14h8a8 8 0 0 1-8 10" stroke="#ffd23f" stroke-width="4" fill="none"/></svg>`
 };
 const GM=[
@@ -226,6 +237,10 @@ const GM=[
  r:['매 라운드 각 모둠은 몰래 피스 0~2개를 공동 금고에 넣어요.','금고에 모인 피스는 두 배가 되어 모든 모둠에게 똑같이 나눠져요(나머지는 사라져요).','많이 넣을수록 모두가 이득이지만, 안 넣고 받기만 하면 나만 더 이득일 수도 있어요.','3라운드 진행 후, 반 전체가 가장 많이 얻는 방법을 이야기해요.']},
 {id:'g10',no:'C',t:'선 긋기 땅따먹기',s:'마지막 선을 긋는 쪽이 땅을 차지한다',subj:['수학 · 도형과 측정(사각형)','수학 · 전략과 규칙 찾기'],
  r:['두 모둠이 번갈아 점과 점 사이에 선을 하나씩 그어요.','네 변이 모두 닫힌 칸을 만들면 그 땅을 차지하고 한 번 더 그어요.','모든 칸이 채워지면 땅이 더 많은 모둠이 피스 3개!','상대에게 세 번째 변을 넘겨주지 않는 것이 핵심이에요.']},
+{id:'g11',no:'D',t:'수 피라미드',s:'아래 두 칸의 합이 위 칸, 빈칸을 모두 채워라',subj:['수학 · 덧셈과 뺄셈의 관계','수학 · 추론'],
+ r:['위 칸의 수는 바로 아래 두 칸의 합이에요.','? 칸을 모두 채워요. 아래 칸이 비어 있으면 뺄셈으로 거꾸로 구해요.','모든 모둠이 키트의 빈 피라미드에 동시에 풀고, 다 풀면 손을 들어요.','정답 공개 후 맞힌 순서대로 피스 3 · 2 · 1개.']},
+{id:'g12',no:'E',t:'마방진 금고',s:'모든 줄의 합이 같아지면 금고가 열린다',subj:['수학 · 덧셈과 합 비교','수학 · 추론과 문제 해결'],
+ r:['3×3 칸에 주어진 아홉 수를 한 번씩 넣어요.','가로 세 줄, 세로 세 줄, 대각선 두 줄의 합이 모두 같아야 해요.','몇 칸은 미리 채워져 있어요. 가운데 칸과 한 줄의 합이 첫 단서!','모든 모둠이 키트의 빈 칸에 동시에 풀고, 맞힌 순서대로 피스 3 · 2 · 1개.']},
 {id:'final',no:8,t:'최종 결전',s:'피스 순위 발표와 결승전',subj:['창체 · 공동체 활동','국어 · 소감 발표하기'],
  r:['피스 순위를 발표합니다.','상위 두 모둠이 네 자리 숫자 탐정으로 결승전을 치릅니다.','결승 승리 모둠은 피스 5개를 더 받습니다.','모든 모둠이 가장 기억에 남는 전략을 발표합니다.']}
 ];
@@ -233,13 +248,15 @@ const CUR={g1:{34:['수학 · [4수01-01] 자릿값','수학 · 추론'],56:['�
  g2:{34:['수학 · [4수01-03] 덧셈과 뺄셈','수학 · [4수01-04] 곱셈'],56:['수학 · [6수01-01] 혼합 계산','수학 · 계산 순서와 괄호']},
  g3:{34:['수학 · 변화와 관계(규칙)','수학 · [4수01-06] 나머지'],56:['수학 · 변화와 관계(규칙과 대응)','수학 · 나눗셈의 나머지']},
  g8:{34:['수학 · [4수01-04] 곱셈 · [4수01-06] 나눗셈','수학 · [4수01-12] 소수 한 자리'],56:['수학 · [6수01-04] 약수 · [6수01-05] 배수','수학 · 분수와 소수의 관계']},
+ g11:{34:['수학 · [4수01-03] 덧셈과 뺄셈','수학 · 덧셈과 뺄셈의 관계'],56:['수학 · 자연수와 소수의 덧셈·뺄셈','수학 · 추론과 문제 해결']},
+ g12:{34:['수학 · [4수01-03] 덧셈','수학 · 추론'],56:['수학 · [6수01-01] 혼합 계산','수학 · 규칙과 추론']},
  g9:{34:['사회 · 공동체','수학 · [4수01-06] 몫과 나머지'],56:['사회 · 공동체와 공공의 이익','수학 · 나눗셈의 몫과 나머지']}};
 const subj=g=>(CUR[g.id]&&CUR[g.id][GR()])||g.subj;
 const LB=g=>typeof g.no==='number'?`${g.no}차시 · ${g.no<8?'메인 매치':'파이널'}`:`추가 매치 ${g.no}`;
-const SL={"g1": 12, "g2": 17, "g3": 22, "g4": 27, "g5": 32, "g6": 37, "g7": 42, "g8": 47, "g9": 52, "g10": 57, "final": 62, "map": 9, "tasks": 10, "exile": 9},SLU='https://yuna123-tech.github.io/brain-island/slides/',KIT='https://yuna123-tech.github.io/brain-island/worksheets/brain-island-kit.pdf';
+const SL={"g1": 12, "g2": 17, "g3": 22, "g4": 27, "g5": 32, "g6": 37, "g7": 42, "g8": 47, "g9": 52, "g10": 57, "g11": 62, "g12": 67, "final": 72, "map": 9, "tasks": 10, "exile": 9},SLU='https://yuna123-tech.github.io/brain-island/slides/',KIT='https://yuna123-tech.github.io/brain-island/worksheets/brain-island-kit.pdf';
 const mats=id=>`<div class="row small" style="margin:-4px 0 12px"><a href="${SLU}#slide-${SL[id]||1}" target="_blank" rel="noopener"><button>이 차시 슬라이드</button></a><a href="${KIT}" target="_blank" rel="noopener"><button>준비물 키트(인쇄)</button></a><a href="${SLU}brain-island-slides.pdf" target="_blank" rel="noopener"><button>슬라이드 PDF</button></a></div>`;
 const head=g=>`<div class="ghead">${IC[g.id]}<div><div class="no">${LB(g)}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${subj(g).map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
-<div class="row" style="margin:-6px 0 12px"><a href="#map"><button>섬 지도 · 감옥 매치로</button></a><a href="${SLU}#slide-${SL[g.id]||1}" target="_blank" rel="noopener"><button>이 차시 슬라이드</button></a><a href="${KIT}" target="_blank" rel="noopener"><button>준비물 키트(인쇄)</button></a></div><details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>게임 규칙 보기</summary><ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+<div class="row" style="margin:-6px 0 12px">${/^g\d+$/.test(g.id)?`<button class="gold" onclick="A.vid('${g.id}')">▶ 규칙 영상</button>`:''}<a href="#map"><button>섬 지도 · 감옥 매치로</button></a><a href="${SLU}#slide-${SL[g.id]||1}" target="_blank" rel="noopener"><button>이 차시 슬라이드</button></a><a href="${KIT}" target="_blank" rel="noopener"><button>준비물 키트(인쇄)</button></a></div><details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>게임 규칙 보기</summary><ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
 const gm=id=>GM.find(g=>g.id===id);
 
 /* ---------- home ---------- */
@@ -462,7 +479,7 @@ function fin(){const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.stars-a.star
 window.A={
  adj:(i,n)=>{award(i,n,'선생님 조정');home()},
  rename:(i,v)=>{S.teams[i].name=v.trim()||S.teams[i].name;save();chips()},
- resetTeams:()=>{const n=+$('#tn').value,s=+$('#ts').value||0,old=S.teams;S.teams=mk(n).map((t,i)=>({name:old[i]?.name||t.name,stars:s,zone:'life'}));S.log=[];S.finals=[];G4.items=[];G5.pairs=[];G1.part=null;G1.mode='main';G1.reward=3;G1.secret='';G3.started=false;G3.prison=G3.exile=false;G10.started=false;G8.cards=[];Object.assign(G9,{round:1,phase:'pick',res:null});G6.team='';save();chips();home();toast('새 게임 준비 완료')},
+ resetTeams:()=>{const n=+$('#tn').value,s=+$('#ts').value||0,old=S.teams;S.teams=mk(n).map((t,i)=>({name:old[i]?.name||t.name,stars:s,zone:'life'}));S.log=[];S.finals=[];G4.items=[];G5.pairs=[];G1.part=null;G1.mode='main';G1.reward=3;G1.secret='';G3.started=false;G3.prison=G3.exile=false;G10.started=false;G8.cards=[];Object.assign(G9,{round:1,phase:'pick',res:null});G6.team='';G11.rows=[];G12.sq=[];Object.keys(RC).forEach(k=>delete RC[k]);save();chips();home();toast('새 게임 준비 완료')},
  g1reset:()=>{g1new();g1()},g1show:()=>{G1.reveal=!G1.reveal;g1()},
  g1skip:()=>{G1.turn++;G1.msg='';g1()},
  g1guess:()=>{const v=$('#g1in').value.trim();
@@ -656,7 +673,65 @@ function g10(){const{R,C}=G10,U=100,O=30,W=C*U+2*O,H=R*U+2*O;
  <p class="mut small">점선을 눌러 선을 그어요. 칸을 닫으면 한 번 더!</p></div>`;
 }
 
+/* ---------- 도착 순서 채점 (g11·g12 공통) ---------- */
+const RC={};
+const rc=id=>RC[id]||(RC[id]={arr:[],ok:{},paid:false});
+const raceUI=(id,show)=>{const R=rc(id);return `<div class="pan" style="background:#1a1216"><b>도착 순서</b> <span class="mut small">다 푼 모둠이 손을 들면 순서대로 눌러요</span>
+ <div class="row" style="margin-top:8px">${S.teams.map((t,i)=>R.arr.includes(i)?'':`<button onclick="A.rcAdd('${id}',${i})">${dot(i)}${esc(t.name)}</button>`).join('')}</div>
+ ${R.arr.length?`<ol style="margin:10px 0 0">${R.arr.map(i=>`<li>${esc(S.teams[i].name)} ${show?`<button class="${R.ok[i]===true?'mint':''}" onclick="A.rcOk('${id}',${i},true)">맞음</button><button class="${R.ok[i]===false?'hot':''}" onclick="A.rcOk('${id}',${i},false)">틀림</button>`:''}</li>`).join('')}</ol>`:''}
+ ${show?(R.paid?'<p class="ok">피스 지급 완료</p>':`<div class="row" style="margin-top:8px"><button class="gold" onclick="A.rcPay('${id}')">맞힌 순서대로 피스 지급 (3 · 2 · 1)</button></div>`):'<p class="mut small" style="margin:8px 0 0">정답을 공개한 뒤 모둠 학습지를 보고 맞음/틀림을 눌러요.</p>'}</div>`};
+
+/* ---------- g11 수 피라미드 ---------- */
+const G11={mode:'',rows:[],hide:[],show:false,peek:[]};
+const PMODE={34:{a3:'덧셈 3층 (연습)',a4:'덧셈 4층'},56:{a5:'덧셈 5층',d4:'소수 4층 (소수 한 자리)'}};
+function pyrSolvable(L,H){const K=new Set();for(let r=0;r<L;r++)for(let i=0;i<L-r;i++)if(!H.has(r+','+i))K.add(r+','+i);let ch=true;
+ while(ch){ch=false;for(let r=1;r<L;r++)for(let i=0;i<L-r;i++){const t=[r+','+i,(r-1)+','+i,(r-1)+','+(i+1)],k=t.filter(x=>K.has(x));if(k.length===2){t.forEach(x=>K.add(x));ch=true}}}
+ return K.size===L*(L+1)/2}
+function g11new(){const m=G11.mode,L=+m[1],dec=m[0]==='d',base=Array.from({length:L},()=>dec?1+rnd(25):(GR()==='34'?1+rnd(9):2+rnd(19)));
+ const rows=[base];for(let r=1;r<L;r++)rows.push(rows[r-1].slice(1).map((v,i)=>rows[r-1][i]+v));
+ const all=[];rows.forEach((row,r)=>row.forEach((_,i)=>all.push(r+','+i)));const target={3:3,4:6,5:9}[L];
+ let H;for(let g=0;g<400;g++){H=new Set(['0,'+rnd(L)]);for(const c of shuffle(all)){if(H.size>=target)break;if(H.has(c))continue;H.add(c);if(!pyrSolvable(L,H))H.delete(c)}if(H.size>=target)break}
+ Object.assign(G11,{rows,hide:[...H],show:false,peek:[],dec});delete RC.g11}
+function g11(){if(!PMODE[GR()][G11.mode]){G11.mode=Object.keys(PMODE[GR()])[GR()==='34'?1:0];G11.rows=[]}if(!G11.rows.length)g11new();const L=G11.rows.length,f=v=>G11.dec?(v/10).toFixed(1):v;
+ $('#view').innerHTML=head(gm('g11'))+`<div class="stage">
+ <div class="row"><label>모드 <select id="g11m">${Object.entries(PMODE[GR()]).map(([k,v])=>`<option value="${k}" ${G11.mode===k?'selected':''}>${v}</option>`).join('')}</select></label><button class="hot" onclick="A.g11new()">새 피라미드</button><button class="${G11.show?'':'gold'}" onclick="A.g11show()">${G11.show?'정답 숨기기':'정답 공개'}</button></div>
+ <p class="turn">위 칸 = 바로 아래 두 칸의 합. <span>?</span> 칸을 모두 채워요.</p>
+ <div class="pyr">${[...G11.rows].reverse().map((row,ri)=>{const r=L-1-ri;return `<div class="prow">${row.map((v,i)=>{const k=r+','+i,h=G11.hide.includes(k),open=!h||G11.show||G11.peek.includes(k);return `<button class="pb ${h?'h':''} ${h&&open?'rev':''}" onclick="A.g11peek('${k}')" aria-label="${open?f(v):'빈칸'}">${open?f(v):'?'}</button>`}).join('')}</div>`}).join('')}</div>
+ <p class="mut small">막히면 ? 칸을 눌러 한 칸만 힌트로 열 수 있어요. 활동지(키트) 빈 피라미드에 옮겨 적고 풀어요.</p>
+ ${raceUI('g11',G11.show)}</div>`;
+ $('#g11m').onchange=e=>{G11.mode=e.target.value;g11new();g11()};
+}
+
+/* ---------- g12 마방진 금고 ---------- */
+const LOSHU=[[2,7,6],[9,5,1],[4,3,8]];
+const G12={mode:'',sq:[],giv:[],show:false,nums:[],sum:0,dec:false};
+const MMODE={34:{n1:'1~9 (한 줄의 합 15)',n2:'연속된 9개 수'},56:{s1:'일정하게 커지는 9개 수',s2:'소수 0.1씩 커지는 9개 수'}};
+function msqVariants(){const V=[];let m=LOSHU.map(r=>[...r]);for(let k=0;k<4;k++){V.push(m);V.push(m.map(r=>[...r].reverse()));m=m[0].map((_,c)=>m.map(r=>r[c]).reverse())}return V}
+function g12new(){const m=G12.mode,g34=GR()==='34';let a=1,d=1,dec=false;
+ if(m==='n2'){a=2+rnd(9)}else if(m==='s1'){a=1+rnd(12);d=2+rnd(4)}else if(m==='s2'){a=1+rnd(9);d=1;dec=true}
+ const V=msqVariants(),sq=V[rnd(8)].map(r=>r.map(k=>a+(k-1)*d)),need=g34?4:3,cells=[...Array(9).keys()];let giv;
+ for(let g=0;g<500;g++){giv=shuffle(cells).slice(0,need);const match=V.filter(v=>giv.every(c=>a+(v[c/3|0][c%3]-1)*d===sq[c/3|0][c%3]));if(match.length===1)break}
+ Object.assign(G12,{sq,giv,show:false,dec,nums:[...Array(9)].map((_,k)=>a+k*d),sum:3*(a+4*d)});delete RC.g12}
+function g12(){if(!MMODE[GR()][G12.mode]){G12.mode=Object.keys(MMODE[GR()])[0];G12.sq=[]}if(!G12.sq.length)g12new();const f=v=>G12.dec?(v/10).toFixed(1):v,g34=GR()==='34';
+ $('#view').innerHTML=head(gm('g12'))+`<div class="stage">
+ <div class="row"><label>모드 <select id="g12m">${Object.entries(MMODE[GR()]).map(([k,v])=>`<option value="${k}" ${G12.mode===k?'selected':''}>${v}</option>`).join('')}</select></label><button class="hot" onclick="A.g12new()">새 금고</button><button class="${G12.show?'':'gold'}" onclick="A.g12show()">${G12.show?'정답 숨기기':'정답 공개'}</button></div>
+ <p class="turn">가로·세로·대각선 세 수의 합이 모두 같도록 빈칸을 채우면 금고가 열려요.</p>
+ <div class="row" style="gap:28px;align-items:flex-start"><div class="msq">${G12.sq.flat().map((v,c)=>{const gv=G12.giv.includes(c);return `<div class="mc2 ${gv?'':'h'} ${!gv&&G12.show?'rev':''}">${gv||G12.show?f(v):''}</div>`}).join('')}</div>
+ <div style="display:grid;gap:10px"><div><span class="mut">쓸 수 있는 수 (한 번씩)</span><div class="found">${G12.nums.map(v=>`<span>${f(v)}</span>`).join('')}</div></div>
+ <div><span class="mut">한 줄의 합</span> <span class="big" style="color:var(--gold)">${g34||G12.show?f(G12.sum):'?'}</span></div>
+ ${g34?'':'<p class="mut small" style="max-width:22em">5~6학년군: 한 줄의 합은 직접 구해요. 아홉 수의 합을 세 줄이 똑같이 나눠 가져요.</p>'}</div></div>
+ ${raceUI('g12',G12.show)}</div>`;
+ $('#g12m').onchange=e=>{G12.mode=e.target.value;g12new();g12()};
+}
+
 Object.assign(A,{
+ vid:id=>{const v=document.getElementById('vv');v.src='https://yuna123-tech.github.io/brain-island/video/rules/'+id+'.mp4';document.getElementById('vmod').hidden=false;v.play().catch(()=>{})},
+ vclose:()=>{const v=document.getElementById('vv');v.pause();v.removeAttribute('src');v.load();document.getElementById('vmod').hidden=true},
+ rcAdd:(id,i)=>{const R=rc(id);if(!R.arr.includes(i))R.arr.push(i);route()},
+ rcOk:(id,i,v)=>{rc(id).ok[i]=v;route()},
+ rcPay:id=>{const R=rc(id);if(R.paid)return;const W=R.arr.filter(i=>R.ok[i]===true);if(!W.length)return toast('맞음으로 표시한 모둠이 없어요');W.slice(0,3).forEach((i,k)=>award(i,3-k,gm(id).t));R.paid=true;route()},
+ g11new:()=>{g11new();g11()},g11show:()=>{G11.show=!G11.show;g11()},g11peek:k=>{if(G11.hide.includes(k)&&!G11.peek.includes(k)){G11.peek.push(k);g11()}},
+ g12new:()=>{g12new();g12()},g12show:()=>{G12.show=!G12.show;g12()},
  exileGo:()=>{const X=S.teams.map((t,i)=>({...t,i})).filter(t=>zof(t)==='exile');Object.assign(G3,{mode:'team',p:[X[0].i,X[1].i],n:15,k:3,left:15,turn:0,over:false,log:[],started:true,prison:false,exile:true});location.hash='g3'},
  tnew:k=>{gtnew(k);tasks()},thint:k=>{GT[k].hint=true;tasks()},tshow:k=>{GT[k].show=!GT[k].show;tasks()},
  tcheck:k=>{const g=GT[k],t=+$('#tt_'+k).value,raw=$('#ti_'+k).value,r=exprOK(raw,g.nums,g.target);
@@ -713,7 +788,7 @@ $('#repb').onclick=()=>{const n=S.size||4;REP=REP%n+1;try{localStorage.setItem('
 const qfill=()=>{$('#qlist').innerHTML=S.teams.map((t,i)=>`<div class="qrow"><span>${dot(i)} ${esc(t.name)} <b class="B">★${t.stars}</b></span><button onclick="A.q(${i},-1)">−1</button><button onclick="A.q(${i},1)">+1</button><button onclick="A.q(${i},2)">+2</button><button class="gold" onclick="A.q(${i},3)">+3</button></div>`).join('')};
 $('#qpb').onclick=e=>{e.stopPropagation();const p=$('#qpop');p.hidden=!p.hidden;$('#qpb').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){qfill();$('#tpop').hidden=true}};
 document.addEventListener('click',e=>{if(e.target.isConnected&&!e.target.closest('#qpop')&&e.target.id!=='qpb')$('#qpop').hidden=true});
-Object.assign(A,{grade:v=>{S.grade=v;save();G2.nums=[];G2.ops=v==='34'?'add':'all';G2.mode=v==='34'?'r':'24';G8.mode=v==='34'?'mul':'frac';G8.cards=[];Object.keys(GT).forEach(k=>delete GT[k]);GX.nums=[];toast(`${GRN[v]} 난이도로 바꿨어요`);home()},size:v=>{S.size=+v;save();if(REP>S.size){REP=1;repShow()}},q:(i,n)=>{award(i,n,'빠른 지급');qfill();const h=location.hash.slice(1)||'home';if(h==='home'||h==='teams'||h==='map'||h==='final')route()},
+Object.assign(A,{grade:v=>{S.grade=v;save();G2.nums=[];G2.ops=v==='34'?'add':'all';G2.mode=v==='34'?'r':'24';G8.mode=v==='34'?'mul':'frac';G8.cards=[];Object.keys(GT).forEach(k=>delete GT[k]);GX.nums=[];G11.rows=[];G12.sq=[];toast(`${GRN[v]} 난이도로 바꿨어요`);home()},size:v=>{S.size=+v;save();if(REP>S.size){REP=1;repShow()}},q:(i,n)=>{award(i,n,'빠른 지급');qfill();const h=location.hash.slice(1)||'home';if(h==='home'||h==='teams'||h==='map'||h==='final')route()},
  jailWin:(w,l)=>{jailEnd(w,l);map()},exileWin:w=>{exileEnd(w);map()}});
 repShow();
 
@@ -722,7 +797,7 @@ repShow();
 function guide(){
  const sec=(t,b)=>`<section class="pan" style="margin-bottom:14px"><h2 style="font-size:28px;margin-bottom:10px">${t}</h2>${b}</section>`;
  $('#view').innerHTML=`<div class="ghead">${IC.final}<div><div class="no">처음 쓰는 선생님께</div><h1>사용 설명서</h1><div class="mut">5분이면 수업 준비 끝. 설치·로그인·회원가입이 필요 없어요.</div></div></div>
- ${sec('1. 준비물',`<ul><li>전자칠판이나 프로젝터에 연결된 컴퓨터 1대(크롬·엣지·웨일 권장)</li><li><b>준비물 키트</b>(10쪽) 인쇄 + 가위가 전부예요: 모둠 선택 카드, 돌 토큰, 하노이 원판, 땅따먹기 점판, 기록지, 출구 카드 → <a style="color:var(--gold)" href="https://yuna123-tech.github.io/brain-island/worksheets/brain-island-kit.pdf">키트 PDF 열기</a></li><li>수업 슬라이드: <a style="color:var(--gold)" href="https://yuna123-tech.github.io/brain-island/slides/">웹 슬라이드</a> 또는 PDF(깃허브 저장소의 slides 폴더)</li></ul>`)}
+ ${sec('1. 준비물',`<ul><li>전자칠판이나 프로젝터에 연결된 컴퓨터 1대(크롬·엣지·웨일 권장)</li><li><b>준비물 키트</b>(11쪽) 인쇄 + 가위가 전부예요: 모둠 선택 카드, 돌 토큰, 하노이 원판, 땅따먹기 점판, 기록지, 출구 카드 → <a style="color:var(--gold)" href="https://yuna123-tech.github.io/brain-island/worksheets/brain-island-kit.pdf">키트 PDF 열기</a></li><li>수업 슬라이드: <a style="color:var(--gold)" href="https://yuna123-tech.github.io/brain-island/slides/">웹 슬라이드</a> 또는 PDF(깃허브 저장소의 slides 폴더)</li><li>게임마다 <b>▶ 규칙 영상</b>(20초 남짓)이 있어요. 규칙 설명 때 전체 화면으로 틀어 주세요.</li><li>추가 매치 <b>A~E</b>(기억의 방 · 모두의 금고 · 땅따먹기 · 수 피라미드 · 마방진 금고)는 시간이 더 있을 때 메인 매치 대신 써요.</li></ul>`)}
  ${sec('2. 처음 시작(1차시 전)',`<ol><li><b>모둠 설정</b>에서 모둠 수(2~8), 모둠 인원(3~6명), 시작 피스를 정하고 <b>새로 시작</b>.</li><li>모둠 이름 칸을 눌러 이름을 바꿔요.</li><li>모둠마다 번호 1~4를 정해요: 1 대표, 2 기록, 3 전략, 4 시간·재료.</li></ol>`)}
  ${sec('3. 매 차시 진행(40분)',`<ol><li>슬라이드에서 그 차시 <b>제목 → 40분 흐름(교사용) → 설명 → 그림 → 웹앱 사용법</b> 순서로 넘겨요.</li><li>웹앱 첫 화면에서 그 차시 게임을 눌러 진행해요. 위쪽 <b>대표 N번</b>을 라운드마다 눌러 대표를 바꿔요.</li><li>메인 매치 뒤 <b>섬 지도 → 감옥 매치 소집</b>. 두 모둠은 앞 책상에서 키트 돌 토큰으로 대결하고 결과만 <b>승리</b> 버튼으로 입력해요.</li><li>같은 시간에 나머지 모둠은 <b>층별 맞춤 과제</b>를 풀어요.</li><li>마지막 5분은 정리 발문과 개인 출구 카드.</li></ol>`)}
  ${sec('4. 위쪽 막대 버튼',`<ul><li><b>시간 숫자·설정</b>: 타이머 시간을 직접 정해요(최대 99분). <b>시작</b>을 누르면 끝날 때 소리가 나요.</li><li><b>대표 N번</b>: 누를 때마다 다음 번호. 모든 학생이 대표를 해 봐요.</li><li><b>피스</b>: 책상 대결이나 학습지 결과를 모둠별 −1/+1/+2/+3으로 바로 반영해요.</li><li><b>섬 지도</b>: 생활동·감옥동·유배지와 감옥/유배지 매치.</li></ul>`)}
@@ -791,9 +866,9 @@ Object.assign(A,{
 });
 
 /* ---------- router ---------- */
-const V={home,guide,teams:home,map,exile,tasks,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,final:fin};
+const V={home,guide,teams:home,map,exile,tasks,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,final:fin};
 function route(){const h=location.hash.slice(1)||'home';(V[h]||home)();if(h==='teams')$('#teams')?.scrollIntoView();else window.scrollTo(0,0)}
-addEventListener('hashchange',route);chips();tshow();route();
+addEventListener('hashchange',()=>{const m=document.getElementById('vmod');if(m&&!m.hidden)A.vclose();route()});chips();tshow();route();
 }
 </script>
 </body>

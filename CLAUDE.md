@@ -11,7 +11,7 @@
 ## 코드 구조 (`index.html` 한 파일)
 - 상태 `S = {teams:[{name,stars,zone}], log, finals}` → localStorage 키 `brainIsland`. `stars`는 화면에서 "피스".
 - `zone`: `life`(생활동) / `jail`(감옥동) / `exile`(유배지).
-- 화면은 해시 라우팅: `#home #teams #map #exile #tasks #g1~#g10 #final` (g8~g10은 추가 매치 A~C, `GM`의 `no`가 문자). `V` 객체가 라우트 → 렌더 함수.
+- 화면은 해시 라우팅: `#home #teams #map #exile #tasks #g1~#g12 #final` (g8~g12는 추가 매치 A~E, `GM`의 `no`가 문자. D 수 피라미드·E 마방진 금고는 도착 순서 채점 `raceUI`). `V` 객체가 라우트 → 렌더 함수.
 - 게임 메타(제목·교과·규칙)는 `GM` 배열, 아이콘 SVG는 `IC`.
 - 게임별 상태 객체 `G1~G7`, 부활 미션 `GX`. 버튼은 전역 `A` 객체의 함수 호출.
 - 점수 지급은 반드시 `award(teamIndex, n, reason)`. 감옥 매치 결과는 `jailEnd(winner, loser)`, 유배지 매치는 `exileEnd(winner)`. 층별 과제 난이도는 `TL`, 식 채점은 `exprOK()`.
@@ -31,6 +31,9 @@
 - 준비물은 인쇄 키트(`worksheets/brain-island-kit.pdf`, `make_kit.py`) + 가위만. 화이트보드·바둑돌 등 별도 준비물을 새로 요구하지 마세요.
 - 앱의 `SL`(라우트→슬라이드 번호)·마인드 리그 `WP`(활동지 쪽)는 덱 순서/활동지 쪽이 바뀌면 같이 고치세요.
 
+## 규칙 영상
+- 게임마다 `▶ 규칙 영상`(모달). 영상은 `video/rules/make_rule_videos.py bi|ml`이 슬라이드(게임 방법 + 그림 슬라이드)에서 만들어요. 슬라이드 규칙을 고치면 영상도 다시 뽑으세요.
+
 ## 반응형
 - 600px 이하: 게임 규칙 접힘, 카드·원판 축소. 700px 이하: 상단바 2줄(점수 칩이 아랫줄).
 - 수정 후 390px(폰), 820px(태블릿), 1440px(PC)에서 확인하세요.
@@ -40,7 +43,7 @@
 - 슬라이드를 고치면 `python3 slides/build_web_slides.py`로 `slides/index.html`(공유용 웹 버전)을 다시 만들고, PDF(`slides/brain-island-slides.pdf`)도 브라우저 인쇄(1920×1080, 여백 0, 배경 포함)로 다시 뽑으세요.
 
 ## 마인드 리그 (`mind-league/`)
-- 학기말 4차시 리그. 웹앱 `mind-league/index.html`(키 `mindLeague`, 점수 이름 "칩", `S.grade` 34/56). 게임: 세 칸의 합(`G1`), 숫자 카드 입찰전(`G2`), 마음 읽기 수(`G3`), 주사위 경주(`G4`), 시상식+상장(`fin`). 칩 지급은 `award`, 순위 지급은 `rankAward`.
+- 학기말 4차시 리그. 웹앱 `mind-league/index.html`(키 `mindLeague`, 점수 이름 "칩", `S.grade` 34/56). 게임: 세 칸의 합(`G1`), 숫자 카드 입찰전(`G2`), 마음 읽기 수(`G3`), 주사위 경주(`G4`), 추가 5~7차시 수 빙고(`G5`)·어림 저격(`G6`)·보물섬 좌표(`G7`), 시상식+상장(`fin`). 칩 지급은 `award`, 순위 지급은 `rankAward`.
 - 원칙: 더 지니어스 등 방송 게임을 옮기지 않고 고전 게임 구조로 새로 만든 원작. 이름·규칙·화면 모두 독자적으로.
 - 화면: 숯색 #121418, 코발트 #3d6bff, 민트 #2fd6a3, 산호 #ff6b5b, 해 #ffc94a. 제목 Do Hyeon.
 - 슬라이드 `mind-league/slides/make_slides.py` → `build_web_slides.py` → PDF. 활동지 `mind-league/worksheets/make_worksheets.py` → A4 PDF(넘침 0 확인).

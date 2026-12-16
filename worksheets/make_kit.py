@@ -13,7 +13,8 @@ P.append('''<div class="page"><h1>브레인 아일랜드 준비물 키트</h1><p
 <tr><td>7</td><td>목표수·층별 과제 기록지</td><td>2차시, 매 차시 층별 과제</td><td>모둠당 1장 → <b>6장</b></td></tr>
 <tr><td>8</td><td>마지막 돌 규칙 찾기 표 · 하노이 기록표</td><td>3·6차시</td><td>모둠당 1장 → <b>6장</b></td></tr>
 <tr><td>9</td><td>개인 출구 카드 (한 장에 4명)</td><td>매 차시</td><td>학생 수 ÷ 4</td></tr>
-<tr><td>10</td><td>섬 지도 피스 기록표</td><td>교사용</td><td>1장</td></tr></table>
+<tr><td>10</td><td>섬 지도 피스 기록표</td><td>교사용</td><td>1장</td></tr>
+<tr><td>11</td><td>수 피라미드 · 마방진 금고 풀이판</td><td>추가 D·E</td><td>모둠당 1장 → <b>6장</b></td></tr></table>
 <div class="box"><b>미리 준비 팁</b><ol><li>선택 카드·돌 토큰·원판은 한 번 오려서 모둠 봉투(또는 클립)에 넣어 두면 8차시 내내 다시 써요.</li><li>두꺼운 종이(120g 이상)에 인쇄하면 오래 써요. 일반 A4도 충분해요.</li><li>비밀 선택은 카드를 엎어 두었다가 “하나, 둘, 셋!”에 동시에 뒤집어요. 화이트보드가 필요 없어요.</li><li>기억의 방·소수의 선택 질문·주사위 등은 모두 웹앱 화면에 나와요.</li></ol></div>
 <p class="fine">브레인 아일랜드 · 개굴쌤 · CC BY-NC-SA 4.0 · 넷플릭스 「데블스 플랜: 데드 어게인」에서 영감을 받은 교실용 창작 게임이며 공식 콘텐츠가 아니에요.</p></div>''')
 cards=['협력','배신','A','B']+[str(i) for i in range(11)]+['0','1','2']
@@ -34,6 +35,10 @@ P.append(f'<div class="page">{head("마지막 돌 규칙 찾기 · 하노이 기
 ex='<div class="exit"><div class="eh"><b>출구 카드</b> · <span class="bl s"></span>차시 · 이름 <span class="bl s"></span></div><p>1. 오늘 게임에서 쓴 교과 개념 한 가지</p><div class="ln2"></div><p>2. 우리 모둠의 전략과 내가 한 역할</p><div class="ln2"></div><p>3. 오늘 나의 참여: ○ 조금 ○ 보통 ○ 열심히</p></div>'
 P.append(f'<div class="page exits">{ex*4}</div>')
 P.append(f'<div class="page">{head("섬 지도 피스 기록표","교사용")}<p class="rule">웹앱 피스와 함께 적어 두면 컴퓨터를 바꿔도 이어 갈 수 있어요. 층: 생 = 생활동, 감 = 감옥동, 유 = 유배지</p><table class="rec big"><tr><th>모둠</th>{"".join(f"<th>{c}</th>" for c in ["1","2","3","4","5","6","7","8","추가"])}<th>합계</th></tr>{"".join("<tr>"+"<td></td>"*11+"</tr>" for _ in range(8))}</table></div>')
+def pyr(L,u=17):
+  return '<div class="kpyr">'+''.join('<div>'+''.join(f'<i style="width:{u}mm;height:{u*0.8:.1f}mm"></i>' for _ in range(L-r))+'</div>' for r in reversed(range(L)))+'</div>'
+msq='<div class="kmsq">'+'<i></i>'*9+'</div>'
+P.append(f'<div class="page">{head("수 피라미드 · 마방진 금고 풀이판","모둠 기록지 · 모둠당 1장")}<p class="rule">모둠 <span class="bl"></span> · 전자칠판의 수를 옮겨 적고 빈칸을 채워요. 다 풀면 손을 들어요(추가 매치 D·E).</p><h3>수 피라미드 — 위 칸 = 아래 두 칸의 합</h3><div class="kpyrs">{pyr(4)}{pyr(4)}</div><div class="kpyrs" style="margin-top:4mm">{pyr(5)}{pyr(3)}</div><p class="sm">3~4학년군: 3층·4층 · 5~6학년군: 5층, 소수 4층 (안 쓰는 칸은 비워 둬요)</p><h3>마방진 금고 — 가로·세로·대각선의 합이 모두 같게</h3><div class="kmsqs">{msq*4}</div><p>한 줄의 합 <span class="bl"></span> · 가운데 수 <span class="bl"></span> · 알게 된 점: <span class="bl l"></span></p></div>')
 CSS='''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#17111a;background:#888}
 .page{width:210mm;height:297mm;padding:14mm;background:#fff;margin:0 auto 6mm;page-break-after:always;break-after:page;position:relative;overflow:hidden;font-size:11.5pt}
 h1{font-family:'Black Han Sans';font-weight:400;font-size:34pt;color:#e3263a;margin:6mm 0 2mm}.sub{font-size:13pt;margin:0 0 6mm}
@@ -53,6 +58,10 @@ table.rec th,table.rec td{border:1px solid #888;padding:1.2mm 2mm;text-align:cen
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.db{border:1px solid #ccc;border-radius:3mm;padding:3mm;font-size:10pt}.db svg{display:block;margin:2mm auto}.db circle{fill:#17111a}
 .exits{display:grid;grid-template-rows:repeat(4,1fr);padding:8mm 12mm}.exit{border:1px dashed #666;padding:3mm 5mm;font-size:10.5pt}.exit p{margin:1mm 0}.eh{color:#e3263a}.ln2{border-bottom:1px solid #333;height:7mm}
 .think{margin-top:3mm;font-size:10.5pt}
+
+.kpyrs{display:flex;justify-content:space-around;align-items:flex-end}.kpyr{display:grid;gap:1.5mm;justify-items:center}.kpyr div{display:flex;gap:1.5mm}.kpyr i{border:2px solid #17111a;border-radius:2mm}
+.kmsqs{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}.kmsq{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #17111a}.kmsq i{aspect-ratio:1;border:1px solid #17111a}
+.sm{font-size:9pt;color:#666;margin:1mm 0}
 @media print{body{background:#fff}.page{margin:0}}'''
 open(D+'/kit.html','w').write(f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>브레인 아일랜드 준비물 키트</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap"><style>{CSS}</style></head><body>{"".join(P)}</body></html>')
 print(len(P),'pages')
