@@ -95,11 +95,14 @@
 🎮 웹앱 (전자칠판에서 열기)
 https://yuna123-tech.github.io/brain-island/
 
-📚 수업 슬라이드 (웹 · 66장)
+📚 수업 슬라이드 (웹 · 67장)
 https://yuna123-tech.github.io/brain-island/slides/
 
 📄 수업 슬라이드 PDF (바로 인쇄·내려받기)
 https://yuna123-tech.github.io/brain-island/slides/brain-island-slides.pdf
+
+🖨️ 준비물 키트 PDF (A4 10쪽 · 인쇄 + 가위면 끝)
+https://yuna123-tech.github.io/brain-island/worksheets/brain-island-kit.pdf
 
 ✅ 시작 3단계
 1) 웹앱 첫 화면 [사용 설명서] 한 번 읽기
