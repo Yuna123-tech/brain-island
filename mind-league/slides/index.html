@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마인드 리그 수업 슬라이드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>section{padding:128px;background:#121418;color:#F3F5F8;font-family:'Noto Sans KR',Arial,sans-serif;font-size:30px;line-height:1.45;display:flex;flex-direction:column}
+section.light{background:#F4F6FA;color:#121418}
+h1,h2,h3{font-family:'Do Hyeon','Noto Sans KR',Arial,sans-serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:150px}h2{font-size:80px;margin-bottom:24px}h3{font-size:42px;margin-bottom:12px;color:#FFC94A}
+.light h3{color:#2F56D6}
+p{margin:0;font-size:30px}
+.eyebrow{font-size:28px;font-weight:700;color:#5C85FF;margin-bottom:14px}
+.light .eyebrow{color:#2F56D6}
+.lede{font-size:36px;color:#B7C0CE}.light .lede{color:#4A5363}
+.mut{color:#B7C0CE}.light .mut{color:#4A5363}
+.cols{display:flex;gap:40px;flex:1}.col{flex:1;display:flex;flex-direction:column}
+.card{background:#1E232B;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:10px}
+.light .card{background:#FFFFFF;border:3px solid #DDE3EC}
+.card p{font-size:28px}
+ol,ul{margin:0;padding-left:44px;font-size:30px}li{margin-bottom:12px}
+.tag{display:inline-block;background:#262C36;color:#F3F5F8;border-radius:14px;padding:6px 18px;font-size:26px;margin:0 10px 10px 0}
+.light .tag{background:#2F56D6;color:#FFFFFF}
+.q{font-size:32px;font-weight:700;border-left:8px solid #FF6B5B;padding-left:24px}
+table{border-collapse:collapse;width:100%;font-size:26px}
+th{background:#121418;color:#FFC94A;text-align:left;padding:14px 18px}
+td{padding:12px 18px;border-bottom:2px solid #DDE3EC;color:#121418}
+.divider{justify-content:center}
+.divider .dno{font-family:'Do Hyeon',Arial,sans-serif;font-size:60px;color:#121418;background:#FFC94A;width:max-content;padding:6px 30px;border-radius:18px;margin-bottom:28px}
+.divider h1{font-size:180px;color:#FFFFFF;width:1300px}
+.divider .dsub{font-size:48px;color:#E6ECFF;margin-top:24px;width:1100px}
+.divider .dtags{margin-top:40px}.divider .dtags span{display:inline-block;background:#121418;color:#F3F5F8;border-radius:14px;padding:8px 22px;font-size:30px;margin-right:12px}
+.divider .dbig{position:absolute;right:110px;bottom:20px;width:600px;text-align:right;font-family:'Do Hyeon',Arial,sans-serif;font-size:460px;line-height:1;color:#00000033}
+.tl{display:flex;gap:14px;flex:1}
+.blk{background:#1E232B;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border-top:8px solid #3D6BFF}
+.blk .min{font-family:'Do Hyeon',Arial,sans-serif;font-size:36px;color:#FFC94A}
+.blk h3{font-size:34px;margin:0;color:#F3F5F8}.blk p{font-size:27px;color:#B7C0CE;line-height:1.35}
+.pinfo{display:flex;gap:14px;margin-top:18px}.pinfo .card{flex:1;padding:22px 24px;gap:4px}.pinfo .card h3{font-size:30px;margin:0}.pinfo .card p{font-size:26px;color:#B7C0CE;line-height:1.35}
+.row3{display:flex;gap:40px;flex:1}
+.vstep{flex:1;background:#1E232B;border-radius:28px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px;animation:rise .5s ease-out both}
+.vstep:nth-child(2){animation-delay:.25s}.vstep:nth-child(3){animation-delay:.5s}
+.vstep svg{width:468px;height:339px}.vstep h3{font-size:48px;margin:6px 0 0}.vstep .n{color:#FF6B5B}.vstep p{font-size:32px;color:#B7C0CE;line-height:1.35}
+.gcols{display:flex;gap:56px;flex:1}
+.guide img{width:960px;height:600px;object-fit:cover;object-position:top left;border-radius:20px;border:4px solid #262C36;flex:none}
+.gsteps{flex:1;display:flex;flex-direction:column}.guide ol{font-size:29px}.guide .gtip{font-size:27px;color:#FFC94A;border-left:6px solid #FFC94A;padding-left:18px;margin-top:8px}
+.lesson .num{position:absolute;right:128px;top:96px;width:400px;text-align:right;font-family:'Do Hyeon',Arial,sans-serif;font-size:220px;line-height:1;color:#262C36}
+.lesson h2{font-size:96px;margin-bottom:10px}.lesson .lhead{margin-bottom:32px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#B7C0CE}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+html,body{margin:0;background:#000}
+body.pres{height:100%;overflow:hidden}
+#deck{position:relative}
+.sw{position:relative;overflow:hidden}
+.sw>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;transform-origin:0 0;display:flex}
+.sw aside{display:none}
+body.pres .sw{display:none;position:fixed;left:50%;top:50%}
+body.pres .sw.on{display:block}
+body.list #deck{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0 90px}
+body.list .sw{border-radius:8px;box-shadow:0 4px 16px #0008}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000d 40%);font:15px 'Noto Sans KR',sans-serif;color:#f7f0f1;z-index:5;transition:opacity .3s}
+body.pres.mouse:not(.ui) #ui{opacity:0}
+#ui button,#ui a{font:inherit;color:inherit;background:#2a1c22;border:0;border-radius:10px;min-height:40px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#ui a{color:#f2c14e}
+#ui button:hover{background:#40272f}
+body.list #prev,body.list #next,body.list #cnt{display:none}
+#cnt{min-width:70px;text-align:center}
+#toc,#notes{position:fixed;z-index:6;background:#191216;color:#f7f0f1;border:2px solid #40272f;border-radius:16px;padding:14px;font:16px/1.5 'Noto Sans KR',sans-serif;display:none}
+#toc{left:50%;bottom:70px;transform:translateX(-50%);max-height:70vh;overflow:auto;width:min(420px,92vw)}
+#toc button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:10px;border-radius:8px;cursor:pointer}
+#toc button:hover{background:#2a1c22}
+#notes{right:12px;top:12px;width:min(460px,90vw);max-height:60vh;overflow:auto;white-space:pre-wrap}
+.show{display:block!important}
+@media (max-width:600px){#ui{font-size:14px}#ui button,#ui a{padding:6px 9px}#fsb{display:none!important}}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto!important;overflow:visible!important;background:#0c090b}#deck{display:block!important;padding:0!important}.sw{position:relative!important;display:block!important;left:0!important;top:0!important;transform:none!important;width:1920px!important;height:1080px!important;margin:0!important;border-radius:0!important;box-shadow:none!important;page-break-after:always;break-after:page}.sw>section{transform:none!important}#ui,#toc,#notes{display:none!important}*{animation:none!important}}
+</style></head><body>
+<div id="deck"><div class="sw"><section id="cover" style="justify-content:center">
+<svg aria-label="트로피와 숫자 카드, 주사위" viewBox="0 0 400 260" style="position:absolute;right:90px;top:200px;width:720px;height:468px"><rect x="40" y="200" width="320" height="18" rx="9" fill="#262c36"/><path d="M160 70h80v40a40 40 0 0 1-80 0z" fill="#ffc94a"/><rect x="190" y="150" width="20" height="30" fill="#ffc94a"/><rect x="165" y="178" width="70" height="20" rx="6" fill="#ff9f43"/><path d="M160 80h-22a22 22 0 0 0 22 30M240 80h22a22 22 0 0 1-22 30" stroke="#ffc94a" stroke-width="8" fill="none"/><g transform="rotate(-12 80 130)"><rect x="50" y="90" width="60" height="84" rx="10" fill="#3d6bff"/><text x="80" y="146" font-size="40" fill="#fff" text-anchor="middle" font-family="Do Hyeon">7</text></g><g transform="rotate(10 320 130)"><rect x="292" y="96" width="60" height="60" rx="12" fill="#f3f5f8"/><g fill="#121418"><circle cx="308" cy="112" r="6"/><circle cx="336" cy="140" r="6"/><circle cx="322" cy="126" r="6"/></g></g></svg>
+<p class="eyebrow">학기말 교과 연계 두뇌 리그 · 초등 3~6학년 · 4차시</p>
+<h1>마인드<br><span style="color:#3D6BFF">리그</span></h1>
+<p class="lede" style="margin-top:32px;width:900px">계산하고, 비교하고, 예측하고, 가능성을 따지는 모둠 두뇌 대회</p>
+<p class="foot">「마인드 리그」는 두뇌 서바이벌 예능 장르에서 영감을 받아 공개된 고전 게임 구조로 새로 만든 교실용 창작 게임이에요. 특정 방송의 공식 콘텐츠가 아니에요. CC BY-NC-SA 4.0</p>
+<aside>학기말 4차시 동안 모둠별로 칩을 모으는 두뇌 리그입니다. 웹앱은 https://yuna123-tech.github.io/brain-island/mind-league/ 에서 열고, 활동지 PDF는 같은 주소의 worksheets 폴더에 있습니다.</aside></section></div><div class="sw"><section id="overview" class="light">
+<p class="eyebrow">4차시 한눈에 · 2022 개정 교육과정 연계</p>
+<h2>무엇을 배우나요</h2>
+<table>
+<tr><th>차시</th><th>게임</th><th>3~4학년군</th><th>5~6학년군</th></tr>
+<tr><td>1</td><td><b>세 칸의 합</b></td><td>세 수의 덧셈 · [4수01-03]</td><td>세 수의 합 / 곱+합 혼합 계산 · [6수01-01]</td></tr>
+<tr><td>2</td><td><b>숫자 카드 입찰전</b></td><td>수의 크기 비교 · 카드 1~7</td><td>수의 크기 비교 · 카드 1~10 · 합리적 선택</td></tr>
+<tr><td>3</td><td><b>마음 읽기 수</b></td><td>혼자인 가장 작은 수(1~20)</td><td>평균 × 1/2 (0~100) · 평균, [6수01-09] 분수의 곱셈</td></tr>
+<tr><td>4</td><td><b>주사위 경주</b></td><td>두 수의 덧셈 · 자료 정리(그래프)</td><td>가능성 비교 · 경우의 수 탐색</td></tr>
+<tr><td>★</td><td><b>시상식</b></td><td colspan="2">칩 순위 · 전략 발표(국어 · 근거 들어 말하기) · 상장·수료증</td></tr>
+</table>
+<aside>웹앱 모둠 설정에서 학년군을 고르면 문제 범위와 성취기준 표시가 바뀝니다. 성취기준 코드는 교육부 고시 제2022-33호 수학과 교육과정 기준이며, 교과서 단원에 맞춰 확인해 주세요. 평균·가능성은 5~6학년군 ‘자료와 가능성’ 영역입니다.</aside></section></div><div class="sw"><section id="howto">
+<p class="eyebrow">운영 방법 · 모둠전</p>
+<h2>한 차시 40분, 이렇게 해요</h2>
+<div class="cols" style="gap:20px;flex:none">
+<div class="card" style="flex:1"><h3>5분 · 도입</h3><p>칩 순위 확인, 오늘의 목표</p></div>
+<div class="card" style="flex:1"><h3>5분 · 규칙·시범</h3><p>그림 슬라이드로 설명, 1판 시범</p></div>
+<div class="card" style="flex:1;border:3px solid #3D6BFF"><h3>20분 · 게임</h3><p>웹앱으로 진행, 모둠은 활동지에 기록</p></div>
+<div class="card" style="flex:1"><h3>5분 · 교과 정리</h3><p>활동지 ‘개념 확인’ 문제</p></div>
+<div class="card" style="flex:1"><h3>5분 · 성찰</h3><p>개인 출구 카드</p></div>
+</div>
+<div class="cols" style="gap:20px;flex:none;margin-top:24px">
+<div class="card" style="flex:1"><h3>모둠 번호 역할</h3><p>1 대표 · 2 기록 · 3 전략 · 4 시간·재료. 웹앱 위쪽 <b>대표 N번</b>을 라운드마다 눌러 바꿔요.</p></div>
+<div class="card" style="flex:1"><h3>준비물</h3><p>전자칠판, 모둠 화이트보드, 활동지 PDF 인쇄, 2차시 숫자 카드(활동지에 있음), 4차시 주사위(없으면 웹앱)</p></div>
+</div>
+<aside>칩은 그 컴퓨터 브라우저에 저장됩니다. 컴퓨터를 바꿀 때는 모둠 설정의 칩 백업을 쓰세요. 학생 개인정보는 필요 없습니다.</aside></section></div><div class="sw"><section id="d1" class="divider" style="background:#3D6BFF">
+<p class="dbig">01</p>
+<p class="dno">1차시</p>
+<h1>세 칸의 합</h1>
+<p class="dsub">세 칸을 골라 목표수를 완성하라</p>
+<p class="dtags"><span>수학 · 덧셈 / 혼합 계산</span><span>추론</span></p>
+<aside>1차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>
+</section>
+</div><div class="sw"><section id="p1">
+<p class="eyebrow">1차시 · 40분 수업 흐름 (교사용)</p>
+<h2 style="font-size:60px">세 수의 합(5~6: 곱+합)으로 목표수를 만드는 조합을 찾을 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>칩 순위, 세 수의 덧셈 복습 1문제</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>A·B·C 칸 고르는 법 시범</p></div><div class="blk" style="flex:20"><span class="min">10–30분</span><h3>게임</h3><p>2~3판. 모둠 화이트보드에 조합 찾기 → 대표가 칸 글자 발표</p></div><div class="blk" style="flex:5"><span class="min">30–35분</span><h3>개념 정리</h3><p>활동지: 같은 목표수를 만드는 다른 방법 찾기</p></div><div class="blk" style="flex:5"><span class="min">35–40분</span><h3>성찰</h3><p>출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>모둠 화이트보드, 활동지 1차시</p></div><div class="card"><h3>모두 참여 장치</h3><p>기록자는 찾은 조합 식을 활동지에, 대표는 라운드마다 교체</p></div><div class="card"><h3>관찰 포인트</h3><p>덧셈(5~6: 계산 순서)을 바르게 쓰며 체계적으로 찾는가</p></div></div>
+<aside>모둠전으로 운영합니다. 라운드마다 대표 번호를 바꾸고, 활동지는 모둠 기록지와 개인 출구 카드로 씁니다.</aside>
+</section>
+</div><div class="sw"><section id="s1" class="lesson">
+<p class="num">01</p>
+<div class="lhead"><p class="eyebrow">1차시 · 게임 방법</p><h2>세 칸의 합</h2><p class="lede">세 칸을 골라 목표수를 완성하라</p></div>
+<div class="cols"><div class="col"><h3>게임 방법</h3><ol><li>숫자판에서 칸 세 개를 골라 목표수를 만들어요.</li><li>3~4: 세 수의 합 / 5~6: 세 수의 합, 또는 두 수의 곱 + 한 수</li><li>처음 찾은 조합 +1, 이미 나왔거나 틀리면 −1</li><li>“다 찾았다!”가 맞으면 +3. 점수 1·2·3위에 칩 5·3·2</li></ol></div><div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 덧셈 / 혼합 계산</span><span class="tag">추론</span></p><h3 style="margin-top:20px">학습 목표</h3><p>세 수의 합(5~6: 곱+합)으로 목표수를 만드는 조합을 찾을 수 있다</p><h3 style="margin-top:28px">생각 질문</h3><p class="q">“빠짐없이 찾으려면 어떤 순서로 살펴봐야 할까?”</p></div></div>
+<aside>규칙은 그림 슬라이드로 한 번 더 보여 주세요.</aside>
+</section>
+</div><div class="sw"><section id="v1">
+<p class="eyebrow">1차시 · 그림으로 보는 게임 방법</p>
+<h2>세 칸의 합</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="3×3 숫자판과 목표 15"><rect x="14" y="14" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="62.0" y="81.19999999999999" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">4</text><rect x="118" y="14" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="166.0" y="81.19999999999999" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">7</text><rect x="222" y="14" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="270.0" y="81.19999999999999" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">2</text><rect x="14" y="118" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="62.0" y="185.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">9</text><rect x="118" y="118" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="166.0" y="185.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">5</text><rect x="222" y="118" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="270.0" y="185.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">1</text><rect x="14" y="222" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="62.0" y="289.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">6</text><rect x="118" y="222" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="166.0" y="289.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">3</text><rect x="222" y="222" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="270.0" y="289.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#F3F5F8" text-anchor="middle">8</text><rect x="334" y="110" width="110" height="110" rx="24" fill="#3D6BFF"/><text x="389" y="188" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#fff" text-anchor="middle">15</text></svg><h3><span class="n">1</span> 숫자판과 목표수</h3><p>A~I 칸에 숫자가 있어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="4, 9, 2를 골라 15"><rect x="14" y="40" width="120" height="120" rx="16" fill="#2a2410" stroke="#FFC94A" stroke-width="4"/><text x="74.0" y="124.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#FFC94A" text-anchor="middle">4</text><rect x="164" y="40" width="120" height="120" rx="16" fill="#2a2410" stroke="#FFC94A" stroke-width="4"/><text x="224.0" y="124.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#FFC94A" text-anchor="middle">9</text><rect x="314" y="40" width="120" height="120" rx="16" fill="#2a2410" stroke="#FFC94A" stroke-width="4"/><text x="374.0" y="124.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#FFC94A" text-anchor="middle">2</text><text x="228" y="260" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="52" fill="#2FD6A3" text-anchor="middle">4 + 9 + 2 = 15</text></svg><h3><span class="n">2</span> 세 칸 고르기</h3><p>합이 목표수가 되면 정답!</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="3×4+3=15"><text x="228" y="150" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="70" fill="#F3F5F8" text-anchor="middle">3 × 4 + 3</text><text x="228" y="250" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="60" fill="#2FD6A3" text-anchor="middle">= 15 정답!</text></svg><h3><span class="n">3</span> 5~6학년군 도전</h3><p>두 수의 곱 + 한 수</p></div></div>
+<aside>학생이 보는 화면입니다. 1, 2, 3 순서로 설명하세요.</aside>
+</section>
+</div><div class="sw"><section id="w1" class="guide">
+<p class="eyebrow">1차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g1.jpg" alt="세 칸의 합 웹앱 화면"><div class="gsteps"><ol><li>위쪽 <b>방식</b>(5~6: 합 / 곱+합)과 <b>틀리면 −1</b>을 정하고 <b>새 판</b>.</li><li>모둠이 말한 칸 3개를 눌러 고르고, 모둠을 골라 <b>확인</b>.</li><li><b>“다 찾았다!” 확인</b>으로 마무리 도전.</li><li><b>판 끝내기·칩 지급</b>: 1·2·3위에 칩 5·3·2.</li></ol><p class="gtip">정답 모두 보기는 판이 끝난 뒤 눌러 주세요.</p></div></div>
+<aside>버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+</div><div class="sw"><section id="d2" class="divider" style="background:#3D6BFF">
+<p class="dbig">02</p>
+<p class="dno">2차시</p>
+<h1>숫자 카드 입찰전</h1>
+<p class="dsub">한 번 낸 카드는 다시 못 쓴다</p>
+<p class="dtags"><span>수학 · 수의 크기 비교</span><span>사회 · 합리적 선택</span></p>
+<aside>2차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>
+</section>
+</div><div class="sw"><section id="p2">
+<p class="eyebrow">2차시 · 40분 수업 흐름 (교사용)</p>
+<h2 style="font-size:60px">한정된 카드를 언제 쓸지 계획하며 수의 크기를 비교할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>“가진 것이 한정되면 어떻게 고를까?”</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>카드 나누기, 시범 1판</p></div><div class="blk" style="flex:20"><span class="min">10–30분</span><h3>게임</h3><p>상품 7장(5~6: 10장). 화이트보드에 카드 번호 → 동시에 들기 → 입력</p></div><div class="blk" style="flex:5"><span class="min">30–35분</span><h3>개념 정리</h3><p>활동지: 남은 카드로 얻을 수 있는 최고 점수</p></div><div class="blk" style="flex:5"><span class="min">35–40분</span><h3>성찰</h3><p>출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>활동지 숫자 카드(오려서 모둠당 한 벌), 화이트보드</p></div><div class="card"><h3>모두 참여 장치</h3><p>카드 결정 전 모둠원이 돌아가며 의견 한 번씩</p></div><div class="card"><h3>관찰 포인트</h3><p>카드를 아끼거나 쓰는 까닭을 말하는가</p></div></div>
+<aside>모둠전으로 운영합니다. 라운드마다 대표 번호를 바꾸고, 활동지는 모둠 기록지와 개인 출구 카드로 씁니다.</aside>
+</section>
+</div><div class="sw"><section id="s2" class="lesson">
+<p class="num">02</p>
+<div class="lhead"><p class="eyebrow">2차시 · 게임 방법</p><h2>숫자 카드 입찰전</h2><p class="lede">한 번 낸 카드는 다시 못 쓴다</p></div>
+<div class="cols"><div class="col"><h3>게임 방법</h3><ol><li>모둠마다 숫자 카드 한 벌(3~4: 1~7 / 5~6: 1~10)</li><li>상품 카드가 공개되면 카드 한 장을 몰래 내요</li><li>가장 큰 카드가 상품 점수를 가져가요. 낸 카드는 다시 못 써요</li><li>최고 카드가 같으면 3~4는 상품이 쌓이고, 5~6은 겹치지 않은 다음 높은 카드가 가져가요</li></ol></div><div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 수의 크기 비교</span><span class="tag">사회 · 합리적 선택</span></p><h3 style="margin-top:20px">학습 목표</h3><p>한정된 카드를 언제 쓸지 계획하며 수의 크기를 비교할 수 있다</p><h3 style="margin-top:28px">생각 질문</h3><p class="q">“큰 카드를 언제 쓰는 게 좋을까?”</p></div></div>
+<aside>규칙은 그림 슬라이드로 한 번 더 보여 주세요.</aside>
+</section>
+</div><div class="sw"><section id="v2">
+<p class="eyebrow">2차시 · 그림으로 보는 게임 방법</p>
+<h2>숫자 카드 입찰전</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="숫자 카드 1~5"><rect x="10" y="110" width="78" height="110" rx="16" fill="#3D6BFF" stroke="#3D6BFF" stroke-width="4"/><text x="49.0" y="187.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="56" fill="#fff" text-anchor="middle">1</text><rect x="100" y="110" width="78" height="110" rx="16" fill="#3D6BFF" stroke="#3D6BFF" stroke-width="4"/><text x="139.0" y="187.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="56" fill="#fff" text-anchor="middle">2</text><rect x="190" y="110" width="78" height="110" rx="16" fill="#3D6BFF" stroke="#3D6BFF" stroke-width="4"/><text x="229.0" y="187.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="56" fill="#fff" text-anchor="middle">3</text><rect x="280" y="110" width="78" height="110" rx="16" fill="#3D6BFF" stroke="#3D6BFF" stroke-width="4"/><text x="319.0" y="187.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="56" fill="#fff" text-anchor="middle">4</text><rect x="370" y="110" width="78" height="110" rx="16" fill="#3D6BFF" stroke="#3D6BFF" stroke-width="4"/><text x="409.0" y="187.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="56" fill="#fff" text-anchor="middle">5</text></svg><h3><span class="n">1</span> 카드 한 벌씩</h3><p>1부터 10까지(3~4는 7까지)</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="상품 8, 뒤집힌 카드"><rect x="20" y="60" width="150" height="200" rx="20" fill="#FFC94A"/><text x="95" y="190" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="100" fill="#2a1d00" text-anchor="middle">8</text><rect x="200" y="90" width="70" height="100" rx="12" fill="#262C36" stroke="#5C85FF" stroke-width="4"/><text x="235" y="160" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#B7C0CE" text-anchor="middle">?</text><rect x="284" y="90" width="70" height="100" rx="12" fill="#262C36" stroke="#5C85FF" stroke-width="4"/><text x="319" y="160" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#B7C0CE" text-anchor="middle">?</text><rect x="368" y="90" width="70" height="100" rx="12" fill="#262C36" stroke="#5C85FF" stroke-width="4"/><text x="403" y="160" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="50" fill="#B7C0CE" text-anchor="middle">?</text></svg><h3><span class="n">2</span> 상품 공개, 몰래 내기</h3><p>화이트보드에 적고 동시에 들어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="9가 낙찰"><rect x="30" y="90" width="100" height="130" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="80.0" y="181.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#F3F5F8" text-anchor="middle">5</text><rect x="178" y="60" width="100" height="160" rx="16" fill="#FFC94A" stroke="#FFC94A" stroke-width="4"/><text x="228.0" y="172.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="80" fill="#2a1d00" text-anchor="middle">9</text><rect x="326" y="90" width="100" height="130" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="376.0" y="181.0" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#F3F5F8" text-anchor="middle">7</text><text x="228" y="300" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="46" fill="#2FD6A3" text-anchor="middle">9 낙찰! +8점</text></svg><h3><span class="n">3</span> 가장 큰 카드가 낙찰</h3><p>낸 카드는 다시 못 써요</p></div></div>
+<aside>학생이 보는 화면입니다. 1, 2, 3 순서로 설명하세요.</aside>
+</section>
+</div><div class="sw"><section id="w2" class="guide">
+<p class="eyebrow">2차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g2.jpg" alt="숫자 카드 입찰전 웹앱 화면"><div class="gsteps"><ol><li>처음부터 누르면 카드 한 벌과 상품 순서가 섞여요.</li><li>모둠별 칸에 낼 카드 번호를 입력(가려짐). 이미 낸 카드는 막혀요.</li><li><b>동시에 공개</b> → 막대그래프와 낙찰 결과 → <b>다음 상품</b>.</li><li>끝나면 <b>칩 지급</b>: 점수 1·2·3위에 칩 5·3·2.</li></ol><p class="gtip">각 모둠 칸 아래에 남은 카드가 보여요.</p></div></div>
+<aside>버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+</div><div class="sw"><section id="d3" class="divider" style="background:#3D6BFF">
+<p class="dbig">03</p>
+<p class="dno">3차시</p>
+<h1>마음 읽기 수</h1>
+<p class="dsub">다른 모둠의 생각을 읽어라</p>
+<p class="dtags"><span>수학 · 수 비교 / 평균</span><span>국어 · 근거 들어 예측하기</span></p>
+<aside>3차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>
+</section>
+</div><div class="sw"><section id="p3">
+<p class="eyebrow">3차시 · 40분 수업 흐름 (교사용)</p>
+<h2 style="font-size:60px">다른 모둠의 선택을 근거를 들어 예측하고, (5~6) 평균을 구할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>“다른 사람은 무엇을 고를까?”</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>예시 라운드로 결과 계산 시범</p></div><div class="blk" style="flex:18"><span class="min">10–28분</span><h3>게임</h3><p>5라운드. 화이트보드에 수 → 동시에 들기 → 입력·공개</p></div><div class="blk" style="flex:7"><span class="min">28–35분</span><h3>개념 정리</h3><p>활동지: 3~4 수 비교 / 5~6 평균과 그 절반 구하기</p></div><div class="blk" style="flex:5"><span class="min">35–40분</span><h3>성찰</h3><p>출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>화이트보드, 활동지 3차시</p></div><div class="card"><h3>모두 참여 장치</h3><p>적기 전에 모둠원이 예측 근거 한 문장씩</p></div><div class="card"><h3>관찰 포인트</h3><p>예측의 근거를 말하는가, 평균을 바르게 구하는가</p></div></div>
+<aside>모둠전으로 운영합니다. 라운드마다 대표 번호를 바꾸고, 활동지는 모둠 기록지와 개인 출구 카드로 씁니다.</aside>
+</section>
+</div><div class="sw"><section id="s3" class="lesson">
+<p class="num">03</p>
+<div class="lhead"><p class="eyebrow">3차시 · 게임 방법</p><h2>마음 읽기 수</h2><p class="lede">다른 모둠의 생각을 읽어라</p></div>
+<div class="cols"><div class="col"><h3>게임 방법</h3><ol><li>모든 모둠이 몰래 수 하나를 적어요</li><li>3~4: 1~20 중 아무도 겹치지 않은 가장 작은 수가 승리</li><li>5~6: 0~100 중 평균 × 1/2에 가장 가까운 수가 승리</li><li>라운드마다 이긴 모둠 +2칩</li></ol></div><div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 수 비교 / 평균</span><span class="tag">국어 · 근거 들어 예측하기</span></p><h3 style="margin-top:20px">학습 목표</h3><p>다른 모둠의 선택을 근거를 들어 예측하고, (5~6) 평균을 구할 수 있다</p><h3 style="margin-top:28px">생각 질문</h3><p class="q">“모두가 똑똑하게 생각하면 답은 어디로 가까워질까?”</p></div></div>
+<aside>규칙은 그림 슬라이드로 한 번 더 보여 주세요.</aside>
+</section>
+</div><div class="sw"><section id="v3">
+<p class="eyebrow">3차시 · 그림으로 보는 게임 방법</p>
+<h2>마음 읽기 수</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="화이트보드 12"><rect x="98" y="40" width="260" height="200" rx="20" fill="#F3F5F8"/><text x="228" y="180" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="120" fill="#121418" text-anchor="middle">12</text><text x="228" y="300" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="44" fill="#FFC94A" text-anchor="middle">쉿! 비밀</text></svg><h3><span class="n">1</span> 몰래 수 쓰기</h3><p>다른 모둠의 생각을 예측해요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="1과 1 겹침, 3이 승리"><rect x="20" y="80" width="96" height="96" rx="16" fill="#262C36" stroke="#333B48" stroke-width="4"/><text x="68.0" y="147.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#B7C0CE" text-anchor="middle">1</text><rect x="130" y="80" width="96" height="96" rx="16" fill="#262C36" stroke="#333B48" stroke-width="4"/><text x="178.0" y="147.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#B7C0CE" text-anchor="middle">1</text><rect x="240" y="80" width="96" height="96" rx="16" fill="#2FD6A3" stroke="#2FD6A3" stroke-width="4"/><text x="288.0" y="147.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#062b20" text-anchor="middle">3</text><rect x="350" y="80" width="96" height="96" rx="16" fill="#0D0F13" stroke="#333B48" stroke-width="4"/><text x="398.0" y="147.2" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="58" fill="#F3F5F8" text-anchor="middle">5</text><path d="M30 110l76 50M106 110l-76 50M140 110l76 50M216 110l-76 50" stroke="#FF6B5B" stroke-width="8"/><text x="228" y="270" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="56" fill="#2FD6A3" text-anchor="middle">3 승리!</text></svg><h3><span class="n">2</span> 3~4: 혼자인 가장 작은 수</h3><p>겹친 수는 탈락</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="평균 30, 목표 15"><text x="228" y="110" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="64" fill="#F3F5F8" text-anchor="middle">평균 30</text><text x="228" y="200" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="64" fill="#FFC94A" text-anchor="middle">× 1/2 = 15</text><text x="228" y="290" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="30" fill="#2FD6A3" text-anchor="middle">15에 가장 가까운 모둠 승리</text></svg><h3><span class="n">3</span> 5~6: 평균의 절반</h3><p>평균 × 1/2에 가장 가까운 수</p></div></div>
+<aside>학생이 보는 화면입니다. 1, 2, 3 순서로 설명하세요.</aside>
+</section>
+</div><div class="sw"><section id="w3" class="guide">
+<p class="eyebrow">3차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g3.jpg" alt="마음 읽기 수 웹앱 화면"><div class="gsteps"><ol><li>모둠별 칸에 수를 입력(가려짐). 범위를 벗어나면 안내가 떠요.</li><li><b>동시에 공개</b>: 수직선에 모든 수가 표시돼요.</li><li>3~4는 겹친 수와 혼자인 수, 5~6은 합 ÷ 모둠 수 = 평균 → × 1/2 계산이 보여요.</li><li>이긴 모둠은 자동으로 +2칩. <b>다음 라운드</b>로 5라운드.</li></ol><p class="gtip">계산 과정을 칠판에 함께 써 보면 교과 정리가 쉬워요.</p></div></div>
+<aside>버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+</div><div class="sw"><section id="d4" class="divider" style="background:#3D6BFF">
+<p class="dbig">04</p>
+<p class="dno">4차시</p>
+<h1>주사위 경주</h1>
+<p class="dsub">어떤 말이 가장 자주 달릴까</p>
+<p class="dtags"><span>수학 · 덧셈 / 가능성</span><span>자료 정리</span></p>
+<aside>4차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>
+</section>
+</div><div class="sw"><section id="p4">
+<p class="eyebrow">4차시 · 40분 수업 흐름 (교사용)</p>
+<h2 style="font-size:60px">두 주사위 합의 경우를 찾아 가능성을 비교할 수 있다(3~4: 덧셈과 그래프)</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>“2와 7 중 어느 쪽이 더 자주 나올까?”</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>말 고르기, 굴리기 시범</p></div><div class="blk" style="flex:18"><span class="min">10–28분</span><h3>게임</h3><p>경주 2판. 기록자는 나온 합을 활동지 표에 표시</p></div><div class="blk" style="flex:7"><span class="min">28–35분</span><h3>개념 정리</h3><p>활동지: 합 만드는 방법 표(36칸) 완성</p></div><div class="blk" style="flex:5"><span class="min">35–40분</span><h3>성찰</h3><p>출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>주사위 2개(없으면 웹앱), 활동지 4차시</p></div><div class="card"><h3>모두 참여 장치</h3><p>굴릴 때마다 대표가 합을 크게 말하고 기록자가 표시</p></div><div class="card"><h3>관찰 포인트</h3><p>합의 경우의 수로 결과를 설명하는가</p></div></div>
+<aside>모둠전으로 운영합니다. 라운드마다 대표 번호를 바꾸고, 활동지는 모둠 기록지와 개인 출구 카드로 씁니다.</aside>
+</section>
+</div><div class="sw"><section id="s4" class="lesson">
+<p class="num">04</p>
+<div class="lhead"><p class="eyebrow">4차시 · 게임 방법</p><h2>주사위 경주</h2><p class="lede">어떤 말이 가장 자주 달릴까</p></div>
+<div class="cols"><div class="col"><h3>게임 방법</h3><ol><li>2~12번 말 11마리가 출발해요</li><li>모둠마다 응원할 말 두 마리를 골라요</li><li>두 주사위 눈의 합과 같은 번호의 말이 한 칸 전진</li><li>1등 말을 고른 모둠 +4칩, 2등 말 +2칩</li></ol></div><div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 덧셈 / 가능성</span><span class="tag">자료 정리</span></p><h3 style="margin-top:20px">학습 목표</h3><p>두 주사위 합의 경우를 찾아 가능성을 비교할 수 있다(3~4: 덧셈과 그래프)</p><h3 style="margin-top:28px">생각 질문</h3><p class="q">“7번 말은 왜 자주 달릴까?”</p></div></div>
+<aside>규칙은 그림 슬라이드로 한 번 더 보여 주세요.</aside>
+</section>
+</div><div class="sw"><section id="v4">
+<p class="eyebrow">4차시 · 그림으로 보는 게임 방법</p>
+<h2>주사위 경주</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="말 번호 2~12"><rect x="14" y="40" width="62" height="90" rx="12" fill="#262C36"/><text x="45" y="100" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">2</text><rect x="88" y="40" width="62" height="90" rx="12" fill="#262C36"/><text x="119" y="100" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">3</text><rect x="162" y="40" width="62" height="90" rx="12" fill="#262C36"/><text x="193" y="100" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">4</text><rect x="236" y="40" width="62" height="90" rx="12" fill="#262C36"/><text x="267" y="100" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">5</text><rect x="310" y="40" width="62" height="90" rx="12" fill="#262C36"/><text x="341" y="100" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">6</text><rect x="384" y="40" width="62" height="90" rx="12" fill="#3D6BFF"/><text x="415" y="100" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">7</text><rect x="14" y="160" width="62" height="90" rx="12" fill="#3D6BFF"/><text x="45" y="220" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">8</text><rect x="88" y="160" width="62" height="90" rx="12" fill="#262C36"/><text x="119" y="220" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">9</text><rect x="162" y="160" width="62" height="90" rx="12" fill="#262C36"/><text x="193" y="220" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">10</text><rect x="236" y="160" width="62" height="90" rx="12" fill="#262C36"/><text x="267" y="220" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">11</text><rect x="310" y="160" width="62" height="90" rx="12" fill="#262C36"/><text x="341" y="220" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="40" fill="#F3F5F8" text-anchor="middle">12</text></svg><h3><span class="n">1</span> 말 두 마리 고르기</h3><p>2~12 중에서 응원할 말</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="3과 4, 합 7"><rect x="60" y="70" width="120" height="120" rx="22" fill="#F3F5F8"/><rect x="250" y="70" width="120" height="120" rx="22" fill="#F3F5F8"/><g fill="#121418"><circle cx="90" cy="100" r="11"/><circle cx="120" cy="130" r="11"/><circle cx="150" cy="160" r="11"/><circle cx="280" cy="100" r="11"/><circle cx="340" cy="100" r="11"/><circle cx="280" cy="160" r="11"/><circle cx="340" cy="160" r="11"/></g><text x="228" y="290" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="44" fill="#FFC94A" text-anchor="middle">3 + 4 = 7번 말 전진</text></svg><h3><span class="n">2</span> 주사위 두 개 굴리기</h3><p>두 눈의 합만큼의 말이 전진</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="합 7은 6가지"><text x="228" y="120" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="36" fill="#B7C0CE" text-anchor="middle">합 7을 만드는 방법</text><text x="228" y="200" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="52" fill="#F3F5F8" text-anchor="middle">1+6 2+5 3+4</text><text x="228" y="270" font-family="Do Hyeon, Noto Sans KR, sans-serif" font-size="52" fill="#F3F5F8" text-anchor="middle">4+3 5+2 6+1</text></svg><h3><span class="n">3</span> 결승선 먼저!</h3><p>합의 경우가 많을수록 자주 나와요</p></div></div>
+<aside>학생이 보는 화면입니다. 1, 2, 3 순서로 설명하세요.</aside>
+</section>
+</div><div class="sw"><section id="w4" class="guide">
+<p class="eyebrow">4차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g4.jpg" alt="주사위 경주 웹앱 화면"><div class="gsteps"><ol><li>모둠마다 말 두 마리를 고르고 <b>경주 시작</b>.</li><li><b>굴리기</b>(또는 <b>자동 진행</b>)로 경주. 진짜 주사위를 굴리고 합만 입력해도 좋아요.</li><li>1등 말이 나오면 칩이 자동 지급돼요.</li><li><b>나온 합 그래프</b>를 펼쳐 가능성을 이야기해요.</li></ol><p class="gtip">5~6은 36가지 경우 표와 그래프를 비교해 보세요.</p></div></div>
+<aside>버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+</div><div class="sw"><section id="dF" class="divider" style="background:#FF6B5B">
+<p class="dbig">★</p>
+<p class="dno">마무리</p>
+<h1>시상식</h1>
+<p class="dsub">칩 순위 발표, 전략 발표, 상장과 수료증</p>
+<p class="dtags"><span>국어 · 근거 들어 발표하기</span><span>창체 · 학기말 공동체</span></p>
+<aside>4차시 마지막 10분이나 별도 1차시로 운영합니다.</aside>
+</section>
+</div><div class="sw"><section id="wF" class="guide">
+<p class="eyebrow">시상식 · 웹앱 사용법</p>
+<h2>상장과 수료증 만들기</h2>
+<div class="gcols"><img src="screenshots/final.jpg" alt="상장 미리 보기 화면"><div class="gsteps"><ol><li><b>시상식</b> 화면에서 시상대와 칩 순위를 보여 줘요.</li><li>아래 <b>상장 · 수료증 만들기</b>에서 학교·반, 담임, 날짜를 적어요.</li><li>모둠 상장은 상 이름(우승, 전략상 …)을 고칠 수 있고, 개인 수료증은 이름을 한 줄에 한 명씩.</li><li><b>모두 인쇄</b>(A4 가로) 또는 <b>이미지로 저장(PNG)</b>.</li></ol><p class="gtip">깃허브 주소에서 열어야 인쇄·저장이 돼요.</p></div></div>
+<aside>모든 모둠이 상을 받도록 상 이름을 다양하게 정해 주세요.</aside>
+</section>
+</div><div class="sw"><section id="tips" class="light">
+<p class="eyebrow">선생님 안내</p>
+<h2>바로 수업하려면</h2>
+<div class="cols" style="gap:28px;flex:none">
+<div class="card" style="flex:1"><h3>웹앱</h3><p>yuna123-tech.github.io/brain-island/mind-league/<br>첫 화면 <b>사용 설명서</b> → <b>모둠 설정</b>에서 학년군·모둠 수 정하기</p></div>
+<div class="card" style="flex:1"><h3>활동지 PDF</h3><p>차시별 모둠 기록지(3~4 / 5~6), 숫자 카드, 출구 카드, 리그 점수표, 정답. A4로 바로 인쇄</p></div>
+<div class="card" style="flex:1"><h3>칩 저장</h3><p>칩은 그 컴퓨터 브라우저에 저장. 컴퓨터를 바꾸면 <b>칩 백업</b> 코드로 옮기기</p></div>
+</div>
+<p class="mut" style="margin-top:40px">「마인드 리그」 · 개굴쌤 · CC BY-NC-SA 4.0 (비영리 수업 사용 자유, 판매 금지, 출처 표시)<br>두뇌 서바이벌 예능 장르에서 영감을 받아 고전 게임 구조로 새로 만든 창작 게임이에요. 특정 방송의 공식 콘텐츠가 아니에요.</p>
+<aside>활동지 PDF: https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf</aside></section></div></div>
+<div id="toc" role="dialog" aria-label="차시 목록"><button data-go="0">소개와 운영 방법</button><button data-go="3">1차시 세 칸의 합</button><button data-go="8">2차시 숫자 카드 입찰전</button><button data-go="13">3차시 마음 읽기 수</button><button data-go="18">4차시 주사위 경주</button><button data-go="23">시상식과 상장</button><button data-go="25">선생님 안내</button></div>
+<div id="notes" role="dialog" aria-label="발표자 노트"></div>
+<div id="ui"><button id="prev" aria-label="이전">◀ 이전</button><span id="cnt"></span><button id="next" aria-label="다음">다음 ▶</button><button id="tocb">차시 목록</button><button id="noteb">노트(N)</button><button id="modeb">목록 보기</button><button id="fsb">전체 화면(F)</button><a href="../" style="color:#f2c14e;padding:0 8px">웹앱 열기</a></div>
+<script>{
+const W=[...document.querySelectorAll('.sw')],N=W.length,B=document.body;let i=0,mode='';
+const portrait=()=>innerWidth<700&&innerHeight>innerWidth;
+const layout=()=>{if(mode==='pres'){const k=Math.min(innerWidth/1920,innerHeight/1080);W.forEach(w=>{w.style.width=1920*k+'px';w.style.height=1080*k+'px';w.style.transform='translate(-50%,-50%)';w.firstElementChild.style.transform=`scale(${k})`})}
+ else{const k=Math.min(innerWidth-16,1280)/1920;W.forEach(w=>{w.style.width=1920*k+'px';w.style.height=1080*k+'px';w.style.transform='';w.firstElementChild.style.transform=`scale(${k})`})}};
+const setMode=m=>{mode=m;B.classList.toggle('pres',m==='pres');B.classList.toggle('list',m==='list');document.getElementById('modeb').textContent=m==='pres'?'목록 보기':'한 장씩 보기';layout();if(m==='list')W[i].scrollIntoView({block:'start'});else go(i)};
+const go=n=>{i=Math.max(0,Math.min(N-1,n));W.forEach((w,j)=>w.classList.toggle('on',j===i));document.getElementById('cnt').textContent=`${i+1} / ${N}`;
+ const a=W[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'(노트 없음)';history.replaceState(null,'','#slide-'+(i+1));if(mode==='list')W[i].scrollIntoView({behavior:'smooth',block:'start'})};
+const m=location.hash.match(/slide-(\d+)/);i=m?+m[1]-1:0;
+setMode(portrait()?'list':'pres');go(i);
+let lastP=portrait();addEventListener('resize',()=>{const p=portrait();if(p!==lastP){lastP=p;setMode(p?'list':'pres')}else layout()});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(mode!=='list')return;es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5){i=W.indexOf(e.target);const a=W[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';history.replaceState(null,'','#slide-'+(i+1))}})},{threshold:.5});W.forEach(w=>io.observe(w))}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('modeb').onclick=()=>setMode(mode==='pres'?'list':'pres');
+const tog=id=>document.getElementById(id).classList.toggle('show');
+document.getElementById('tocb').onclick=()=>tog('toc');document.getElementById('noteb').onclick=()=>tog('notes');
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};document.getElementById('fsb').onclick=fs;
+document.querySelectorAll('#toc [data-go]').forEach(b=>b.onclick=()=>{tog('toc');go(+b.dataset.go)});
+addEventListener('keydown',e=>{if(mode!=='pres'&&!['n','N','f','F'].includes(e.key))return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='n'||e.key==='N')tog('notes');else if(e.key==='f'||e.key==='F')fs()});
+document.getElementById('deck').addEventListener('click',e=>{if(mode!=='pres'||e.target.closest('a'))return;go(e.clientX>innerWidth/3?i+1:i-1)});
+let x0=null,y0=null,ht;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;B.classList.add('mouse','ui');clearTimeout(ht);ht=setTimeout(()=>B.classList.remove('ui'),3000)},{passive:true});
+addEventListener('touchend',e=>{if(x0==null||mode!=='pres')return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?i+1:i-1);x0=null});
+addEventListener('mousemove',()=>{B.classList.add('mouse','ui');clearTimeout(ht);ht=setTimeout(()=>B.classList.remove('ui'),2500)});
+}</script></body></html>

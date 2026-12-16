@@ -34,3 +34,9 @@
 ## 슬라이드
 - `slides/project/`는 Claude Slides 형식 원본입니다. 원본 덱은 Claude 아티팩트에도 있습니다(DEVLOG 참고).
 - 슬라이드를 고치면 `python3 slides/build_web_slides.py`로 `slides/index.html`(공유용 웹 버전)을 다시 만들고, PDF(`slides/brain-island-slides.pdf`)도 브라우저 인쇄(1920×1080, 여백 0, 배경 포함)로 다시 뽑으세요.
+
+## 마인드 리그 (`mind-league/`)
+- 학기말 4차시 리그. 웹앱 `mind-league/index.html`(키 `mindLeague`, 점수 이름 "칩", `S.grade` 34/56). 게임: 세 칸의 합(`G1`), 숫자 카드 입찰전(`G2`), 마음 읽기 수(`G3`), 주사위 경주(`G4`), 시상식+상장(`fin`). 칩 지급은 `award`, 순위 지급은 `rankAward`.
+- 원칙: 더 지니어스 등 방송 게임을 옮기지 않고 고전 게임 구조로 새로 만든 원작. 이름·규칙·화면 모두 독자적으로.
+- 화면: 숯색 #121418, 코발트 #3d6bff, 민트 #2fd6a3, 산호 #ff6b5b, 해 #ffc94a. 제목 Do Hyeon.
+- 슬라이드 `mind-league/slides/make_slides.py` → `build_web_slides.py` → PDF. 활동지 `mind-league/worksheets/make_worksheets.py` → A4 PDF(넘침 0 확인).
