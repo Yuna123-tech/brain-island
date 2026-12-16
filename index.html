@@ -431,7 +431,7 @@ function fin(){const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.stars-a.star
 window.A={
  adj:(i,n)=>{award(i,n,'선생님 조정');home()},
  rename:(i,v)=>{S.teams[i].name=v.trim()||S.teams[i].name;save();chips()},
- resetTeams:()=>{const n=+$('#tn').value,s=+$('#ts').value||0,old=S.teams;S.teams=mk(n).map((t,i)=>({name:old[i]?.name||t.name,stars:s,zone:'life'}));S.log=[];S.finals=[];G4.items=[];G5.pairs=[];save();chips();home();toast('새 게임 준비 완료')},
+ resetTeams:()=>{const n=+$('#tn').value,s=+$('#ts').value||0,old=S.teams;S.teams=mk(n).map((t,i)=>({name:old[i]?.name||t.name,stars:s,zone:'life'}));S.log=[];S.finals=[];G4.items=[];G5.pairs=[];G1.part=null;G1.mode='main';G1.reward=3;G1.secret='';G3.started=false;G3.prison=G3.exile=false;G10.started=false;G8.cards=[];Object.assign(G9,{round:1,phase:'pick',res:null});G6.team='';save();chips();home();toast('새 게임 준비 완료')},
  g1reset:()=>{g1new();g1()},g1show:()=>{G1.reveal=!G1.reveal;g1()},
  g1skip:()=>{G1.turn++;G1.msg='';g1()},
  g1guess:()=>{const v=$('#g1in').value.trim();

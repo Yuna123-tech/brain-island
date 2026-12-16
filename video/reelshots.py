@@ -1,0 +1,48 @@
+import asyncio
+from playwright.async_api import async_playwright
+CSS=open('/home/claude/vid/fonts.css').read()+'.toast{display:none!important}'
+O='/home/claude/vid2/'
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':800},device_scale_factor=1.5)
+    errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.route("**/fonts.googleapis.com/**",lambda r:r.abort())
+    await pg.goto('file:///home/claude/brain-island/index.html'); await pg.evaluate("localStorage.clear()"); await pg.reload()
+    for i,n in enumerate(['번개팀','두뇌팀','별빛팀','불꽃팀','바람팀','파도팀']): await pg.evaluate(f"A.rename({i},'{n}')")
+    for i,d in enumerate([4,2,5,1,3,0]):
+      for _ in range(d): await pg.evaluate(f"A.adj({i},1)")
+    async def shot(name,h=None,prep=None,scroll=None):
+      if h: await pg.evaluate(f"location.hash='{h}'"); await pg.wait_for_timeout(250)
+      await pg.add_style_tag(content=CSS)
+      if prep: await pg.evaluate(prep); await pg.wait_for_timeout(200)
+      await pg.evaluate("document.querySelectorAll('details.rule').forEach(d=>d.open=false)")
+      if scroll: await pg.evaluate(f"(()=>{{const e=document.querySelector('{scroll}');e.scrollIntoView();window.scrollBy(0,-110)}})()")
+      else: await pg.evaluate("window.scrollTo(0,0)")
+      await pg.wait_for_timeout(400); await pg.screenshot(path=O+name+'.jpg',type='jpeg',quality=92)
+    await shot('home','home')
+    await shot('teams','home',None,'#teams')
+    await shot('grid','home',None,'.grid')
+    await pg.evaluate("location.hash='g2'"); await pg.wait_for_timeout(200)
+    await pg.click('text=풀이 보기'); sol=(await pg.inner_text('.stage .big.ok')).split('=')[0].strip(); await pg.click('text=풀이 숨기기')
+    await pg.select_option('#g2t','1'); await pg.fill('#g2in',sol); await pg.click('button.gold:has-text("확인")')
+    await shot('g2',None,None,'.stage')
+    await pg.evaluate("location.hash='g5'"); await pg.wait_for_timeout(200)
+    await pg.evaluate("A.g5pick('0a','C');A.g5pick('0b','C');A.g5pick('1a','D');A.g5pick('1b','C');A.g5pick('2a','D');A.g5pick('2b','D');A.g5reveal()")
+    await shot('g5',None,None,'.pairs')
+    await shot('quick','home',"document.querySelector('#qpb').click()")
+    await pg.evaluate("document.querySelector('#qpop').hidden=true")
+    await shot('map','map',"A.jailCall()")
+    await pg.evaluate("A.zone(2,'life');A.zone(3,'exile');A.zone(1,'life')")
+    await shot('tasks','tasks',None,'.zones')
+    await pg.evaluate("location.hash='g1'"); await pg.wait_for_timeout(200)
+    await pg.evaluate("document.querySelector('#repb').click();document.querySelector('#repb').click()")
+    m=await b.new_page(viewport={'width':390,'height':780},device_scale_factor=2)
+    await m.route("**/fonts.googleapis.com/**",lambda r:r.abort())
+    stt=await pg.evaluate("localStorage.getItem('brainIsland')")
+    await m.goto('file:///home/claude/brain-island/index.html'); await m.evaluate(f"localStorage.setItem('brainIsland',{stt!r});localStorage.setItem('brainIslandRep','3')")
+    await m.goto('file:///home/claude/brain-island/index.html#g10'); await m.add_style_tag(content=CSS); await m.wait_for_timeout(300)
+    await m.select_option('#gs','2x3'); await m.click('text=대결 시작'); await m.evaluate("['h0_0','v0_0','h1_0','v0_1','h0_2','v1_3','h2_1'].forEach(k=>A.g10line(k))")
+    await m.evaluate("document.querySelector('details.rule').open=false;window.scrollTo(0,0)"); await m.wait_for_timeout(400)
+    await m.screenshot(path=O+'mobile.jpg',type='jpeg',quality=92)
+    print('errors',errs); await b.close()
+asyncio.run(main())
