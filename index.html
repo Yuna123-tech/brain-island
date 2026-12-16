@@ -158,10 +158,12 @@ th{color:var(--mut);font-size:14px;font-weight:700}
 .tok button{min-height:36px;padding:4px 10px;font-size:14px}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:720px}
 .mc{aspect-ratio:4/3;border-radius:14px;background:#2a1c22;border:3px solid #40272f;font-family:"Black Han Sans";font-size:clamp(22px,4vw,40px);color:var(--mut)}
-.mc.up{background:var(--ink);color:#0c090b}.mc.done{opacity:.75;border-width:5px}
+.mc.up{background:var(--ink);color:#0c090b}.mc.long{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(12px,1.7vw,19px);line-height:1.25;padding:4px}.mc.done{opacity:.75;border-width:5px}
 .zone input,.zone select{width:100%}
 .zone .ncards{gap:6px}.zone .ncard{flex:none}
 @media(max-width:600px){.zone .ncard{width:50px!important;height:66px!important;font-size:34px!important}}
+#printArea{display:none}
+@media print{@page{size:A4 landscape;margin:0}body>*{display:none!important}#printArea{display:block!important}#printArea img{width:100%;height:auto;display:block;page-break-after:always;break-after:page}}
 </style>
 <div class="toast" id="toast"></div>
 
@@ -173,6 +175,7 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const COL=['#ff4d6d','#ffd23f','#3ee0b5','#4cc9f0','#b388ff','#ff9f43','#f78fb3','#9be15d'];
 const mk=n=>Array.from({length:n},(_,i)=>({name:(i+1)+'모둠',stars:5,zone:'life'}));
+const GR=()=>S.grade==='34'?'34':'56',GRN={34:'3~4학년군',56:'5~6학년군'};
 const ZN={life:'생활동',jail:'감옥동',exile:'유배지'},ZC={life:'#3ee0b5',jail:'#e3263a',exile:'#9a7d85'};
 const zof=t=>t.zone||'life';
 let S;try{S=JSON.parse(localStorage.getItem('brainIsland'))}catch(e){}
@@ -218,7 +221,7 @@ const GM=[
 {id:'g7',no:7,t:'소수의 선택',s:'적은 쪽을 고른 모둠이 이긴다',subj:['사회 · 다수결과 소수 의견','국어 · 근거를 들어 말하기'],
  r:['두 가지 선택지가 나옵니다.','각 모둠은 몰래 A 또는 B를 고릅니다.','공개했을 때 더 적은 모둠이 고른 쪽이 이깁니다. 같으면 아무도 얻지 못합니다.','다른 모둠의 생각을 예측하는 것이 핵심입니다.']},
 {id:'g8',no:'A',t:'기억의 방',s:'같은 값을 가진 카드 짝을 찾아라',subj:['수학 · 분수와 소수','수학 · 곱셈과 나눗셈'],
- r:['카드 16장이 뒤집혀 있어요. 모둠이 돌아가며 두 장을 뒤집어요.','값이 같은 두 장(예: 1/2과 0.5)을 찾으면 피스 1개를 얻고 한 번 더!','다르면 카드는 다시 덮이고 다음 모둠 차례예요.','카드 모드: 분수↔소수, 곱셈, 나눗셈, 덧셈(쉬움). 판마다 새 카드가 나와요.']},
+ r:['카드 16장이 뒤집혀 있어요. 모둠이 돌아가며 두 장을 뒤집어요.','값이 같은 두 장(예: 1/2과 0.5)을 찾으면 피스 1개를 얻고 한 번 더!','다르면 카드는 다시 덮이고 다음 모둠 차례예요.','카드 모드는 학년군마다 달라요(3~4: 곱셈·나눗셈·10분의 몇↔소수·덧셈 / 5~6: 분수↔소수·최대공약수와 최소공배수·곱셈·나눗셈). 판마다 새 카드!']},
 {id:'g9',no:'B',t:'모두의 금고',s:'나눌까, 지킬까',subj:['사회 · 공동체와 공공의 이익','수학 · 나눗셈의 몫'],
  r:['매 라운드 각 모둠은 몰래 피스 0~2개를 공동 금고에 넣어요.','금고에 모인 피스는 두 배가 되어 모든 모둠에게 똑같이 나눠져요(나머지는 사라져요).','많이 넣을수록 모두가 이득이지만, 안 넣고 받기만 하면 나만 더 이득일 수도 있어요.','3라운드 진행 후, 반 전체가 가장 많이 얻는 방법을 이야기해요.']},
 {id:'g10',no:'C',t:'선 긋기 땅따먹기',s:'마지막 선을 긋는 쪽이 땅을 차지한다',subj:['수학 · 도형과 측정(사각형)','수학 · 전략과 규칙 찾기'],
@@ -226,14 +229,20 @@ const GM=[
 {id:'final',no:8,t:'최종 결전',s:'피스 순위 발표와 결승전',subj:['창체 · 공동체 활동','국어 · 소감 발표하기'],
  r:['피스 순위를 발표합니다.','상위 두 모둠이 네 자리 숫자 탐정으로 결승전을 치릅니다.','결승 승리 모둠은 피스 5개를 더 받습니다.','모든 모둠이 가장 기억에 남는 전략을 발표합니다.']}
 ];
+const CUR={g1:{34:['수학 · [4수01-01] 자릿값','수학 · 추론'],56:['수학 · 추론','수학 · 수와 연산']},
+ g2:{34:['수학 · [4수01-03] 덧셈과 뺄셈','수학 · [4수01-04] 곱셈'],56:['수학 · [6수01-01] 혼합 계산','수학 · 계산 순서와 괄호']},
+ g3:{34:['수학 · 변화와 관계(규칙)','수학 · [4수01-06] 나머지'],56:['수학 · 변화와 관계(규칙과 대응)','수학 · 나눗셈의 나머지']},
+ g8:{34:['수학 · [4수01-04] 곱셈 · [4수01-06] 나눗셈','수학 · [4수01-12] 소수 한 자리'],56:['수학 · [6수01-04] 약수 · [6수01-05] 배수','수학 · 분수와 소수의 관계']},
+ g9:{34:['사회 · 공동체','수학 · [4수01-06] 몫과 나머지'],56:['사회 · 공동체와 공공의 이익','수학 · 나눗셈의 몫과 나머지']}};
+const subj=g=>(CUR[g.id]&&CUR[g.id][GR()])||g.subj;
 const LB=g=>typeof g.no==='number'?`${g.no}차시 · ${g.no<8?'메인 매치':'파이널'}`:`추가 매치 ${g.no}`;
-const head=g=>`<div class="ghead">${IC[g.id]}<div><div class="no">${LB(g)}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${g.subj.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
+const head=g=>`<div class="ghead">${IC[g.id]}<div><div class="no">${LB(g)}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${subj(g).map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
 <div class="row" style="margin:-6px 0 12px"><a href="#map"><button>섬 지도 · 감옥 매치로</button></a></div><details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>게임 규칙 보기</summary><ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
 const gm=id=>GM.find(g=>g.id===id);
 
 /* ---------- home ---------- */
 function home(){
- $('#view').innerHTML=`<section class="hero"><div><p class="tag" style="color:var(--gold)">데블스 플랜 시즌3에서 영감을 받은 교실판</p><h1>브레인<br><em>아일랜드</em></h1>
+ $('#view').innerHTML=`<section class="hero"><div><p class="tag" style="color:var(--gold)">데블스 플랜 시즌3에서 영감을 받은 교실판</p> <a href="#teams" class="tag" style="color:var(--mint);text-decoration:none">대상 초등 3~6학년 · 지금 ${GRN[GR()]}</a><h1>브레인<br><em>아일랜드</em></h1>
  <p>모둠끼리 머리를 맞대고 연합과 배신, 추리와 계산으로 겨루는 우리 반 두뇌 서바이벌. 매 차시 <b style="color:var(--red)">메인 매치</b>에서 <b style="color:var(--gold)">피스</b>를 모으고, 마지막 차시에 최종 결전을 치릅니다.</p>
  <div class="row"><a href="#g1"><button class="hot">1차시 시작하기</button></a><a href="#map"><button class="gold">섬 지도</button></a><a href="#guide"><button class="mint">사용 설명서</button></a><a href="#teams"><button>모둠 설정</button></a><a href="https://yuna123-tech.github.io/brain-island/slides/"><button>수업 슬라이드</button></a></div></div>
  <svg viewBox="0 0 400 260" aria-label="밤의 섬과 붉은 달, 피스 그림"><circle cx="300" cy="80" r="46" fill="#e3263a"/><circle cx="318" cy="70" r="40" fill="#0c090b"/><ellipse cx="200" cy="215" rx="185" ry="30" fill="#2a1c22"/><path d="M60 215q40-90 140-95t140 95z" fill="#3a2329"/><path d="M120 215q30-60 80-62t80 62z" fill="#4c2d35"/><rect x="170" y="150" width="56" height="40" fill="#191216"/><rect x="180" y="160" width="10" height="12" fill="#f2c14e"/><rect x="206" y="160" width="10" height="12" fill="#f2c14e"/><path d="M164 152l34-22 34 22z" fill="#e3263a"/>
@@ -241,11 +250,12 @@ function home(){
  ${[[60,60,16],[120,30,9],[360,150,12],[90,130,10],[240,40,8]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) scale(${r/10})" d="M0-10l2.9 6 6.6.9-4.8 4.6 1.2 6.5L0 4.9l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#f2c14e"/>`).join('')}
  <text x="200" y="250" text-anchor="middle" fill="#c4adb3" font-size="14">피스를 모아 최후의 결전까지 살아남아라</text></svg></section>
 
- <section class="sec"><h2>차시별 게임</h2><div class="grid">${GM.map(g=>`<a class="card" href="#${g.id}">${IC[g.id]}<span class="no">${LB(g)}</span><h3>${g.t}</h3><span class="mut small">${g.s}</span><div>${g.subj.map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`).join('')}</div></section>
+ <section class="sec"><h2>차시별 게임</h2><div class="grid">${GM.map(g=>`<a class="card" href="#${g.id}">${IC[g.id]}<span class="no">${LB(g)}</span><h3>${g.t}</h3><span class="mut small">${g.s}</span><div>${subj(g).map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`).join('')}</div></section>
 
  <section class="sec" id="teams"><h2>모둠과 피스</h2>
  <div class="row pan" style="margin-bottom:12px"><label>모둠 수 <select id="tn">${[2,3,4,5,6,7,8].map(n=>`<option ${n===S.teams.length?'selected':''}>${n}</option>`).join('')}</select></label>
  <label>시작 피스 <input id="ts" type="number" value="5" min="0" style="width:80px"></label>
+ <label>학년군 <select id="tgr" onchange="A.grade(this.value)"><option value="34" ${GR()==='34'?'selected':''}>3~4학년</option><option value="56" ${GR()==='56'?'selected':''}>5~6학년</option></select></label>
  <label>모둠 인원 <select id="tsz" onchange="A.size(this.value)">${[3,4,5,6].map(n=>`<option ${n===(S.size||4)?'selected':''}>${n}</option>`).join('')}</select>명</label>
  <button class="gold" onclick="A.resetTeams()">새로 시작(점수 초기화)</button></div>
  <div class="teams">${S.teams.map((t,i)=>`<div class="team" style="border-color:${COL[i%8]}"><input value="${esc(t.name)}" onchange="A.rename(${i},this.value)" aria-label="모둠 이름">
@@ -294,7 +304,7 @@ function reach(nums,ops){const res=new Map();
  const wrap=x=>x.e;
  rec(nums.map(n=>({v:n,e:String(n)})));return res}
 const clean=e=>e.replace(/^\((.*)\)$/,(m,x)=>{let d=0;for(const c of x){if(c==='(')d++;if(c===')')d--;if(d<0)return m}return x});
-function g2new(){for(let k=0;k<800;k++){const n=Array.from({length:4},()=>1+rnd(9));const m=reach(n,G2.ops);let t;
+function g2new(){if(G2.mode==='24'&&G2.ops==='add')G2.mode='r';for(let k=0;k<800;k++){const n=Array.from({length:4},()=>1+rnd(9));const m=reach(n,G2.ops);let t;
   if(G2.mode==='24'){if(!m.has(24))continue;t=24}else{const c=[...m.keys()].filter(v=>v>=10&&v<=60);if(!c.length)continue;t=c[rnd(c.length)]}
   G2.nums=n;G2.target=t;G2.sol=clean(m.get(t));break}
  G2.show=false;G2.solved=[];G2.msg=''}
@@ -303,10 +313,10 @@ function evalExpr(s){let p=0;s=s.replace(/\s/g,'');
  const term=()=>{let v=num();while(s[p]==='*'||s[p]==='/'){const o=s[p++],r=num();v=o==='*'?v*r:v/r}return v};
  const ex=()=>{let v=term();while(s[p]==='+'||s[p]==='-'){const o=s[p++],r=term();v=o==='+'?v+r:v-r}return v};
  const v=ex();if(p!==s.length)throw 0;return v}
-function g2(){if(!G2.nums.length)g2new();
+function g2(){if(GR()==='34'&&G2.ops==='all')G2.ops='add';if(!G2.nums.length)g2new();
  $('#view').innerHTML=head(gm('g2'))+`<div class="stage">
  <div class="row"><label>목표 <select id="g2m"><option value="24">항상 24</option><option value="r" ${G2.mode==='r'?'selected':''}>바뀌는 목표수</option></select></label>
- <label>연산 <select id="g2o"><option value="all">+ − × ÷</option><option value="b" ${G2.ops==='b'?'selected':''}>+ − × 만</option></select></label>
+ <label>연산 <select id="g2o">${(GR()==='34'?[['add','+ − (3~4 기본)'],['b','+ − × (도전)']]:[['all','+ − × ÷'],['b','+ − × 만'],['add','+ − 만']]).map(([v,t])=>`<option value="${v}" ${G2.ops===v?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>보상 ★ <input id="g2r" type="number" min="1" value="${G2.reward}" style="width:70px"></label>
  <button class="hot" onclick="A.g2new()">새 문제</button><button onclick="A.g2show()">풀이 ${G2.show?'숨기기':'보기'}</button></div>
  <div class="row" style="gap:24px"><div class="ncards">${G2.nums.map(n=>`<div class="ncard">${n}</div>`).join('')}</div><span class="big mut">→</span><div class="target">${G2.target}</div></div>
@@ -430,8 +440,20 @@ function fin(){const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.stars-a.star
  <div class="podium">${pod}</div>
  <div>${R.map(r=>`<div class="barrow"><span>${esc(r.name)}</span><div class="f" style="width:${Math.max(0,r.stars)/mx*100}%;background:${COL[r.i%8]}"></div><b>${r.stars}</b></div>`).join('')}</div>
  <div class="row"><span class="turn">결승 진출:</span>${teamSel('f1')}<span class="vs">VS</span>${teamSel('f2')}<button class="hot" onclick="A.finGo()">결승전 시작 (네 자리 숫자 탐정)</button></div>
- <p class="mut small">결승은 생활동 모둠만 나갈 수 있어요(기본값). 동점이면 선생님이 결승 모둠을 직접 고르거나, 소수의 선택으로 결정해 보세요.</p></div>`;
+ <p class="mut small">결승은 생활동 모둠만 나갈 수 있어요(기본값). 동점이면 선생님이 결승 모둠을 직접 고르거나, 소수의 선택으로 결정해 보세요.</p></div>
+ <section class="stage" style="margin-top:18px" id="certs"><h2 style="font-size:30px">상장 · 수료증 만들기</h2>
+ <p class="mut small" style="margin:0">모둠별 상장이나 학생 개인 수료증을 만들어 인쇄하거나 이미지(PNG)로 저장해요.</p>
+ <div class="row"><label>종류 <select id="ckind"><option value="team">모둠 상장</option><option value="person">개인 수료증</option></select></label>
+ <label>학교·반 <input id="cschool" placeholder="예: 행복초등학교 5학년 2반" style="width:260px"></label>
+ <label>선생님 <input id="cteacher" placeholder="담임 이름" style="width:140px"></label>
+ <label>날짜 <input id="cdate" type="date"></label></div>
+ <div id="cteam" class="pick"></div>
+ <div id="cperson" hidden><textarea id="cnames" rows="4" style="width:100%;background:#100b0d;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;font:16px 'Noto Sans KR'" placeholder="학생 이름을 한 줄에 한 명씩 적어 주세요"></textarea></div>
+ <div class="row"><button class="gold" onclick="A.cPreview()">미리 보기</button><button class="hot" onclick="A.cPrint()">모두 인쇄</button><button onclick="A.cSave()">이미지로 저장(PNG)</button></div>
+ <canvas id="cprev" width="1754" height="1240" style="width:100%;max-width:900px;border-radius:12px;background:#fff;display:block"></canvas>
+ <p class="mut small">인쇄는 A4 가로로 한 장에 하나씩 나와요. 이미지 저장은 깃허브 주소에서 열었을 때 바로 내려받아져요.</p></section>`;
  $('#f1').value=S.finals[0];$('#f2').value=S.finals[1];
+ certInit();
 }
 
 /* ---------- actions ---------- */
@@ -513,10 +535,10 @@ function map(){const T=S.teams.map((t,i)=>({...t,i})),J=T.filter(t=>zof(t)==='ja
  <p class="mut small">감옥 매치 승리 모둠은 피스 1개를 받고 생활동으로 돌아갑니다. 유배지에 두 모둠 이상 있으면 유배지 매치(이기면 복귀), 한 모둠이면 부활 미션으로 진행해요.</p></div>`;
 }
 const GX={team:'',nums:[],target:0,sol:'',msg:'',show:false};
-function gxnew(){for(let k=0;k<500;k++){const n=Array.from({length:4},()=>1+rnd(9)),m=reach(n,'b'),c=[...m.keys()].filter(v=>v>=10&&v<=40);if(c.length){GX.nums=n;GX.target=c[rnd(c.length)];GX.sol=clean(m.get(GX.target));break}}GX.msg='';GX.show=false}
+function gxnew(){const g34=GR()==='34';for(let k=0;k<500;k++){const n=Array.from({length:g34?3:4},()=>1+rnd(9)),m=reach(n,g34?'add':'b'),c=[...m.keys()].filter(v=>v>=(g34?5:10)&&v<=(g34?20:40));if(c.length){GX.nums=n;GX.target=c[rnd(c.length)];GX.sol=clean(m.get(GX.target));break}}GX.msg='';GX.show=false}
 function exile(){if(!GX.nums.length)gxnew();const E=S.teams.map((t,i)=>({...t,i})).filter(t=>zof(t)==='exile');
  $('#view').innerHTML=`<div class="ghead">${IC.g2}<div><div class="no">유배지 매치</div><h1>부활 미션</h1><div class="mut">유배지 모둠이 생활동으로 돌아오는 단 하나의 길</div></div></div>
- <details class="rule" open><summary>미션 규칙</summary><ol><li>유배지 모둠이 숫자 카드 4장을 모두 한 번씩 써서 목표수를 만듭니다(+, −, ×, 괄호).</li><li>제한 시간은 상단 타이머 2분입니다.</li><li>성공하면 바로 생활동으로 복귀! 실패하면 다음 차시에 다시 도전합니다.</li></ol></details>
+ <details class="rule" open><summary>미션 규칙</summary><ol><li>유배지 모둠이 숫자 카드를 모두 한 번씩 써서 목표수를 만듭니다(3~4학년군: 3장 +−, 5~6학년군: 4장 +−×).</li><li>제한 시간은 상단 타이머 2분입니다.</li><li>성공하면 바로 생활동으로 복귀! 실패하면 다음 차시에 다시 도전합니다.</li></ol></details>
  <div class="stage">${E.length?`
  <div class="row"><select id="gxt">${E.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</select><button class="hot" onclick="A.gxnew()">새 미션</button><button onclick="A.gxshow()">풀이 ${GX.show?'숨기기':'보기'}</button></div>
  <div class="row" style="gap:24px"><div class="ncards">${GX.nums.map(n=>`<div class="ncard">${n}</div>`).join('')}</div><span class="big mut">→</span><div class="target">${GX.target}</div></div>
@@ -545,9 +567,14 @@ Object.assign(A,{
 
 /* ---------- 층별 맞춤 과제 ---------- */
 function exileEnd(w){S.teams[w].zone='life';save();award(w,1,'유배지 매치 승리');setTimeout(()=>toast(`${S.teams[w].name} 생활동 복귀!`),2300)}
-const TL={exile:{nm:'유배지 · 기초 다지기',n:3,ops:'add',lo:5,hi:20,rw:0,hint:true,d:'카드 3장, 더하기·빼기만. 힌트를 볼 수 있어요. 성공하면 생활동 복귀!'},
+const TLS={56:{exile:{nm:'유배지 · 기초 다지기',n:3,ops:'add',lo:5,hi:20,rw:0,hint:true,d:'카드 3장, 더하기·빼기만. 힌트를 볼 수 있어요. 성공하면 생활동 복귀!'},
  jail:{nm:'감옥동 · 개념 확인',n:4,ops:'b',lo:10,hi:40,rw:1,d:'카드 4장, 더하기·빼기·곱하기. 성공하면 피스 1개.'},
- life:{nm:'생활동 · 심화 도전',n:5,ops:'all',lo:30,hi:99,rw:2,d:'카드 5장, 사칙연산 모두. 큰 목표수에 도전! 성공하면 피스 2개.'}};
+ life:{nm:'생활동 · 심화 도전',n:5,ops:'all',lo:30,hi:99,rw:2,d:'카드 5장, 사칙연산 모두. 큰 목표수에 도전! 성공하면 피스 2개.'}},
+ 34:{exile:{nm:'유배지 · 기초 다지기',n:3,ops:'add',lo:5,hi:18,rw:0,hint:true,d:'카드 3장, 더하기·빼기만. 힌트를 볼 수 있어요. 성공하면 생활동 복귀!'},
+ jail:{nm:'감옥동 · 개념 확인',n:4,ops:'add',lo:10,hi:30,rw:1,d:'카드 4장, 더하기·빼기. 성공하면 피스 1개.'},
+ life:{nm:'생활동 · 심화 도전',n:4,ops:'b',lo:20,hi:60,rw:2,d:'카드 4장, 더하기·빼기·곱하기(괄호 사용). 성공하면 피스 2개.'}}};
+const TLp={get exile(){return TLS[GR()].exile},get jail(){return TLS[GR()].jail},get life(){return TLS[GR()].life}};
+const TL=TLp;
 const GT={};
 function gtnew(k){const L=TL[k];for(let t=0;t<300;t++){const n=Array.from({length:L.n},()=>1+rnd(9)),m=reach(n,L.ops),c=[...m.keys()].filter(v=>v>=L.lo&&v<=L.hi);if(c.length){const v=c[rnd(c.length)];GT[k]={nums:n,target:v,sol:clean(m.get(v)),msg:'',hint:false,show:false};return}}}
 function tasks(){['exile','jail','life'].forEach(k=>{if(!GT[k])gtnew(k)});
@@ -570,21 +597,25 @@ function exprOK(raw,nums,target){const e=raw.replace(/[×xX]/g,'*').replace(/÷/
 
 /* ---------- g8 기억의 방 ---------- */
 const FRAC=[['1/2','0.5'],['1/4','0.25'],['3/4','0.75'],['1/5','0.2'],['2/5','0.4'],['3/5','0.6'],['4/5','0.8'],['1/10','0.1'],['3/10','0.3'],['7/10','0.7'],['9/10','0.9'],['1/20','0.05'],['3/20','0.15'],['1/25','0.04'],['1/50','0.02'],['1/8','0.125'],['3/8','0.375'],['3/2','1.5'],['5/4','1.25'],['7/5','1.4']];
-const MODES={frac:'분수 ↔ 소수',mul:'곱셈 ↔ 답',div:'나눗셈 ↔ 답',add:'덧셈 ↔ 답 (쉬움)'};
-function pairs(m){if(m==='frac')return shuffle(FRAC).slice(0,8);const out=[],seen=new Set();let g=0;
+const MODES={frac:'분수 ↔ 소수',gcd:'최대공약수·최소공배수',mul:'곱셈 ↔ 답',div:'나눗셈 ↔ 답',dec1:'분수(10분의 몇) ↔ 소수',add:'덧셈 ↔ 답'};
+const MODEG={34:['mul','div','dec1','add'],56:['frac','gcd','mul','div']};
+const gcdf=(a,b)=>b?gcdf(b,a%b):a;
+function pairs(m){if(m==='frac')return shuffle(FRAC).slice(0,8);
+ if(m==='dec1')return shuffle([1,2,3,4,5,6,7,8,9]).slice(0,8).map(n=>[`${n}/10`,`0.${n}`]);const out=[],seen=new Set();let g=0;
  while(out.length<8&&g++<500){let q,a;
   if(m==='mul'){const x=2+rnd(8),y=2+rnd(8);q=`${x}×${y}`;a=x*y}
   else if(m==='div'){const y=2+rnd(8),a0=2+rnd(8);q=`${a0*y}÷${y}`;a=a0}
-  else{const x=10+rnd(40),y=5+rnd(40);q=`${x}+${y}`;a=x+y}
+  else if(m==='gcd'){const x=2+rnd(23),y=2+rnd(23);if(x===y)continue;if(rnd(2)){a=gcdf(x,y);if(a<2)continue;q=`${x}, ${y}의 최대공약수`}else{a=x*y/gcdf(x,y);if(a>120)continue;q=`${x}, ${y}의 최소공배수`}}
+  else{const x=GR()==='34'?100+rnd(400):10+rnd(40),y=GR()==='34'?50+rnd(400):5+rnd(40);q=`${x}+${y}`;a=x+y}
   if(seen.has(a))continue;seen.add(a);out.push([q,String(a)])}
  return out}
 const G8={mode:'frac',cards:[],first:null,turn:0,lock:false};
 function g8new(){G8.cards=shuffle(pairs(G8.mode).flatMap((p,k)=>p.map(t=>({t,k,open:false,done:false,who:null}))));G8.first=null;G8.lock=false}
-function g8(){if(!G8.cards.length)g8new();const P=S.teams.length,cur=G8.turn%P,left=G8.cards.filter(c=>!c.done).length;
+function g8(){if(!MODEG[GR()].includes(G8.mode)){G8.mode=MODEG[GR()][0];G8.cards=[]}if(!G8.cards.length)g8new();const P=S.teams.length,cur=G8.turn%P,left=G8.cards.filter(c=>!c.done).length;
  $('#view').innerHTML=head(gm('g8'))+`<div class="stage">
- <div class="row"><label>카드 <select id="g8m">${Object.entries(MODES).map(([k,v])=>`<option value="${k}" ${G8.mode===k?'selected':''}>${v}</option>`).join('')}</select></label><button class="hot" onclick="A.g8reset()">새 판</button></div>
+ <div class="row"><label>카드 <select id="g8m">${Object.entries(MODES).filter(([k])=>MODEG[GR()].includes(k)).map(([k,v])=>`<option value="${k}" ${G8.mode===k?'selected':''}>${v}</option>`).join('')}</select></label><button class="hot" onclick="A.g8reset()">새 판</button></div>
  ${left?`<div class="turn">지금 차례: <span>${tname(cur)}</span></div>`:'<div class="big ok">모든 짝을 찾았어요!</div>'}
- <div class="mem">${G8.cards.map((c,i)=>`<button class="mc ${c.open||c.done?'up':''} ${c.done?'done':''}" style="${c.done?`border-color:${COL[c.who%8]}`:''}" onclick="A.g8flip(${i})" aria-label="카드 ${i+1}">${c.open||c.done?esc(c.t):'?'}</button>`).join('')}</div></div>`;
+ <div class="mem">${G8.cards.map((c,i)=>`<button class="mc ${c.open||c.done?'up':''} ${c.done?'done':''} ${(c.open||c.done)&&c.t.length>6?'long':''}" style="${c.done?`border-color:${COL[c.who%8]}`:''}" onclick="A.g8flip(${i})" aria-label="카드 ${i+1}">${c.open||c.done?esc(c.t):'?'}</button>`).join('')}</div></div>`;
  $('#g8m').onchange=e=>{G8.mode=e.target.value;g8new();g8()};
 }
 
@@ -680,7 +711,7 @@ $('#repb').onclick=()=>{const n=S.size||4;REP=REP%n+1;try{localStorage.setItem('
 const qfill=()=>{$('#qlist').innerHTML=S.teams.map((t,i)=>`<div class="qrow"><span>${dot(i)} ${esc(t.name)} <b class="B">★${t.stars}</b></span><button onclick="A.q(${i},-1)">−1</button><button onclick="A.q(${i},1)">+1</button><button onclick="A.q(${i},2)">+2</button><button class="gold" onclick="A.q(${i},3)">+3</button></div>`).join('')};
 $('#qpb').onclick=e=>{e.stopPropagation();const p=$('#qpop');p.hidden=!p.hidden;$('#qpb').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){qfill();$('#tpop').hidden=true}};
 document.addEventListener('click',e=>{if(e.target.isConnected&&!e.target.closest('#qpop')&&e.target.id!=='qpb')$('#qpop').hidden=true});
-Object.assign(A,{size:v=>{S.size=+v;save();if(REP>S.size){REP=1;repShow()}},q:(i,n)=>{award(i,n,'빠른 지급');qfill();const h=location.hash.slice(1)||'home';if(h==='home'||h==='teams'||h==='map'||h==='final')route()},
+Object.assign(A,{grade:v=>{S.grade=v;save();G2.nums=[];G2.ops=v==='34'?'add':'all';G2.mode=v==='34'?'r':'24';G8.mode=v==='34'?'mul':'frac';G8.cards=[];Object.keys(GT).forEach(k=>delete GT[k]);GX.nums=[];toast(`${GRN[v]} 난이도로 바꿨어요`);home()},size:v=>{S.size=+v;save();if(REP>S.size){REP=1;repShow()}},q:(i,n)=>{award(i,n,'빠른 지급');qfill();const h=location.hash.slice(1)||'home';if(h==='home'||h==='teams'||h==='map'||h==='final')route()},
  jailWin:(w,l)=>{jailEnd(w,l);map()},exileWin:w=>{exileEnd(w);map()}});
 repShow();
 
@@ -705,6 +736,56 @@ Object.assign(A,{
  bkLoad:()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(!Array.isArray(o.teams)||!o.teams.length)throw 0;
   o.teams.forEach(t=>{t.stars=+t.stars||0;t.zone=['life','jail','exile'].includes(t.zone)?t.zone:'life';t.name=String(t.name||'모둠')});
   S={teams:o.teams.slice(0,8),log:Array.isArray(o.log)?o.log:[],finals:[],size:+o.size||4};save();chips();home();toast('백업을 불러왔어요')}catch(e){toast('백업 코드가 올바르지 않아요')}}
+});
+
+
+/* ---------- 상장·수료증 ---------- */
+const AW=['전략상','협력상','역전상','도전상','응원상','성장상','추리상','계산왕상'];
+let CT={};
+try{CT=JSON.parse(localStorage.getItem('brainIslandCert'))||{}}catch(e){}
+function certInit(){const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.stars-a.stars);
+ const def=(r,k)=>k===0?'우승':k===1?'준우승':k===2?'3위':AW[(k-3)%AW.length];
+ $('#cteam').innerHTML=R.map((r,k)=>`<label class="bid"><span>${dot(r.i)} <b>${esc(r.name)}</b> <span class="mut small">★${r.stars}</span></span><input data-ci="${r.i}" value="${esc(CT['a'+r.i]||def(r,k))}"></label>`).join('');
+ $('#cschool').value=CT.school||'';$('#cteacher').value=CT.teacher||'';$('#cnames').value=CT.names||'';
+ const d=new Date();$('#cdate').value=CT.date||`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ $('#ckind').value=CT.kind||'team';$('#cperson').hidden=$('#ckind').value!=='person';$('#cteam').hidden=$('#ckind').value==='person';
+ $('#ckind').onchange=()=>{$('#cperson').hidden=$('#ckind').value!=='person';$('#cteam').hidden=$('#ckind').value==='person';certStore();A.cPreview()};
+ ['cschool','cteacher','cdate','cnames'].forEach(id=>$('#'+id).onchange=()=>{certStore();A.cPreview()});
+ document.querySelectorAll('#cteam input').forEach(x=>x.onchange=()=>{certStore();A.cPreview()});
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>A.cPreview());}
+function certStore(){CT={kind:$('#ckind').value,school:$('#cschool').value,teacher:$('#cteacher').value,date:$('#cdate').value,names:$('#cnames').value};
+ document.querySelectorAll('#cteam input').forEach(x=>CT['a'+x.dataset.ci]=x.value);try{localStorage.setItem('brainIslandCert',JSON.stringify(CT))}catch(e){}}
+function certList(){certStore();const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.stars-a.stars);
+ if(CT.kind==='person')return (CT.names||'').split('\n').map(x=>x.trim()).filter(Boolean).map(n=>({kind:'person',who:n}));
+ return R.map(r=>({kind:'team',who:r.name,award:CT['a'+r.i]||'',stars:r.stars}))}
+function certDraw(cv,o){const W=cv.width,H=cv.height,c=cv.getContext('2d');
+ c.fillStyle='#fffdf7';c.fillRect(0,0,W,H);
+ c.strokeStyle='#b8862a';c.lineWidth=18;c.strokeRect(40,40,W-80,H-80);c.lineWidth=4;c.strokeRect(80,80,W-160,H-160);
+ c.fillStyle='#e3263a';c.beginPath();c.moveTo(W-80,80);c.lineTo(W-80,330);c.lineTo(W-330,80);c.closePath();c.fill();
+ c.fillStyle='#0c090b';c.beginPath();c.moveTo(80,H-80);c.lineTo(80,H-330);c.lineTo(330,H-80);c.closePath();c.fill();
+ const star=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;c.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}c.closePath();c.fill()};
+ star(W/2,210,60,'#f2c14e');
+ c.textAlign='center';c.fillStyle='#0c090b';
+ c.font='130px "Black Han Sans","Noto Sans KR",sans-serif';c.fillText(o.kind==='person'?'수 료 증':'상   장',W/2,420);
+ c.font='900 54px "Noto Sans KR",sans-serif';c.fillStyle='#e3263a';
+ if(o.kind==='team'&&o.award)c.fillText(o.award,W/2,530);
+ c.fillStyle='#0c090b';c.font='900 76px "Noto Sans KR",sans-serif';c.fillText(o.who+(o.kind==='team'?'':''),W/2,o.kind==='team'?650:600);
+ c.font='500 40px "Noto Sans KR",sans-serif';c.fillStyle='#2a1c22';
+ const body=o.kind==='team'?[`위 모둠은 두뇌 서바이벌 「브레인 아일랜드」에서`,`피스 ${o.stars}개를 모으며 끝까지 전략적으로 생각하고`,`서로 협력한 모습이 훌륭하여 이 상장을 줍니다.`]:[`위 학생은 두뇌 서바이벌 「브레인 아일랜드」 수업에`,`성실히 참여하여 추리하고 계산하며 친구와 협력하는`,`과정을 모두 마쳤기에 이 수료증을 줍니다.`];
+ body.forEach((l,k)=>c.fillText(l,W/2,(o.kind==='team'?770:730)+k*66));
+ const d=(CT.date||'').split('-');c.font='700 38px "Noto Sans KR",sans-serif';
+ if(d.length===3)c.fillText(`${d[0]}년 ${+d[1]}월 ${+d[2]}일`,W/2,1010);
+ c.font='900 44px "Noto Sans KR",sans-serif';c.fillText([CT.school,CT.teacher?`담임 ${CT.teacher}`:''].filter(Boolean).join('   '),W/2,1090);
+ c.font='400 22px "Noto Sans KR",sans-serif';c.fillStyle='#9a7d85';c.fillText('데블스 플랜 시즌3에서 영감을 받은 교실용 창작 게임 · 공식 콘텐츠 아님',W/2,H-110)}
+Object.assign(A,{
+ cPreview:()=>{const L=certList();const cv=$('#cprev');if(!L.length){const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);return}certDraw(cv,L[0])},
+ cPrint:()=>{const L=certList();if(!L.length)return toast('이름을 먼저 적어 주세요');let box=$('#printArea');if(!box){box=document.createElement('div');box.id='printArea';document.body.appendChild(box)}
+  box.innerHTML='';L.forEach(o=>{const cv=document.createElement('canvas');cv.width=1754;cv.height=1240;certDraw(cv,o);const im=new Image();im.src=cv.toDataURL('image/png');box.appendChild(im)});
+  setTimeout(()=>{try{window.print()}catch(e){toast('이 화면에서는 인쇄가 막혀 있어요. 깃허브 주소에서 열어 주세요')}},300)},
+ cSave:()=>{const L=certList();if(!L.length)return toast('이름을 먼저 적어 주세요');
+  L.forEach((o,k)=>setTimeout(()=>{const cv=document.createElement('canvas');cv.width=1754;cv.height=1240;certDraw(cv,o);
+   cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${o.kind==='team'?'상장':'수료증'}_${o.who.replace(/[^\w가-힣]/g,'')}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)},'image/png')},k*400));
+  toast(`${L.length}장을 저장해요`)}
 });
 
 /* ---------- router ---------- */
