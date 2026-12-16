@@ -14,7 +14,8 @@ P.append('''<div class="page"><h1>브레인 아일랜드 준비물 키트</h1><p
 <tr><td>8</td><td>마지막 돌 규칙 찾기 표 · 하노이 기록표</td><td>3·6차시</td><td>모둠당 1장 → <b>6장</b></td></tr>
 <tr><td>9</td><td>개인 출구 카드 (한 장에 4명)</td><td>매 차시</td><td>학생 수 ÷ 4</td></tr>
 <tr><td>10</td><td>섬 지도 피스 기록표</td><td>교사용</td><td>1장</td></tr>
-<tr><td>11</td><td>수 피라미드 · 마방진 금고 풀이판</td><td>추가 D·E</td><td>모둠당 1장 → <b>6장</b></td></tr></table>
+<tr><td>11</td><td>수 피라미드 · 마방진 금고 풀이판</td><td>추가 D·E</td><td>모둠당 1장 → <b>6장</b></td></tr>
+<tr><td>12</td><td>유배지 매치 대칭 퍼즐판</td><td>유배지 매치</td><td>필요할 때 2~3장</td></tr></table>
 <div class="box"><b>미리 준비 팁</b><ol><li>선택 카드·돌 토큰·원판은 한 번 오려서 모둠 봉투(또는 클립)에 넣어 두면 8차시 내내 다시 써요.</li><li>두꺼운 종이(120g 이상)에 인쇄하면 오래 써요. 일반 A4도 충분해요.</li><li>비밀 선택은 카드를 엎어 두었다가 “하나, 둘, 셋!”에 동시에 뒤집어요. 화이트보드가 필요 없어요.</li><li>기억의 방·소수의 선택 질문·주사위 등은 모두 웹앱 화면에 나와요.</li></ol></div>
 <p class="fine">브레인 아일랜드 · 개굴쌤 · CC BY-NC-SA 4.0 · 넷플릭스 「데블스 플랜: 데드 어게인」에서 영감을 받은 교실용 창작 게임이며 공식 콘텐츠가 아니에요.</p></div>''')
 cards=['협력','배신','A','B']+[str(i) for i in range(11)]+['0','1','2']
@@ -39,6 +40,9 @@ def pyr(L,u=17):
   return '<div class="kpyr">'+''.join('<div>'+''.join(f'<i style="width:{u}mm;height:{u*0.8:.1f}mm"></i>' for _ in range(L-r))+'</div>' for r in reversed(range(L)))+'</div>'
 msq='<div class="kmsq">'+'<i></i>'*9+'</div>'
 P.append(f'<div class="page">{head("수 피라미드 · 마방진 금고 풀이판","모둠 기록지 · 모둠당 1장")}<p class="rule">모둠 <span class="bl"></span> · 전자칠판의 수를 옮겨 적고 빈칸을 채워요. 다 풀면 손을 들어요(추가 매치 D·E).</p><h3>수 피라미드 — 위 칸 = 아래 두 칸의 합</h3><div class="kpyrs">{pyr(4)}{pyr(4)}</div><div class="kpyrs" style="margin-top:4mm">{pyr(5)}{pyr(3)}</div><p class="sm">3~4학년군: 3층·4층 · 5~6학년군: 5층, 소수 4층 (안 쓰는 칸은 비워 둬요)</p><h3>마방진 금고 — 가로·세로·대각선의 합이 모두 같게</h3><div class="kmsqs">{msq*4}</div><p>한 줄의 합 <span class="bl"></span> · 가운데 수 <span class="bl"></span> · 알게 된 점: <span class="bl l"></span></p></div>')
+def sg(n,u):
+  return f'<table class="ksym">'+''.join('<tr>'+''.join(f'<td style="width:{u}mm;height:{u}mm"></td>' for _ in range(n))+'</tr>' for _ in range(n))+'</table>'
+P.append(f'<div class="page">{head("유배지 매치 · 대칭 퍼즐판","유배지 모둠당 1장")}<p class="rule">모둠 <span class="bl"></span> · 전자칠판의 색칠된 칸과 대칭축(빨간 선)을 옮겨 그리고, 접었을 때 꼭 겹치도록 나머지를 색칠해요. 점대칭은 가운데 점을 중심으로 반 바퀴 돌렸을 때 같도록!</p><h3>3~4학년군 6×6</h3><div class="ksyms">{sg(6,11)}{sg(6,11)}</div><h3>5~6학년군 8×8</h3><div class="ksyms">{sg(8,10)}{sg(8,10)}</div><p class="sm">틀린 그림 찾기는 비밀 쪽지(키트 2쪽 선택 카드 뒷면이나 아무 종이)에 칸 이름(예: C2)을 적어요.</p></div>')
 CSS='''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#17111a;background:#888}
 .page{width:210mm;height:297mm;padding:14mm;background:#fff;margin:0 auto 6mm;page-break-after:always;break-after:page;position:relative;overflow:hidden;font-size:11.5pt}
 h1{font-family:'Black Han Sans';font-weight:400;font-size:34pt;color:#e3263a;margin:6mm 0 2mm}.sub{font-size:13pt;margin:0 0 6mm}
@@ -62,6 +66,8 @@ table.rec th,table.rec td{border:1px solid #888;padding:1.2mm 2mm;text-align:cen
 .kpyrs{display:flex;justify-content:space-around;align-items:flex-end}.kpyr{display:grid;gap:1.5mm;justify-items:center}.kpyr div{display:flex;gap:1.5mm}.kpyr i{border:2px solid #17111a;border-radius:2mm}
 .kmsqs{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}.kmsq{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #17111a}.kmsq i{aspect-ratio:1;border:1px solid #17111a}
 .sm{font-size:9pt;color:#666;margin:1mm 0}
+
+.ksyms{display:flex;justify-content:space-around;margin:2mm 0 4mm}table.ksym{border-collapse:collapse;border:3px solid #17111a}table.ksym td{border:1px solid #17111a}
 @media print{body{background:#fff}.page{margin:0}}'''
 open(D+'/kit.html','w').write(f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>브레인 아일랜드 준비물 키트</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap"><style>{CSS}</style></head><body>{"".join(P)}</body></html>')
 print(len(P),'pages')

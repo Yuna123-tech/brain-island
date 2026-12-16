@@ -122,6 +122,10 @@ table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1
 @media(max-width:600px){.lane{grid-template-columns:2.4em minmax(0,1fr) 4.5em}.die{width:64px;height:64px;font-size:40px}.prize{width:110px;height:150px;font-size:64px}}
 .pod{flex:1;max-width:200px;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;padding:12px;text-align:center;color:#121418}
 .pod b{font-family:"Do Hyeon";font-size:28px}
+.flow2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}.flow2 span{background:#1b1f26;border:2px solid #2b3240;border-radius:10px;padding:6px 10px;font-weight:800}.flow2 i{color:var(--mut);font-style:normal}
+.nline{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.nline i{font-style:normal;width:46px;height:46px;border-radius:10px;background:#1b1f26;border:2px solid #2b3240;display:grid;place-items:center;font:400 22px "Do Hyeon"}.nline i.on{color:#fff;border-color:transparent}.nline i.end{border-color:var(--coral)}
+.slots{display:flex;gap:8px;align-items:flex-end}.sl{width:64px;height:76px;min-height:0;padding:0;border-radius:12px;font:400 40px "Do Hyeon";background:#1b1f26;border:3px dashed var(--sun);color:var(--ink)}.sl.on{border-style:solid;border-color:var(--mint)}.dp{font:400 44px "Do Hyeon"}
+@media(max-width:600px){.nline i{width:36px;height:36px;font-size:18px}.sl{width:52px;height:62px;font-size:32px}}
 .clue{font-family:"Do Hyeon";font-size:clamp(30px,5vw,54px);background:#0d0f13;border:4px solid var(--sun);border-radius:22px;padding:18px 24px;line-height:1.25}
 .sea{display:grid;gap:5px;max-width:640px}.sea>i{font-style:normal;font-weight:900;color:var(--mut);display:grid;place-items:center}
 .gc{aspect-ratio:1;min-height:0;padding:0;border-radius:10px;background:#0f2a3a;border:3px solid #1d4660;color:#fff;font-family:"Do Hyeon";font-size:clamp(18px,3.4vw,32px)}
@@ -156,7 +160,7 @@ const dot=i=>`<i class="dot" style="background:${COL[i%8]}"></i>`;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
 function award(i,n,why){if(i==null||!S.teams[i]||!n)return;S.teams[i].chips+=n;const d=new Date();
  S.log.unshift({t:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),who:S.teams[i].name,n,why});S.log=S.log.slice(0,40);save();chips();toast(`${S.teams[i].name} ${n>0?'+':''}${n} 칩`)}
-function chips(){$('#chips').innerHTML=S.teams.map((t,i)=>`<span class="chip">${dot(i)}${esc(t.name)} <b>${t.chips}</b></span>`).join('')}
+function chips(){$('#chips').innerHTML=S.teams.map((t,i)=>`<span class="chip" style="${t.out?'opacity:.55':''}">${dot(i)}${esc(t.name)} <b>${t.chips}</b>${t.shield?' 🛡':''}${t.out?' <span class="small">심판단</span>':''}</span>`).join('')}
 const teamSel=(id,blank)=>`<select id="${id}">${blank?`<option value="">${blank}</option>`:''}${S.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select>`;
 const rankAward=(scores,why)=>{const R=scores.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);const pts=[5,3,2];let place=0,prev=null,given=[];
  R.forEach((r,k)=>{if(r.v!==prev){place=k;prev=r.v}if(place<3&&r.v>0){award(r.i,pts[place],why);given.push(`${S.teams[r.i].name} +${pts[place]}`)}});return given};
@@ -183,28 +187,37 @@ const GM=[
 {id:'g7',no:7,t:'보물섬 좌표',s:'숫자 단서로 숨은 보물의 칸을 찾아라',c:'#9be15d',ic:'⌖',x:1,
  subj:{34:['수학 · 평면에서 위치 나타내기','수학 · [4수01-03] 덧셈으로 거리 구하기'],56:['수학 · 위치와 좌표','수학 · 추론과 문제 해결']},
  r:['바다(3~4: 6×6, 보물 2개 / 5~6: 8×8, 보물 3개)에 보물이 숨어 있어요.','모둠이 차례로 좌표(예: 다4)를 말하면 그 칸을 열어요.','보물이 없으면 가장 가까운 보물까지 ‘가로 칸 수 + 세로 칸 수’가 숫자로 나와요.','보물을 찾은 모둠 +3칩. 모든 모둠이 활동지 지도에 숫자를 옮겨 적고 함께 추리해요.']},
+{id:'league',no:'L',lab:'매 차시 공통',t:'리그 진행판',s:'보호 배지, 탈락 후보, 지목, 그리고 결투',c:'#9b8cff',ic:'⚑',
+ subj:{34:['국어 · 근거 들어 말하기','사회 · 합리적 선택'],56:['국어 · 근거 들어 말하기','사회 · 합리적 선택']},
+ r:['메인 매치 1등은 보호 배지(결투 지목 면제), 꼴찌는 탈락 후보가 돼요.','칩 매치에서 칩을 써서 보호 배지나 칩 상자를 살 수 있어요.','탈락 후보는 보호 배지가 없는 모둠 하나를 결투 상대로 지목해요(지목 까닭을 말해요).','결투 매치에서 진 모둠은 심판단(판정·기록·해설)이 되고, 이긴 모둠은 리그에 남아요.']},
+{id:'chipm',no:'C',lab:'매 차시 · 칩 매치',t:'칩 매치: 비밀 입찰',s:'혼자만 낸 가장 큰 수가 상품을 가져간다',c:'#ffc94a',ic:'¢',
+ subj:{34:['수학 · 수의 크기 비교','사회 · 합리적 선택'],56:['수학 · 수의 크기 비교 · 손익 계산','사회 · 합리적 선택']},
+ r:['상품(보호 배지, 칩 상자)이 하나씩 나와요.','리그 모둠은 비밀 쪽지에 낼 칩 수(0 ~ 가진 칩)를 적어요.','동시에 공개해서 혼자만 낸 가장 큰 수가 상품을 가져가요. 같은 수를 낸 모둠끼리는 무효!','낙찰된 모둠만 낸 칩이 빠져요. 칩 상자보다 많이 내면 손해예요.']},
+{id:'duel',no:'D',lab:'매 차시 · 결투 매치',t:'결투 매치',s:'지목당한 모둠과 탈락 후보의 3판 2선승',c:'#ff6b5b',ic:'⚔',
+ subj:{34:['수학 · 3의 배수 규칙(21 부르기)','수학 · 세 자리 수 자릿값'],56:['수학 · 4의 배수 규칙(31 부르기)','수학 · 소수의 크기 비교']},
+ r:['탈락 후보와 지목당한 모둠이 3판 2선승으로 겨뤄요.','21(31) 부르기: 1부터 차례로 수를 1~2개(5~6: 1~3개) 이어 말해요. 마지막 수를 말하면 져요.','자릿수 쟁탈전: 나온 숫자를 자기 칸에 하나씩 넣어 더 큰 수(5~6: 소수 □□.□□)를 만들어요.','진 모둠은 심판단이 되어 판정·기록·해설을 맡아요.']},
 {id:'final',no:'★',t:'시상식',s:'칩 순위 발표와 상장·수료증',c:'#b388ff',ic:'★',
  subj:{34:['국어 · 근거 들어 발표하기','창체 · 학기말 공동체 활동'],56:['국어 · 근거 들어 발표하기','창체 · 학기말 공동체 활동']},
  r:['리그 전체 칩 순위를 발표해요.','모둠마다 가장 좋았던 전략을 1분 동안 발표해요.','모둠 상장과 개인 수료증을 인쇄하거나 이미지로 저장해 나눠 줘요.']}
 ];
 const gm=id=>GM.find(g=>g.id===id);
-const SL={"g1": 4, "g2": 9, "g3": 14, "g4": 19, "g5": 24, "g6": 29, "g7": 34, "final": 39},WP={"g1": 2, "g2": 4, "g3": 8, "g4": 10, "g5": 18, "g6": 19, "g7": 20, "final": 16},SLU='https://yuna123-tech.github.io/brain-island/mind-league/slides/',WSU='https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf';
-const head=g=>`<div class="ghead"><div class="ic" style="background:${g.c}">${g.ic}</div><div><div class="no">${typeof g.no==='number'?g.no+'차시'+(g.x?' (추가)':''):'마무리'} · ${GRN[GR()]}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${g.subj[GR()].map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
-<div class="row small" style="margin:-4px 0 12px">${/^g\d+$/.test(g.id)?`<button class="blue" onclick="A.vid('${g.id}')">▶ 규칙 영상</button>`:''}<a href="${SLU}#slide-${SL[g.id]||1}" target="_blank" rel="noopener"><button>이 차시 슬라이드</button></a><a href="${WSU}#page=${WP[g.id]||1}" target="_blank" rel="noopener"><button class="sun">이 차시 활동지(인쇄)</button></a><a href="${SLU}mind-league-slides.pdf" target="_blank" rel="noopener"><button>슬라이드 PDF</button></a></div><details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>게임 규칙 보기</summary><ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+const SL={"g1": 12, "g2": 17, "g3": 22, "g4": 27, "g5": 32, "g6": 37, "g7": 42, "final": 47, "league": 4, "chipm": 5, "duel": 8},WP={"g1": 2, "g2": 4, "g3": 8, "g4": 10, "g5": 18, "g6": 19, "g7": 20, "final": 16, "chipm": 7},SLU='https://yuna123-tech.github.io/brain-island/mind-league/slides/',WSU='https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf';
+const head=g=>`<div class="ghead"><div class="ic" style="background:${g.c}">${g.ic}</div><div><div class="no">${g.lab||(typeof g.no==='number'?g.no+'차시'+(g.x?' (추가)':''):'마무리')} · ${GRN[GR()]}</div><h1>${g.t}</h1><div class="mut">${g.s}</div><div>${g.subj[GR()].map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div>
+<div class="row small" style="margin:-4px 0 12px">${/^(g\d+|chipm|duel)$/.test(g.id)?`<button class="blue" onclick="A.vid('${g.id}')">▶ 규칙 영상</button>`:''}<a href="${SLU}#slide-${SL[g.id]||1}" target="_blank" rel="noopener"><button>이 차시 슬라이드</button></a>${WP[g.id]?`<a href="${WSU}#page=${WP[g.id]}" target="_blank" rel="noopener"><button class="sun">${g.id==='chipm'?'비밀 쪽지(인쇄)':'이 차시 활동지(인쇄)'}</button></a>`:''}<a href="${SLU}mind-league-slides.pdf" target="_blank" rel="noopener"><button>슬라이드 PDF</button></a></div><details class="rule" ${matchMedia('(max-width:600px)').matches?'':'open'}><summary>게임 규칙 보기</summary><ol>${g.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
 
 /* ---------- home ---------- */
 function home(){
  $('#view').innerHTML=`<section class="hero"><div><span class="tag" style="color:var(--mint)">학기말 교과 연계 두뇌 리그 · 초등 3~6학년 · 지금 ${GRN[GR()]}</span>
  <h1>마인드<br><b>리그</b></h1>
  <p>모둠이 칩을 모으며 겨루는 4차시(+추가 3차시) 두뇌 리그. 계산, 수 비교, 평균, 가능성을 게임으로 익히고 마지막엔 상장과 수료증으로 마무리해요.</p>
- <div class="row"><a href="#g1"><button class="blue">1차시 시작</button></a><a href="#guide"><button class="mint">사용 설명서</button></a><a href="#teams"><button>모둠 설정</button></a><a href="https://yuna123-tech.github.io/brain-island/mind-league/slides/" target="_blank" rel="noopener"><button>수업 슬라이드</button></a><a href="https://yuna123-tech.github.io/brain-island/mind-league/slides/mind-league-slides.pdf" target="_blank" rel="noopener"><button>슬라이드 PDF</button></a><a href="https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf" target="_blank" rel="noopener"><button class="sun">활동지 PDF(인쇄)</button></a></div></div>
+ <div class="row"><a href="#g1"><button class="blue">1차시 시작</button></a><a href="#league"><button class="coral">리그 진행판</button></a><a href="#guide"><button class="mint">사용 설명서</button></a><a href="#teams"><button>모둠 설정</button></a><a href="https://yuna123-tech.github.io/brain-island/mind-league/slides/" target="_blank" rel="noopener"><button>수업 슬라이드</button></a><a href="https://yuna123-tech.github.io/brain-island/mind-league/slides/mind-league-slides.pdf" target="_blank" rel="noopener"><button>슬라이드 PDF</button></a><a href="https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf" target="_blank" rel="noopener"><button class="sun">활동지 PDF(인쇄)</button></a></div></div>
  <svg viewBox="0 0 400 260" aria-label="리그 트로피와 숫자 카드, 주사위 그림"><rect x="40" y="200" width="320" height="18" rx="9" fill="#262c36"/>
  <path d="M160 70h80v40a40 40 0 0 1-80 0z" fill="#ffc94a"/><rect x="190" y="150" width="20" height="30" fill="#ffc94a"/><rect x="165" y="178" width="70" height="20" rx="6" fill="#ff9f43"/>
  <path d="M160 80h-22a22 22 0 0 0 22 30M240 80h22a22 22 0 0 1-22 30" stroke="#ffc94a" stroke-width="8" fill="none"/>
  <g transform="rotate(-12 80 130)"><rect x="50" y="90" width="60" height="84" rx="10" fill="#3d6bff"/><text x="80" y="146" font-size="40" fill="#fff" text-anchor="middle" font-family="Do Hyeon">7</text></g>
  <g transform="rotate(10 320 130)"><rect x="292" y="96" width="60" height="60" rx="12" fill="#f3f5f8"/><g fill="#121418"><circle cx="308" cy="112" r="6"/><circle cx="336" cy="140" r="6"/><circle cx="322" cy="126" r="6"/></g></g>
  <text x="200" y="250" text-anchor="middle" fill="#a9b2c0" font-size="14">칩을 가장 많이 모은 모둠이 리그 우승!</text></svg></section>
- <section class="sec"><h2>4차시 + 추가 3차시 + 시상식</h2><p class="mut small" style="margin-top:-6px">기본은 1~4차시 + 시상식. 시간이 더 있으면 5~7차시(추가)를 원하는 만큼 넣어요.</p><div class="grid">${GM.map(g=>`<a class="card" href="#${g.id}"><div class="row"><span class="dot" style="width:34px;height:34px;border-radius:10px;background:${g.c}"></span><span class="no">${typeof g.no==='number'?g.no+'차시'+(g.x?' (추가)':''):'마무리'}</span></div><h3>${g.t}</h3><span class="mut small">${g.s}</span><div>${g.subj[GR()].map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`).join('')}</div></section>
+ <section class="sec"><h2>4차시 + 추가 3차시 + 시상식</h2><p class="mut small" style="margin-top:-6px">매 차시: 메인 매치 → 1등 보호 배지 · 꼴찌 탈락 후보 → 칩 매치 → 지목 → 결투 매치 → 진 모둠 심판단. 시간이 더 있으면 5~7차시(추가)를 넣어요.</p><div class="grid">${GM.map(g=>`<a class="card" href="#${g.id}"><div class="row"><span class="dot" style="width:34px;height:34px;border-radius:10px;background:${g.c}"></span><span class="no">${g.lab||(typeof g.no==='number'?g.no+'차시'+(g.x?' (추가)':''):'마무리')}</span></div><h3>${g.t}</h3><span class="mut small">${g.s}</span><div>${g.subj[GR()].map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`).join('')}</div></section>
  <section class="sec" id="teams"><h2>모둠 설정</h2>
  <div class="row pan" style="margin-bottom:12px"><label>학년군 <select id="tgr"><option value="34" ${GR()==='34'?'selected':''}>3~4학년</option><option value="56" ${GR()==='56'?'selected':''}>5~6학년</option></select></label>
  <label>모둠 수 <select id="tn">${[2,3,4,5,6,7,8].map(n=>`<option ${n===S.teams.length?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -384,11 +397,68 @@ function g7(){if(!G7.n||G7.n!==(GR()==='34'?6:8))g7new();const n=G7.n,cur=G7.tur
  <p class="small mut">숫자 = 그 칸에서 아직 못 찾은 가장 가까운 보물까지 <b>가로 칸 수 + 세로 칸 수</b>. 보물을 찾으면 숫자가 남은 보물 기준으로 바뀌어요. 모둠 활동지 지도에 숫자를 옮겨 적고 추리해요.</p></div>`;
 }
 
+/* ---------- 리그 진행판: 메인 매치 → 보호 배지/탈락 후보 → 칩 매치 → 지목 → 결투 매치 ---------- */
+const act=()=>S.teams.map((t,i)=>({...t,i})).filter(t=>!t.out);
+const LG={top:'',cand:'',opp:''};
+function league(){const T=act(),O=S.teams.map((t,i)=>({...t,i})).filter(t=>t.out),srt=[...T].sort((a,b)=>b.chips-a.chips);
+ if(LG.top===''||!T.some(t=>t.i==LG.top))LG.top=srt[0]?.i??'';if(LG.cand===''||!T.some(t=>t.i==LG.cand))LG.cand=srt[srt.length-1]?.i??'';
+ const sel=(id,arr,v,blank)=>`<select id="${id}">${blank?`<option value="">${blank}</option>`:''}${arr.map(t=>`<option value="${t.i}" ${String(t.i)===String(v)?'selected':''}>${esc(t.name)} (${t.chips}칩)</option>`).join('')}</select>`;
+ const C=T.find(t=>t.i==LG.cand),opps=T.filter(t=>t.i!=LG.cand&&!t.shield);
+ $('#view').innerHTML=head(gm('league'))+`<div class="stage">
+ <div class="flow2"><span>① 메인 매치</span><i>→</i><span>② 1등 보호 배지 · 꼴찌 탈락 후보</span><i>→</i><span>③ 칩 매치</span><i>→</i><span>④ 탈락 후보가 상대 지목</span><i>→</i><span>⑤ 결투 매치</span><i>→</i><span>⑥ 진 모둠 심판단</span></div>
+ <div class="row"><span class="tag" style="color:var(--mint)">리그 생존 ${T.length}모둠</span><span class="tag" style="color:var(--coral)">심판단 ${O.length}모둠${O.length?': '+O.map(t=>esc(t.name)).join(', '):''}</span>${T.filter(t=>t.shield).map(t=>`<span class="tag" style="color:var(--sun)">🛡 ${esc(t.name)}</span>`).join('')}</div>
+ <h3>② 메인 매치 결과</h3><p class="mut small">이번 차시 메인 매치에서 1등과 꼴찌를 골라요(기본값은 전체 칩 순서).</p>
+ <div class="row"><label>1등(보호 배지) ${sel('lgt',T,LG.top)}</label><label>꼴찌(탈락 후보) ${sel('lgc',T,LG.cand)}</label><button class="sun" onclick="A.lgSet()">확정</button></div>
+ <h3>③ 칩 매치</h3><div class="row"><a href="#chipm"><button class="blue">칩 매치: 비밀 입찰</button></a><span class="mut small">보호 배지와 칩 상자를 칩으로 사는 경매(5분)</span></div>
+ <h3>④ 지목 · ⑤ 결투 매치</h3>${C?(C.shield?`<p class="msg ok">${esc(C.name)}은(는) 보호 배지가 있어 이번 결투를 건너뛰어요. 다른 탈락 후보를 고르세요.</p>`:
+ `<p>탈락 후보 <b>${esc(C.name)}</b>이(가) 결투 상대를 지목해요(보호 배지 모둠은 지목할 수 없어요).</p><div class="row">${sel('lgo',opps,LG.opp,'상대 고르기')}<button class="coral" onclick="A.lgDuel()">결투 매치로</button></div>`):'<p class="mut">탈락 후보를 먼저 정해요.</p>'}
+ ${O.length?`<h3>심판단</h3><p class="mut small">심판단은 다음 메인 매치에서 판정·기록·해설을 맡아요. 선생님 판단으로 리그에 다시 들여보낼 수 있어요.</p><div class="row">${O.map(t=>`<button onclick="A.lgBack(${t.i})">${esc(t.name)} 리그 복귀</button>`).join('')}</div>`:''}
+ <div class="row" style="margin-top:10px"><button onclick="A.lgClear()">보호 배지 모두 지우기(새 차시)</button></div></div>`;
+}
+
+/* ---------- 칩 매치: 비밀 입찰 ---------- */
+const PRZ=[{k:'shield',t:'보호 배지',d:'이번 차시 결투 매치에 지목되지 않아요'},{k:'box',t:'칩 상자 (+6칩)',d:'칩 6개가 들어 있어요. 6칩보다 많이 내면 손해!'},{k:'box2',t:'칩 상자 (+4칩)',d:'칩 4개. 얼마까지 내야 이득일까?'}];
+const CM={r:0,res:null};
+function chipm(){const T=act(),p=PRZ[CM.r%PRZ.length];
+ $('#view').innerHTML=head(gm('chipm'))+`<div class="stage">
+ <div class="row"><span class="tag">${CM.r+1}번째 상품</span><button class="blue" onclick="A.cmNext()">다음 상품</button><a href="#league"><button>리그 진행판으로</button></a></div>
+ <div class="clue">${p.t}<div class="mut" style="font-size:22px;font-family:'Noto Sans KR'">${p.d}</div></div>
+ ${CM.res?`<div class="msg ${CM.res.w!=null?'ok':''}">${esc(CM.res.msg)}</div>${CM.res.v.map(x=>`<div class="barrow"><span>${esc(S.teams[x.i].name)}</span><div class="f" style="width:${Math.max(3,x.b/Math.max(1,...CM.res.v.map(y=>y.b))*100)}%;background:${x.i===CM.res.w?'var(--sun)':'var(--blue)'}"></div><b>${x.b}칩</b></div>`).join('')}`:
+ `<p class="mut">리그 모둠은 비밀 쪽지에 낼 칩 수(0 ~ 가진 칩)를 적어요. <b>혼자만 낸 가장 큰 수</b>가 상품을 가져가고, 낸 칩만큼 빠져요.</p>
+ <div class="bids">${T.map(t=>`<label class="bid"><span>${dot(t.i)} <b>${esc(t.name)}</b> <span class="mut small">${t.chips}칩</span></span><input id="cb${t.i}" type="password" inputmode="numeric" placeholder="0~${Math.max(0,t.chips)}"></label>`).join('')}</div>
+ <div class="row"><button class="sun" style="font-size:20px" onclick="A.cmReveal()">동시에 공개</button><span class="msg bad" id="cmm"></span></div>`}</div>`;
+}
+
+/* ---------- 결투 매치: 31 부르기 / 자릿수 쟁탈전 ---------- */
+const DU={a:'',b:'',game:'c31',from:false,wins:[0,0],g:null,over:false};
+function duNew(){const g34=GR()==='34';if(DU.game==='c31')DU.g={n:0,goal:g34?21:31,mx:g34?2:3,turn:(DU.wins[0]+DU.wins[1])%2,log:[]};
+ else DU.g={len:g34?3:4,dec:!g34,slots:[[],[]].map(()=>Array(g34?3:4).fill(null)),d:rnd(10),placed:[false,false],step:0}}
+function duel(){const T=act(),g34=GR()==='34';const A2=[DU.a,DU.b];
+ const ready=DU.a!==''&&DU.b!==''&&DU.a!=DU.b;
+ let body='';
+ if(!ready)body=`<p>결투할 두 모둠을 골라요(보통은 리그 진행판에서 지목하면 자동으로 정해져요).</p><div class="row">${teamSel('dua')}${teamSel('dub')}<button class="coral" onclick="A.duPick()">결투 시작</button></div>`;
+ else{const nm=k=>esc(S.teams[A2[k]].name),win=DU.wins.findIndex(w=>w>=2);
+  body=`<div class="row"><label>결투 게임 <select id="dug"><option value="c31" ${DU.game==='c31'?'selected':''}>${g34?'21':'31'} 부르기</option><option value="dig" ${DU.game==='dig'?'selected':''}>자릿수 쟁탈전</option></select></label><span class="tag">3판 2선승 · ${nm(0)} ${DU.wins[0]} : ${DU.wins[1]} ${nm(1)}</span><button onclick="A.duReset()">상대 다시 고르기</button></div>`;
+  if(win>=0){body+=`<div class="big ok">${nm(win)} 승리!</div><p>${nm(1-win)}은(는) ${DU.from?'<b>심판단</b>이 돼요.':'졌어요.'}</p>${DU.from&&!DU.over?`<button class="coral" onclick="A.duEnd(${win})">결과 반영: ${nm(1-win)} → 심판단</button>`:DU.over?'<p class="ok">반영 완료</p>':''}<a href="#league"><button>리그 진행판으로</button></a>`}
+  else if(DU.game==='c31'){const g=DU.g,tn=g.turn;
+   body+=`<p class="turn">차례: <span>${nm(tn)}</span> · 1부터 차례로 수를 1~${g.mx}개 이어 말해요. <b>${g.goal}</b>을 말하는 모둠이 져요!</p>
+   <div class="nline">${[...Array(g.goal)].map((_,k)=>`<i class="${k<g.n?'on':''} ${k===g.goal-1?'end':''}" style="${k<g.n?`background:${COL[A2[g.log[k]]%8]}`:''}">${k+1}</i>`).join('')}</div>
+   <div class="row">${[...Array(g.mx)].map((_,k)=>g.n+k+1<=g.goal?`<button class="sun" style="font-size:22px" onclick="A.duSay(${k+1})">${[...Array(k+1)].map((_,j)=>g.n+j+1).join(', ')}</button>`:'').join('')}</div>
+   <p class="mut small">이기는 비밀: 상대가 ${g.goal}을 말하게 하려면 내가 ${g.goal-1}을 말하면 돼요. 그 앞은? (${g.mx+1}씩 거꾸로!)</p>`}
+  else{const g=DU.g,f=(arr)=>arr.map((v,k)=>(g.dec&&k===2?'.':'')+(v==null?'□':v)).join('');
+   body+=`<p class="turn">숫자 <span style="font-size:1.6em">${g.d}</span> 이(가) 나왔어요. 두 모둠 모두 자기 칸 하나에 넣어요(한 번 넣으면 못 바꿔요).</p>
+   ${[0,1].map(k=>`<div class="row" style="align-items:center;gap:14px"><b style="min-width:6em">${nm(k)}</b><div class="slots">${g.slots[k].map((v,s)=>`${g.dec&&s===2?'<span class="dp">.</span>':''}<button class="sl ${v!=null?'on':''}" ${v!=null||g.placed[k]?'disabled':''} onclick="A.duPut(${k},${s})">${v??''}</button>`).join('')}</div>${g.placed[k]?'<span class="ok">✓</span>':''}</div>`).join('')}
+   <p class="mut small">${g34?'세 자리 수':'소수 두 자리 수(□□.□□)'}를 더 크게 만든 모둠이 한 판을 이겨요. 큰 숫자는 높은 자리에, 작은 숫자는 낮은 자리에!</p>`}
+ }
+ $('#view').innerHTML=head(gm('duel'))+`<div class="stage">${body}</div>`;
+ if($('#dug'))$('#dug').onchange=e=>{DU.game=e.target.value;duNew();duel()};
+}
+
 /* ---------- final ---------- */
-function fin(){const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.chips-a.chips),mx=Math.max(1,...R.map(r=>r.chips));
+function fin(){const R=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>(a.out?1:0)-(b.out?1:0)||b.chips-a.chips),mx=Math.max(1,...R.map(r=>r.chips));
  const pod=[R[1],R[0],R[2]].map((r,k)=>r?`<div class="pod" style="height:${[170,240,130][k]}px;background:${['#c7d0de','#ffc94a','#ff9f43'][k]}"><span class="disp" style="font-size:22px">${[2,1,3][k]}위</span><b>${esc(r.name)}</b><span>${r.chips}칩</span></div>`:'').join('');
  $('#view').innerHTML=head(gm('final'))+`<div class="stage"><div class="row" style="justify-content:center;align-items:flex-end;min-height:250px;gap:12px">${pod}</div>
- <div>${R.map(r=>`<div class="barrow"><span>${esc(r.name)}</span><div class="f" style="width:${Math.max(0,r.chips)/mx*100}%;background:${COL[r.i%8]}"></div><b>${r.chips}</b></div>`).join('')}</div></div>
+ <p class="mut small" style="text-align:center">리그에 끝까지 남은 모둠이 칩 순서대로 먼저, 심판단은 그 뒤에 표시돼요.</p><div>${R.map(r=>`<div class="barrow"><span>${esc(r.name)}${r.out?' <span class="small mut">심판단</span>':''}</span><div class="f" style="width:${Math.max(0,r.chips)/mx*100}%;background:${COL[r.i%8]}"></div><b>${r.chips}</b></div>`).join('')}</div></div>
  <section class="stage" style="margin-top:16px"><h2 style="font-size:30px">상장 · 수료증 만들기</h2>
  <p class="mut small" style="margin:0">모둠별 상장이나 학생 개인 수료증을 만들어 인쇄하거나 이미지(PNG)로 저장해요.</p>
  <div class="row"><label>종류 <select id="ckind"><option value="team">모둠 상장</option><option value="person">개인 수료증</option></select></label>
@@ -427,7 +497,7 @@ function guide(){const sec=(t,b)=>`<section class="pan" style="margin-bottom:12p
  $('#view').innerHTML=`<div class="ghead"><div class="ic" style="background:var(--mint)">i</div><div><div class="no">처음 쓰는 선생님께</div><h1>사용 설명서</h1><div class="mut">설치·로그인·학생 개인정보 없이 바로 시작해요.</div></div></div>
  ${sec('1. 준비물',`<ul><li>전자칠판이나 프로젝터에 연결된 컴퓨터 1대(크롬·엣지·웨일)</li><li>인쇄한 활동지 + 가위가 전부예요(숫자 카드·비밀 쪽지·기록지·출구 카드 포함) — <a style="color:var(--sun)" href="https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf">활동지 PDF</a>)</li><li>주사위·숫자판·정답 확인은 모두 웹앱 화면에 나와요.</li><li>게임마다 <b>▶ 규칙 영상</b>(20초 남짓)이 있어요. 규칙 설명 때 전체 화면으로 틀어 주세요.</li><li>시간이 더 있으면 <b>5~7차시(추가)</b> 수 빙고 · 어림 저격 · 보물섬 좌표를 넣어요. 활동지 18~21쪽.</li></ul>`)}
  ${sec('2. 시작 전',`<ol><li><b>모둠 설정</b>에서 학년군(3~4 / 5~6), 모둠 수, 인원 정하고 <b>새로 시작</b>.</li><li>모둠마다 번호 1~4: 1 대표, 2 기록, 3 전략, 4 시간·재료. 위쪽 <b>대표 N번</b>을 라운드마다 눌러 대표를 바꿔요.</li></ol>`)}
- ${sec('3. 한 차시 40분',`<ol><li>도입 5분: 칩 순위 확인, 오늘의 목표</li><li>규칙·시범 5분: 슬라이드 그림으로 설명</li><li>게임 20분: 웹앱으로 진행, 모둠은 활동지에 기록</li><li>교과 정리 5분: 활동지 뒷면 개념 문제</li><li>성찰 5분: 개인 출구 카드</li></ol>`)}
+ ${sec('3. 한 차시 40분 (리그 구조)',`<ol><li>도입 3분: 칩 순위·심판단 확인, 오늘의 목표</li><li>규칙·시범 4분: 규칙 영상이나 슬라이드 그림</li><li><b>메인 매치</b> 17분: 그 차시 게임. 심판단은 판정·기록·해설</li><li><b>리그 진행판</b>: 1등 <b>보호 배지</b>, 꼴찌 <b>탈락 후보</b></li><li><b>칩 매치</b> 5분: 보호 배지·칩 상자 비밀 입찰</li><li><b>결투 매치</b> 8분: 탈락 후보가 보호 배지 없는 모둠을 지목 → 21(31) 부르기나 자릿수 쟁탈전 3판 2선승 → 진 모둠 <b>심판단</b></li><li>성찰 3분: 출구 카드(개념 확인은 다음 차시 도입에)</li></ol><p class="small mut">심판단은 리그 순위에서는 빠지지만 판정·기록·해설로 수업에 계속 참여하고, 시상식에서 수료증을 함께 받아요. 모둠 수가 적으면 결투 매치를 격 차시로만 해도 돼요.</p>`)}
  ${sec('4. 위쪽 막대',`<ul><li><b>시간 숫자</b>를 누르면 타이머 설정, <b>시작</b>으로 시작(끝나면 소리)</li><li><b>대표 N번</b>: 누를 때마다 다음 번호</li><li><b>칩</b>: 모둠별 −1/+1/+2/+3 빠른 지급</li></ul>`)}
  ${sec('5. 칩 저장·백업',`<p>칩은 지금 컴퓨터의 브라우저에만 저장돼요. 다른 컴퓨터로 옮길 때는 모둠 설정 아래 <b>칩 백업</b>을 쓰세요. 시크릿 창은 닫으면 지워져요.</p>`)}
  ${sec('6. 시상식',`<p>마지막에 <a style="color:var(--sun)" href="#final">시상식</a> 화면에서 모둠 상장과 개인 수료증을 A4로 인쇄하거나 이미지로 저장해요.</p>`)}
@@ -438,7 +508,7 @@ function guide(){const sec=(t,b)=>`<section class="pan" style="margin-bottom:12p
 window.A={
  rename:(i,v)=>{S.teams[i].name=v.trim()||S.teams[i].name;save();chips()},
  adj:(i,n)=>{award(i,n,'선생님 조정');home()},
- reset:()=>{const n=+$('#tn').value,old=S.teams;S.teams=mk(n).map((t,i)=>({name:old[i]?.name||t.name,chips:0}));S.log=[];G1.tiles=[];G2.deck=[];Object.assign(G3,{round:1,phase:'pick',res:null});G4.started=false;G4.picks=[];G5.deck=[];Object.assign(G6,{round:1,phase:'ready',q:null,res:null});G7.n=0;save();chips();home();toast('새 리그 준비 완료')},
+ reset:()=>{const n=+$('#tn').value,old=S.teams;S.teams=mk(n).map((t,i)=>({name:old[i]?.name||t.name,chips:0}));S.log=[];G1.tiles=[];G2.deck=[];Object.assign(G3,{round:1,phase:'pick',res:null});G4.started=false;G4.picks=[];G5.deck=[];Object.assign(G6,{round:1,phase:'ready',q:null,res:null});G7.n=0;Object.assign(DU,{a:'',b:'',wins:[0,0],over:false});CM.r=0;CM.res=null;LG.top='';LG.cand='';save();chips();home();toast('새 리그 준비 완료')},
  g1new:()=>{g1new();g1()},g1show:()=>{G1.over=true;g1()},
  g1tap:i=>{const k=G1.sel.indexOf(i);if(k>=0)G1.sel.splice(k,1);else if(G1.sel.length<3)G1.sel.push(i);g1()},
  g1clear:()=>{G1.sel=[];g1()},
@@ -474,6 +544,27 @@ window.A={
  g3next:()=>{G3.round++;G3.phase='pick';G3.res=null;g3()},
  vid:id=>{const v=document.getElementById('vv');v.src='https://yuna123-tech.github.io/brain-island/mind-league/video/rules/'+id+'.mp4';document.getElementById('vmod').hidden=false;v.play().catch(()=>{})},
  vclose:()=>{const v=document.getElementById('vv');v.pause();v.removeAttribute('src');v.load();document.getElementById('vmod').hidden=true},
+ lgSet:()=>{const t=+$('#lgt').value,c=+$('#lgc').value;if(t===c)return toast('1등과 꼴찌는 다른 모둠이어야 해요');LG.top=t;LG.cand=c;S.teams[t].shield=true;save();chips();toast(`${S.teams[t].name} 보호 배지 · ${S.teams[c].name} 탈락 후보`);league()},
+ lgDuel:()=>{const o=$('#lgo').value;if(o==='')return toast('결투 상대를 골라 주세요');Object.assign(DU,{a:+LG.cand,b:+o,from:true,wins:[0,0],over:false});duNew();location.hash='duel'},
+ lgBack:i=>{S.teams[i].out=false;save();chips();league()},
+ lgClear:()=>{S.teams.forEach(t=>t.shield=false);LG.top='';LG.cand='';LG.opp='';save();chips();league()},
+ cmNext:()=>{CM.r++;CM.res=null;chipm()},
+ cmReveal:()=>{const T=act(),v=[];for(const t of T){const el=$('#cb'+t.i),x=Math.round(+el.value);if(el.value.trim()===''||!isFinite(x)||x<0||x>Math.max(0,t.chips)){$('#cmm').textContent=`${t.name}: 0~${Math.max(0,t.chips)} 사이로 적어 주세요.`;return}v.push({i:t.i,b:x})}
+  const cnt={};v.forEach(x=>cnt[x.b]=(cnt[x.b]||0)+1);const u=v.filter(x=>cnt[x.b]===1&&x.b>0).sort((a,b)=>b.b-a.b)[0],p=PRZ[CM.r%PRZ.length];let msg,w=null;
+  if(!u)msg='혼자만 낸 수가 없어요(또는 모두 0). 이번 상품은 무효!';
+  else{w=u.i;award(w,-u.b,'칩 매치 입찰');if(p.k==='shield'){S.teams[w].shield=true;save()}else award(w,p.k==='box'?6:4,'칩 상자');
+   msg=`${S.teams[w].name} 낙찰! ${u.b}칩을 내고 ${p.t}${p.k==='shield'?'':` → ${(p.k==='box'?6:4)-u.b>=0?'+':''}${(p.k==='box'?6:4)-u.b}칩`}`}
+  chips();CM.res={v,w,msg};chipm()},
+ duPick:()=>{const a=+$('#dua').value,b=+$('#dub').value;if(a===b)return toast('서로 다른 모둠을 고르세요');Object.assign(DU,{a,b,from:false,wins:[0,0],over:false});duNew();duel()},
+ duReset:()=>{Object.assign(DU,{a:'',b:'',from:false,wins:[0,0],over:false});duel()},
+ duSay:k=>{const g=DU.g;for(let j=0;j<k&&g.n<g.goal;j++){g.n++;g.log.push(g.turn)}
+  if(g.n>=g.goal){const loser=g.turn;DU.wins[1-loser]++;toast(`${S.teams[[DU.a,DU.b][loser]].name}이(가) ${g.goal}을 말했어요!`);if(DU.wins.every(w=>w<2))duNew()}else g.turn=1-g.turn;duel()},
+ duPut:(k,s)=>{const g=DU.g;if(g.placed[k]||g.slots[k][s]!=null)return;g.slots[k][s]=g.d;g.placed[k]=true;
+  if(g.placed[0]&&g.placed[1]){g.step++;g.placed=[false,false];g.d=rnd(10);
+   if(g.step>=g.len){const val=k2=>+g.slots[k2].join('')/(g.dec?100:1);const v0=val(0),v1=val(1);
+    if(v0===v1){toast('같은 수! 이 판은 다시');duNew()}else{const w=v0>v1?0:1;DU.wins[w]++;toast(`${g.dec?v0.toFixed(2):v0} vs ${g.dec?v1.toFixed(2):v1}: ${S.teams[[DU.a,DU.b][w]].name} 승!`);if(DU.wins.every(x=>x<2))duNew()}}}
+  duel()},
+ duEnd:w=>{if(DU.over)return;const l=[DU.a,DU.b][1-w];S.teams[l].out=true;S.teams[l].shield=false;DU.over=true;S.teams.forEach(t=>t.shield=false);LG.top='';LG.cand='';save();chips();toast(`${S.teams[l].name} 심판단으로`);duel()},
  g5new:()=>{g5new();g5()},g5next:()=>{if(G5.i<G5.deck.length-1){G5.i++;G5.show=false}g5()},g5ans:()=>{G5.show=!G5.show;g5()},
  g5claim:()=>{const t=+$('#g5t').value,MX=GR()==='34'?30:50,nums=($('#g5n').value.match(/\d+/g)||[]).map(Number);
   if(G5.claims.some(c=>c.t===t)){G5.cl=`${S.teams[t].name}은(는) 이미 빙고했어요.`;return g5()}
@@ -503,7 +594,7 @@ window.A={
  q:(i,n)=>{award(i,n,'빠른 지급');qfill();const h=location.hash.slice(1)||'home';if(h==='home'||h==='teams'||h==='final')route()},
  bkCopy:()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bk').value=code;try{navigator.clipboard.writeText(code).then(()=>toast('백업 코드를 복사했어요'),()=>{$('#bk').select();toast('코드를 길게 눌러 복사하세요')})}catch(e){$('#bk').select()}},
  bkLoad:()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(!Array.isArray(o.teams)||!o.teams.length)throw 0;
-  o.teams.forEach(t=>{t.chips=+t.chips||0;t.name=String(t.name||'모둠')});S={teams:o.teams.slice(0,8),log:Array.isArray(o.log)?o.log:[],grade:o.grade==='34'?'34':'56',size:+o.size||4};save();chips();home();toast('백업을 불러왔어요')}catch(e){toast('백업 코드가 올바르지 않아요')}},
+  o.teams.forEach(t=>{t.chips=+t.chips||0;t.name=String(t.name||'모둠');t.out=!!t.out;t.shield=!!t.shield});S={teams:o.teams.slice(0,8),log:Array.isArray(o.log)?o.log:[],grade:o.grade==='34'?'34':'56',size:+o.size||4};save();chips();home();toast('백업을 불러왔어요')}catch(e){toast('백업 코드가 올바르지 않아요')}},
  cPreview:()=>{const L2=certList(),cv=$('#cprev');if(!L2.length){const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);return}certDraw(cv,L2[0])},
  cPrint:()=>{const L2=certList();if(!L2.length)return toast('이름을 먼저 적어 주세요');let box=$('#printArea');if(!box){box=document.createElement('div');box.id='printArea';document.body.appendChild(box)}
   box.innerHTML='';L2.forEach(o=>{const cv=document.createElement('canvas');cv.width=1754;cv.height=1240;certDraw(cv,o);const im=new Image();im.src=cv.toDataURL('image/png');box.appendChild(im)});
@@ -530,9 +621,9 @@ $('#qpb').onclick=e=>{e.stopPropagation();const p=$('#qpop');p.hidden=!p.hidden;
 document.addEventListener('click',e=>{if(!e.target.isConnected)return;if(!e.target.closest('#qpop')&&e.target.id!=='qpb')$('#qpop').hidden=true;if(!e.target.closest('#tpop')&&e.target.id!=='tt')$('#tpop').hidden=true});
 
 /* ---------- router ---------- */
-const V={home,teams:home,guide,g1,g2,g3,g4,g5,g6,g7,final:fin};
+const V={home,teams:home,guide,g1,g2,g3,g4,g5,g6,g7,league,chipm,duel,final:fin};
 function route(){const h=location.hash.slice(1)||'home';(V[h]||home)();if(h==='teams')$('#teams')?.scrollIntoView();else window.scrollTo(0,0)}
-window.__ml={G5,G6,G7};addEventListener('hashchange',()=>{const m=document.getElementById('vmod');if(m&&!m.hidden)A.vclose();route()});chips();tshow();repShow();route();
+window.__ml={G5,G6,G7,DU,CM,LG};addEventListener('hashchange',()=>{const m=document.getElementById('vmod');if(m&&!m.hidden)A.vclose();route()});chips();tshow();repShow();route();
 }
 </script>
 </body>

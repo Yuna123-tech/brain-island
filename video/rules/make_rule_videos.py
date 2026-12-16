@@ -7,9 +7,9 @@ R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONTS=open('/home/claude/vid/fonts.css').read() if os.path.exists('/home/claude/vid/fonts.css') else ''
 APPS={
  'bi':dict(dir=R+'/slides/project/slides',out=R+'/video/rules',bg='#0c090b',pan='#191216',ac='#e3263a',hi='#f2c14e',ink='#f7f0f1',mut='#c4adb3',tf='Black Han Sans',name='브레인 아일랜드',
-   games={'g1':('s1','s1v'),'g2':('s2','s2v'),'g3':('s3','s3v'),'g4':('s4','s4v'),'g5':('s5','s5v'),'g6':('s6','s6v'),'g7':('s7','s7v'),'g8':('x1','x1v'),'g9':('x2','x2v'),'g10':('x3','x3v'),'g11':('x4','x4v'),'g12':('x5','x5v')}),
+   games={'g1':('s1','s1v'),'g2':('s2','s2v'),'g3':('s3','s3v'),'g4':('s4','s4v'),'g5':('s5','s5v'),'g6':('s6','s6v'),'g7':('s7','s7v'),'g8':('x1','x1v'),'g9':('x2','x2v'),'g10':('x3','x3v'),'g11':('x4','x4v'),'g12':('x5','x5v'),'g13':('x6','x6v'),'g14':('x7','x7v')}),
  'ml':dict(dir=R+'/mind-league/slides/project/slides',out=R+'/mind-league/video/rules',bg='#121418',pan='#1b1f26',ac='#3d6bff',hi='#ffc94a',ink='#f3f5f8',mut='#a9b2c0',tf='Do Hyeon',name='마인드 리그',
-   games={f'g{k}':(f's{k}',f'v{k}') for k in range(1,8)}),
+   games={**{f'g{k}':(f's{k}',f'v{k}') for k in range(1,8)},'chipm':('sC','vC'),'duel':('sD','vD')}),
 }
 T0,ST,TE=2.6,4.6,2.0   # 제목, 단계당, 끝 화면(초)
 def strip(s): return H.unescape(re.sub(r'<[^>]+>','',s)).strip()

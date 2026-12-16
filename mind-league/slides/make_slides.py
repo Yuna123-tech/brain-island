@@ -36,11 +36,12 @@ add('howto','''<section id="howto">
 <p class="eyebrow">운영 방법 · 모둠전</p>
 <h2>한 차시 40분, 이렇게 해요</h2>
 <div class="cols" style="gap:20px;flex:none">
-<div class="card" style="flex:1"><h3>5분 · 도입</h3><p>칩 순위 확인, 오늘의 목표</p></div>
-<div class="card" style="flex:1"><h3>5분 · 규칙·시범</h3><p>그림 슬라이드로 설명, 1판 시범</p></div>
-<div class="card" style="flex:1;border:3px solid #3D6BFF"><h3>20분 · 게임</h3><p>웹앱으로 진행, 모둠은 활동지에 기록</p></div>
-<div class="card" style="flex:1"><h3>5분 · 교과 정리</h3><p>활동지 ‘개념 확인’ 문제</p></div>
-<div class="card" style="flex:1"><h3>5분 · 성찰</h3><p>개인 출구 카드</p></div>
+<div class="card" style="flex:1"><h3>3분 · 도입</h3><p>칩 순위·심판단 확인</p></div>
+<div class="card" style="flex:1"><h3>4분 · 규칙</h3><p>규칙 영상이나 그림 슬라이드</p></div>
+<div class="card" style="flex:1;border:3px solid #3D6BFF"><h3>17분 · 메인 매치</h3><p>웹앱 + 활동지 기록</p></div>
+<div class="card" style="flex:1;border:3px solid #FFC94A"><h3>5분 · 칩 매치</h3><p>비밀 입찰</p></div>
+<div class="card" style="flex:1;border:3px solid #FF6B5B"><h3>8분 · 결투 매치</h3><p>지목 → 3판 2선승 → 심판단</p></div>
+<div class="card" style="flex:1"><h3>3분 · 성찰</h3><p>출구 카드</p></div>
 </div>
 <div class="cols" style="gap:20px;flex:none;margin-top:24px">
 <div class="card" style="flex:1"><h3>모둠 번호 역할</h3><p>1 대표 · 2 기록 · 3 전략 · 4 시간·재료. 웹앱 위쪽 <b>대표 N번</b>을 라운드마다 눌러 바꿔요.</p></div>
@@ -121,7 +122,43 @@ L+=[
   ('보물 발견!','찾은 모둠 +3칩',svg('보물','<rect x="158" y="60" width="140" height="140" rx="24" fill="#FFC94A"/>'+t(228,170,'★',110,'#2a1d00')+t(228,280,'+3칩!',60,'#2FD6A3')))],
  ['<b>새 바다</b>로 시작. 지금 차례 모둠이 말한 좌표의 칸을 눌러요.','빈칸이면 숫자가, 보물이면 ★과 칩이 자동 지급돼요.','숫자는 남은 보물 기준으로 바뀌어요. 모둠은 지도에 옮겨 적어요.','모든 보물을 찾으면 끝.'],'처음엔 가운데보다 넓게 흩어진 칸을 고르는 것이 유리해요.'),
 ]
+# ---- 리그 구조 슬라이드 (매 차시 공통) ----
+add('league','''<section id="league" class="light">
+<p class="eyebrow">리그 진행 방식 · 매 차시</p>
+<h2>메인 매치 다음엔 칩 매치, 그리고 결투</h2>
+<div class="cols" style="gap:16px;flex:none">
+<div class="card" style="flex:1;border:3px solid #3D6BFF"><h3>① 메인 매치</h3><p>그 차시 게임으로 칩 모으기</p></div>
+<div class="card" style="flex:1"><h3>② 보호 배지 · 탈락 후보</h3><p>1등은 보호 배지(지목 면제), 꼴찌는 탈락 후보</p></div>
+<div class="card" style="flex:1;border:3px solid #FFC94A"><h3>③ 칩 매치</h3><p>칩으로 보호 배지·칩 상자를 비밀 입찰</p></div>
+<div class="card" style="flex:1"><h3>④ 지목</h3><p>탈락 후보가 보호 배지 없는 모둠을 지목하고 까닭 말하기</p></div>
+<div class="card" style="flex:1;border:3px solid #FF6B5B"><h3>⑤ 결투 매치</h3><p>3판 2선승. 진 모둠은 심판단, 이긴 모둠은 리그에 남기</p></div>
+</div>
+<p class="mut" style="margin-top:36px"><b>심판단</b>은 리그 순위에서 빠지지만 다음 메인 매치의 판정·기록·해설을 맡아 수업에 계속 참여하고, 시상식에서 수료증을 함께 받아요.</p>
+<aside>웹앱 첫 화면의 ‘리그 진행판’에서 ②~⑤를 순서대로 진행합니다. 모둠 수가 적거나 시간이 부족하면 결투 매치는 격 차시로만 해도 됩니다. 지목할 때 “왜 그 모둠을 골랐는지” 근거를 말하게 하면 국어(근거 들어 말하기)와 연결됩니다.</aside></section>''')
+XL=[('C','칩 매치: 비밀 입찰','혼자만 낸 가장 큰 수가 상품을 가져간다',['수학 · 수의 크기 비교 · 손익','사회 · 합리적 선택'],'chipm',
+  ['상품(보호 배지, 칩 상자)이 하나씩 나와요.','리그 모둠은 비밀 쪽지에 낼 칩 수(0 ~ 가진 칩)를 적어요.','동시에 공개! <b>혼자만 낸 가장 큰 수</b>가 상품을 가져가요. 같은 수끼리는 무효.','낙찰된 모둠만 낸 칩이 빠져요. 6칩 상자에 7칩을 내면 손해!'],
+  '“칩 상자(+6)에 몇 칩까지 내면 이득일까?”',
+  [('상품 공개','보호 배지 · 칩 상자',svg('칩 상자','<rect x="128" y="80" width="200" height="150" rx="20" fill="#FFC94A"/>'+t(228,180,'+6칩',64,'#2a1d00'))),
+   ('비밀 쪽지에 칩 수','0 ~ 가진 칩',svg('5',tile(160,80,'5',w=136,h=150,fs=90))),
+   ('혼자만 낸 가장 큰 수','같은 수끼리는 무효',svg('7 7 5',tile(40,100,'7','#3a1f1f','#FF6B5B',w=110,h=120,fs=64,stroke='#FF6B5B')+tile(170,100,'7','#3a1f1f','#FF6B5B',w=110,h=120,fs=64,stroke='#FF6B5B')+tile(300,100,'5','#062b20','#2FD6A3',w=110,h=120,fs=64,stroke='#2FD6A3')+t(355,270,'낙찰!',40,'#2FD6A3')))],
+  ['<b>리그 진행판 → 칩 매치</b>. 상품이 화면에 나와요.','모둠별 칸에 쪽지의 칩 수를 입력(가려짐).','<b>동시에 공개</b>: 낙찰 모둠의 칩이 자동으로 빠지고 상품이 들어가요.','<b>다음 상품</b>으로 넘어가요(5분 안에 2~3개).'],'보호 배지를 산 모둠은 그 차시 결투 매치에서 지목되지 않아요.'),
+ ('D','결투 매치','지목당한 모둠과 탈락 후보의 3판 2선승',['수학 · 배수 규칙 / 자릿값·소수 비교','전략'],'duel',
+  ['탈락 후보와 지목당한 모둠이 <b>3판 2선승</b>으로 겨뤄요.','21 부르기(5~6: 31 부르기): 1부터 차례로 수를 1~2개(5~6: 1~3개) 이어 말해요. 마지막 수를 말하면 져요.','자릿수 쟁탈전: 나온 숫자를 자기 칸에 하나씩 넣어 더 큰 수 만들기(5~6: □□.□□).','진 모둠은 <b>심판단</b>이 돼요.'],
+  '“31 부르기에서 이기려면 어떤 수들을 내가 말해야 할까?”',
+  [('지목','보호 배지 없는 모둠 중에서',svg('지목',t(228,170,'⚔',120,'#FF6B5B')+t(228,270,'까닭을 말해요',36,'#B7C0CE'))),
+   ('31 부르기','27 · 23 · 19 … 4씩 거꾸로',svg('31',''.join(f'<rect x="{18+k*54}" y="120" width="48" height="60" rx="10" fill="{"#3D6BFF" if k<7 else "#1b1f26"}" stroke="{"#FF6B5B" if k==7 else "#2b3240"}" stroke-width="3"/>'+t(42+k*54,163,str(24+k),26) for k in range(8)))),
+   ('자릿수 쟁탈전','큰 숫자는 높은 자리에',svg('9 7 . 4 2',''.join(tile(30+k*100,100,v,w=86,h=110,fs=64) for k,v in enumerate(['9','7','4','2']))+t(228,150,'.',90,'#FFC94A')))],
+  ['<b>리그 진행판</b>에서 지목하면 두 모둠이 자동으로 정해져요(직접 고를 수도 있어요).','<b>결투 게임</b>을 골라요: 21(31) 부르기 / 자릿수 쟁탈전.','부르기: 차례 모둠이 말한 수 버튼 · 쟁탈전: 두 모둠이 말한 칸 버튼.','2판 먼저 이기면 <b>결과 반영</b> → 진 모둠 심판단.'],'21 부르기는 3의 배수, 31 부르기는 4의 배수가 이기는 비밀이에요. 끝나고 함께 찾아보세요.')]
+for (k,title,sub,tags,img,rules,q,vis,wsteps,tip) in XL:
+  add('s'+k,f'<section id="s{k}" class="lesson">\n<p class="num">{k}</p>\n<div class="lhead"><p class="eyebrow">매 차시 · 리그 매치</p><h2>{title}</h2><p class="lede">{sub}</p></div>\n<div class="cols lcols">\n<div class="col"><h3>게임 방법</h3><ol>\n'+''.join(f'<li>{r}</li>\n' for r in rules)+f'</ol></div>\n<div class="col"><h3>교과 연계</h3><p>{"".join(f"<span class=\"tag\">{y}</span>" for y in tags)}</p>\n<h3 style="margin-top:28px">생각 질문</h3><p class="q">{q}</p></div>\n</div>\n<aside>메인 매치가 끝난 뒤 리그 진행판에서 이어서 진행합니다.</aside>\n</section>')
+  add('v'+k,f'<section id="v{k}">\n<p class="eyebrow">리그 매치 · 그림으로 보는 게임 방법</p>\n<h2>{title}</h2>\n<div class="row3">{"".join(f"<div class=\"vstep\">{s}<h3><span class=\"n\">{i+1}</span> {h}</h3><p>{p}</p></div>" for i,(h,p,s) in enumerate(vis))}</div>\n<aside>학생이 보는 화면입니다.</aside>\n</section>')
+  add('w'+k,f'<section id="w{k}" class="guide">\n<p class="eyebrow">리그 매치 · 웹앱 사용법</p>\n<h2>웹앱에서 이렇게 진행해요</h2>\n<div class="gcols"><img src="IMG:{img}" alt="{title} 웹앱 화면"><div class="gsteps"><ol>{"".join(f"<li>{x}</li>" for x in wsteps)}</ol><p class="gtip">{tip}</p></div></div>\n<aside>웹앱(마인드 리그)을 전자칠판에 띄우고 이 순서대로 진행하세요.</aside>\n</section>')
+add('wL',f'<section id="wL" class="guide">\n<p class="eyebrow">매 차시 · 웹앱 사용법</p>\n<h2>리그 진행판</h2>\n<div class="gcols"><img src="IMG:league" alt="리그 진행판 화면"><div class="gsteps"><ol><li>메인 매치가 끝나면 첫 화면의 <b>리그 진행판</b>.</li><li>1등·꼴찌를 고르고 <b>확정</b>: 1등에게 🛡 보호 배지.</li><li><b>칩 매치</b>로 비밀 입찰(5분).</li><li>탈락 후보가 상대를 고르면 <b>결투 매치로</b>.</li></ol><p class="gtip">결투가 끝나면 보호 배지는 모두 사라져요. 심판단은 선생님 판단으로 ‘리그 복귀’ 할 수 있어요.</p></div></div>\n<aside>심판단 모둠은 점수 막대에 흐리게 표시됩니다.</aside>\n</section>')
+
+def std(b):
+  return [(3,'도입',b[0][2]),(4,'규칙·시범',b[1][2]),(17,'메인 매치',b[2][2]),(5,'칩 매치','보호 배지·칩 상자 비밀 입찰(비밀 쪽지)'),(8,'결투 매치','탈락 후보가 지목 → 21(31) 부르기·자릿수 쟁탈전 → 진 모둠 심판단'),(3,'성찰','출구 카드 · 개념 확인은 다음 차시 도입에')]
 for (k,title,sub,tags,img,goal,blocks,mat,inc,obs,rules,q,vis,wsteps,tip) in L:
+  blocks=std(blocks)
   assert sum(b[0] for b in blocks)==40
   add('d'+k,f'<section id="d{k}" class="divider" style="background:#3D6BFF">\n<p class="dbig">0{k}</p>\n<p class="dno">{k}차시{" (추가)" if int(k)>4 else ""}</p>\n<h1>{title}</h1>\n<p class="dsub">{sub}</p>\n<p class="dtags">{"".join(f"<span>{x}</span>" for x in tags)}</p>\n<aside>{k}차시 시작. 칩 순위를 확인하고 오늘의 게임을 소개하세요.</aside>\n</section>\n')
   tt=0;bh=''
@@ -144,6 +181,7 @@ add('tips','''<section id="tips" class="light">
 <aside>활동지 PDF: https://yuna123-tech.github.io/brain-island/mind-league/worksheets/mind-league-worksheets.pdf</aside></section>''')
 secs={'intro':{'description':'소개와 운영 방법','start':'cover'}}
 for (k,title,*_) in L: secs['l'+k]={'description':f'{k}차시 {title}','start':'d'+k}
+secs['lg']={'description':'리그 진행 방식: 칩 매치와 결투 매치','start':'league'}
 secs['fin']={'description':'시상식과 상장','start':'dF'};secs['end']={'description':'선생님 안내','start':'tips'}
 json.dump({"v":5,"createdOnFiles":{"v":1,"at":"2026-12-16T11:20:00Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"마인드 리그 학기말 수업","order":order,"sections":secs,"cover":"cover","faces":{"do-hyeon":{"family":"Do Hyeon","href":"https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap"},"noto-sans-kr":{"family":"Noto Sans KR","href":"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap"}},"designSystems":[]},open(D+'/deck.json','w'),ensure_ascii=False)
 print(len(order))
