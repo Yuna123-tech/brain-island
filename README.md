@@ -3,6 +3,8 @@
 초등 교실에서 모둠끼리 **피스**를 모으며 겨루는 8차시 두뇌 전략 게임 웹앱과 수업 슬라이드입니다.
 
 - **웹앱 주소:** https://yuna123-tech.github.io/brain-island/ (GitHub Pages 설정 후 열림)
+- **수업 슬라이드(웹):** https://yuna123-tech.github.io/brain-island/slides/ — 화살표·클릭·스와이프로 넘기기, `N` 발표자 노트, `F` 전체 화면, 차시 목록
+- **수업 슬라이드(PDF):** [`slides/brain-island-slides.pdf`](slides/brain-island-slides.pdf) (66쪽)
 - **출처·영감:** 넷플릭스 두뇌 서바이벌 예능 「데블스 플랜: 데드 어게인」(데블스 플랜 시즌3)의 피스 수집, 메인 매치, 생활동·감옥동·유배지, 연합과 배신 분위기를 참고했습니다. 게임 규칙과 화면, 그림은 초등 교실용으로 새로 만들었으며 넷플릭스나 프로그램 제작진의 공식 콘텐츠가 아닙니다.
 
 ## 들어 있는 것
@@ -10,7 +12,9 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 웹앱 전체(한 파일). 설치·로그인 없이 브라우저에서 바로 실행 |
-| `slides/project/` | 차시별 수업 슬라이드 원본(Claude Slides 형식: `deck.json`, `deck.css`, `slides/*.html`) |
+| `slides/index.html` | 수업 슬라이드 웹 버전(로그인 없이 공유) |
+| `slides/brain-island-slides.pdf` | 수업 슬라이드 PDF |
+| `slides/project/` | 차시별 수업 슬라이드 원본(Claude Slides 형식: `deck.json`, `deck.css`, `slides/*.html`). 고친 뒤 `python3 slides/build_web_slides.py`로 웹 버전 다시 만들기 |
 | `video/` | 인스타그램 릴스 소개 영상 제작 스크립트와 캐릭터 스티커 |
 | `docs/DEVLOG.md` | Claude와 나눈 작업 요청·결정 기록 (다음 작업자가 이어서 수정할 때 먼저 읽기) |
 | `CLAUDE.md` | 이 저장소를 수정하는 Claude에게 주는 작업 안내 |

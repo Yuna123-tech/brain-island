@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>브레인 아일랜드 수업 슬라이드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>section{padding:128px;background:#0C090B;color:#F7F0F1;font-family:'Noto Sans KR',Arial,sans-serif;font-size:30px;line-height:1.45;display:flex;flex-direction:column}
+section.light{background:#F5EEEF;color:#1A1215}
+h1,h2,h3{font-family:'Black Han Sans','Noto Sans KR',Arial,sans-serif;font-weight:400;margin:0;line-height:1.08}
+h1{font-size:132px}
+h2{font-size:80px;margin-bottom:24px}
+h3{font-size:40px;margin-bottom:14px;color:#F2C14E}
+.light h3{color:#B3192A}
+p{margin:0;font-size:30px}
+.eyebrow{font-size:28px;font-weight:700;color:#E3263A;margin-bottom:14px}
+.lede{font-size:34px;color:#CDB9BE}
+.light .lede{color:#5A474C}
+.gold{color:#F2C14E}
+.red{color:#E3263A}
+.mut{color:#CDB9BE}
+.light .mut{color:#5A474C}
+.cols{display:flex;gap:56px;flex:1}
+.col{flex:1;display:flex;flex-direction:column}
+.card{background:#1B1317;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:10px}
+.light .card{background:#FBF7F8;border:3px solid #E7D7DB}
+.card p{font-size:28px}
+ol,ul{margin:0;padding-left:44px;font-size:30px}
+li{margin-bottom:14px}
+.tag{display:inline-block;background:#2A1C22;color:#F7F0F1;border-radius:14px;padding:6px 18px;font-size:26px;margin:0 10px 10px 0}
+.light .tag{background:#E3263A;color:#FBF7F8}
+.q{font-size:32px;font-weight:700;color:#F7F0F1;border-left:8px solid #E3263A;padding-left:24px}
+table{border-collapse:collapse;width:100%;font-size:26px}
+th{background:#1A1215;color:#F2C14E;text-align:left;padding:14px 18px;font-weight:700}
+td{padding:12px 18px;border-bottom:2px solid #E7D7DB;color:#1A1215}
+.lesson .lhead{margin-bottom:36px}
+.lesson h2{font-size:96px;margin-bottom:10px}
+.lesson .num{position:absolute;right:128px;top:96px;width:400px;text-align:right;font-family:'Black Han Sans',Arial,sans-serif;font-size:220px;line-height:1;color:#2A1C22}
+.zone{flex:1;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px}
+.zone p{font-size:28px}
+.step{flex:1;background:#FBF7F8;border:3px solid #E7D7DB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.step .min{font-family:'Black Han Sans',Arial,sans-serif;font-size:64px;color:#E3263A;line-height:1}
+.step p{font-size:26px}
+.cover h1{color:#F7F0F1}
+.cover .accent{color:#F2C14E}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#CDB9BE}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.lesson .lcols{animation:rise .6s ease-out .15s both}
+.vis h2{margin-bottom:28px}
+.row3{display:flex;gap:40px;flex:1}
+.vstep{flex:1;background:#1B1317;border-radius:28px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px;animation:rise .5s ease-out both}
+.vstep:nth-child(2){animation-delay:.25s}
+.vstep:nth-child(3){animation-delay:.5s}
+.vstep svg{width:468px;height:339px}
+.vstep h3{font-size:48px;margin:6px 0 0;color:#F2C14E}
+.vstep .n{color:#E3263A}
+.vstep p{font-size:32px;color:#CDB9BE;line-height:1.35}
+.divider{background:#E3263A;color:#FBF7F8;justify-content:center}
+.divider .dno{font-family:'Black Han Sans','Noto Sans KR',Arial,sans-serif;font-size:56px;color:#0C090B;background:#F2C14E;width:max-content;padding:6px 30px;border-radius:18px;margin-bottom:28px}
+.divider h1{font-size:170px;color:#FBF7F8;width:1200px}
+.divider .dsub{font-size:48px;color:#FFE1E5;margin-top:24px;width:1100px}
+.divider .dtags{margin-top:40px}
+.divider .dtags span{display:inline-block;background:#0C090B;color:#F7F0F1;border-radius:14px;padding:8px 22px;font-size:30px;margin-right:12px}
+.divider .dbig{position:absolute;right:110px;bottom:40px;width:760px;text-align:right;font-family:'Black Han Sans',Arial,sans-serif;font-size:440px;line-height:1;color:#A81726}
+.gcols{display:flex;gap:56px;flex:1}
+.guide img{width:960px;height:600px;object-fit:cover;object-position:top left;border-radius:20px;border:4px solid #2A1C22;flex:none}
+.gsteps{flex:1;display:flex;flex-direction:column}
+.guide ol{font-size:29px;padding-left:44px}
+.guide li{margin-bottom:16px}
+.guide .gtip{font-size:27px;color:#F2C14E;border-left:6px solid #F2C14E;padding-left:18px;margin-top:8px}
+.plan h2{font-size:64px;margin-bottom:22px}
+.tl{display:flex;gap:14px;flex:1}
+.blk{background:#1B1317;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border-top:8px solid #E3263A}
+.blk .min{font-family:'Black Han Sans',Arial,sans-serif;font-size:34px;color:#F2C14E}
+.blk h3{font-size:34px;margin:0;color:#F7F0F1}
+.blk p{font-size:27px;color:#CDB9BE;line-height:1.35}
+.blk.par{border-top-color:#3EE0B5}
+.pinfo{display:flex;gap:14px;margin-top:18px}
+.pinfo .card{flex:1;padding:22px 24px;gap:4px}
+.pinfo .card h3{font-size:30px;margin:0}
+.pinfo .card p{font-size:26px;color:#CDB9BE;line-height:1.35}
+
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+#deck>section.on{display:flex}
+#deck aside{display:none}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px;background:linear-gradient(transparent,#000c);font:15px 'Noto Sans KR',sans-serif;color:#f7f0f1;opacity:0;transition:opacity .3s;z-index:5}
+body:hover #ui,#ui:focus-within,body.touch #ui{opacity:1}
+#ui button{font:inherit;color:inherit;background:#2a1c22;border:0;border-radius:10px;min-height:40px;padding:6px 14px;cursor:pointer}
+#ui button:hover{background:#40272f}
+#cnt{min-width:80px;text-align:center}
+#toc,#notes{position:fixed;z-index:6;background:#191216;color:#f7f0f1;border:2px solid #40272f;border-radius:16px;padding:14px;font:16px/1.5 'Noto Sans KR',sans-serif;display:none}
+#toc{left:50%;bottom:64px;transform:translateX(-50%);max-height:70vh;overflow:auto;width:min(420px,92vw)}
+#toc button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+#toc button:hover{background:#2a1c22}
+#notes{right:12px;top:12px;width:min(460px,90vw);max-height:60vh;overflow:auto}
+.show{display:block!important}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:#0c090b}#stage{position:static;display:block}#deck{transform:none!important;width:auto;height:auto}#deck>section{position:relative;display:flex!important;page-break-after:always;break-after:page}#ui,#toc,#notes{display:none!important}*{animation:none!important}}
+</style></head><body>
+<div id="stage"><div id="deck"><section id="cover" class="cover" style="padding:128px 128px 160px;justify-content:center">
+<svg aria-label="붉은 초승달 아래 밤의 섬과 작은 집" viewBox="0 0 700 500" style="position:absolute;right:80px;top:150px;width:760px;height:543px"><circle cx="520" cy="130" r="95" fill="#E3263A"/><circle cx="556" cy="110" r="84" fill="#0C090B"/><ellipse cx="350" cy="430" rx="330" ry="50" fill="#2A1C22"/><path d="M90 430q70-170 260-180t260 180z" fill="#3A2329"/><path d="M200 430q55-110 150-114t150 114z" fill="#4C2D35"/><rect x="300" y="300" width="100" height="72" fill="#1B1317"/><rect x="318" y="318" width="18" height="22" fill="#F2C14E"/><rect x="364" y="318" width="18" height="22" fill="#F2C14E"/><path d="M288 304l62-40 62 40z" fill="#E3263A"/><g fill="#F2C14E"><circle cx="120" cy="100" r="7"/><circle cx="210" cy="60" r="5"/><circle cx="640" cy="290" r="6"/><circle cx="80" cy="250" r="4"/></g></svg>
+<p class="eyebrow">데블스 플랜 시즌3에서 영감을 받은 교실판 두뇌 서바이벌</p>
+<h1>브레인<br><span class="accent">아일랜드</span></h1>
+<p class="lede" style="margin-top:36px;width:900px">8차시 메인 매치 · 감옥 매치 · 유배지 부활 미션으로 배우는 추리, 계산, 선택과 협력</p>
+<p class="foot">출처·영감: 넷플릭스 「데블스 플랜: 데드 어게인」(시즌3). 공식 콘텐츠가 아니며 게임 규칙은 초등 교실용으로 새로 만들었습니다.</p>
+<aside>오늘부터 8차시 동안 우리 반은 두뇌 서바이벌의 섬, 브레인 아일랜드에 들어갑니다. 모둠별로 피스를 모으고, 감옥 매치와 부활 미션을 거쳐 마지막 차시에 최종 결전을 치릅니다. 아무도 탈락하지 않는 게임이라는 점을 먼저 안내해 주세요.</aside>
+</section>
+<section id="overview" class="light">
+<p class="eyebrow">8차시 한눈에 보기</p>
+<h2>메인 매치와 교과 연계</h2>
+<table>
+<tr><th>차시</th><th>메인 매치</th><th>핵심 능력</th><th>교과 연계</th></tr>
+<tr><td>1</td><td><b>숫자 탐정</b></td><td>단서로 추리하기</td><td>수학 · 수와 연산(자릿값), 논리적 추론</td></tr>
+<tr><td>2</td><td><b>목표수 만들기</b></td><td>계산 전략</td><td>수학 · 자연수의 혼합 계산, 괄호와 계산 순서</td></tr>
+<tr><td>3</td><td><b>마지막 돌</b></td><td>규칙 찾기</td><td>수학 · 변화와 관계(규칙과 대응), 나머지</td></tr>
+<tr><td>4</td><td><b>비밀 경매</b></td><td>한정된 자원 선택</td><td>사회 · 희소성과 합리적 선택</td></tr>
+<tr><td>5</td><td><b>신뢰의 저울</b></td><td>협력과 신뢰</td><td>도덕 · 타인과의 관계, 공동체</td></tr>
+<tr><td>6</td><td><b>하노이의 탑</b></td><td>문제 쪼개기</td><td>수학 · 변화와 관계(규칙 찾기)</td></tr>
+<tr><td>7</td><td><b>소수의 선택</b></td><td>남의 생각 예측</td><td>사회 · 민주주의와 다수결, 소수 의견 존중</td></tr>
+<tr><td>8</td><td><b>최종 결전</b></td><td>되돌아보기</td><td>국어 · 듣기·말하기(근거 들어 발표)</td></tr>
+</table>
+<aside>학년과 학교 교육과정에 맞춰 연계 단원을 조정해 주세요. 수학 게임은 5~6학년 기준이며, 3~4학년은 숫자 탐정 3자리, 목표수 만들기의 더하기·빼기·곱하기 모드로 낮춰 운영할 수 있습니다.</aside>
+</section>
+<section id="island">
+<p class="eyebrow">섬의 규칙</p>
+<h2>피스를 모으고, 살아남아라</h2>
+<div class="cols" style="gap:32px">
+<div class="zone" style="background:#12352C"><h3 style="color:#3EE0B5">생활동</h3><p>모든 모둠의 출발점. 메인 매치에 참여하고 결승에 나갈 수 있어요.</p></div>
+<div class="zone" style="background:#3A1218"><h3 style="color:#FF6B7A">감옥동</h3><p>메인 매치 뒤 생활동 피스 하위 2모둠이 소환돼요. 감옥 매치에서 이기면 생활동 복귀, 지면 유배지로.</p></div>
+<div class="zone" style="background:#2A1C22"><h3 style="color:#CDB9BE">유배지</h3><p>탈락이 아니에요! 메인 매치는 계속 참여하고, 부활 미션에 성공하면 생활동으로 돌아와요.</p></div>
+</div>
+<p class="mut" style="margin-top:36px"><span class="gold">피스</span>는 게임마다 얻는 점수예요. 결승은 생활동에 있는 상위 2모둠이 치릅니다.</p>
+<aside>웹앱 상단의 ‘섬 지도’에서 모둠의 위치를 옮길 수 있습니다. 감옥 매치 소집 버튼을 누르면 생활동 하위 2모둠이 자동으로 감옥동으로 이동합니다. 어떤 모둠도 게임에서 빠지지 않는다는 점을 꼭 강조해 주세요.</aside>
+</section>
+<section id="wsetup" class="guide">
+<p class="eyebrow">시작 전 준비</p>
+<h2>웹앱 준비: 모둠과 타이머</h2>
+<div class="gcols"><img src="screenshots/teams.jpg" alt="모둠 설정 화면: 모둠별 이름, 피스, 더하기 빼기 버튼"><div class="gsteps"><ol><li>홈의 <b>모둠 설정</b>에서 모둠 수와 시작 피스를 정하고 <b>새로 시작</b>.</li><li>모둠 이름 칸을 눌러 이름을 바꿔요.</li><li><b>+1 / −1</b>로 피스를 직접 고칠 수 있어요.</li><li>상단 <b>시간 숫자</b>나 <b>설정</b>을 눌러 타이머 시간을 정해요.</li></ol><p class="gtip">점수는 이 컴퓨터 브라우저에 저장돼요. 같은 기기로 진행하세요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="roles">
+<p class="eyebrow">모둠전 운영 · 모두가 참여하는 방법</p>
+<h2>모둠 안에서 번호를 정해요</h2>
+<div class="cols" style="gap:24px;flex:none">
+<div class="card" style="flex:1"><h3>1번 · 대표</h3><p>모둠의 결정을 크게 말하고, 화이트보드를 들어요.</p></div>
+<div class="card" style="flex:1"><h3>2번 · 기록</h3><p>단서, 점수, 식을 화이트보드나 기록표에 적어요.</p></div>
+<div class="card" style="flex:1"><h3>3번 · 전략</h3><p>“다른 모둠은 어떻게 할까?” 작전 회의를 이끌어요.</p></div>
+<div class="card" style="flex:1"><h3>4번 · 시간·재료</h3><p>타이머를 보고 바둑돌, 카드, 원판을 챙겨요.</p></div>
+</div>
+<div class="cols" style="gap:24px;flex:none;margin-top:28px">
+<div class="card" style="flex:1;border:3px solid #F2C14E"><h3>라운드마다 번호가 한 칸씩 돌아가요</h3><p>웹앱 위쪽 <b class="gold">대표 N번</b> 버튼을 누르면 이번 대표가 바뀌어요. 8차시 동안 모두가 대표를 여러 번 해 봐요.</p></div>
+<div class="card" style="flex:1"><h3>결정은 모둠이, 말은 대표가</h3><p>정답을 아는 한 명이 혼자 말하지 않아요. 모둠이 합의한 뒤 대표가 말해요.</p></div>
+</div>
+<aside>모둠은 4명 안팎 6모둠을 기준으로 합니다(웹앱 모둠 설정에서 모둠 인원 3~6명으로 대표 번호 범위를 바꿀 수 있어요). 1차시 오리엔테이션에서 번호를 정하고 이름표에 적게 하세요. 개인 성찰은 매 차시 끝 출구 카드로 따로 받아 모둠전 속에서도 개인의 배움을 확인합니다.</aside>
+</section>
+<section id="flow" class="light">
+<p class="eyebrow">한 차시 기본 흐름 (40분)</p>
+<h2>실제 수업은 이렇게 흘러가요</h2>
+<div class="cols" style="gap:20px;flex:none">
+<div class="step"><span class="min">5분</span><h3>도입</h3><p>섬 지도·피스 확인, 오늘의 학습 목표</p></div>
+<div class="step"><span class="min">5분</span><h3>규칙·시범</h3><p>그림 슬라이드로 설명하고 선생님이 1판 시범</p></div>
+<div class="step"><span class="min">16~18분</span><h3>메인 매치</h3><p>모든 모둠이 동시에 참여. 라운드마다 대표 번호 교체</p></div>
+<div class="step" style="border-color:#3EE0B5"><span class="min">6~7분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 2모둠 결투, 나머지는 전자칠판 과제를 동시에</p></div>
+<div class="step"><span class="min">5~7분</span><h3>정리</h3><p>교과 개념 발문 1개 + 개인 출구 카드</p></div>
+</div>
+<p class="mut" style="margin-top:36px">차시마다 정확한 분 단위 계획은 각 차시 제목 다음의 ‘40분 수업 흐름’ 슬라이드에 있어요. 1차시는 오리엔테이션, 8차시는 결승전 구성이에요.</p>
+<aside>감옥 매치를 전자칠판에서 하면 나머지 모둠이 기다리게 되므로, 앞 책상에서 바둑돌이나 종이로 대결하고 결과만 섬 지도의 승리 버튼으로 입력하세요. 같은 시간에 나머지 모둠은 전자칠판의 층별 맞춤 과제를 풉니다. 시간이 모자라면 감옥 매치는 다음 차시 도입으로 미뤄도 됩니다.</aside>
+</section>
+<section id="tiers">
+<p class="eyebrow">매 차시 정리 · 층별 맞춤 과제</p>
+<h2>어느 층이든 내 수준에 맞는 도전</h2>
+<div class="cols" style="gap:32px;flex:none">
+<div class="zone" style="background:#2A1C22"><h3 style="color:#CDB9BE">유배지 · 기초 다지기</h3><p>카드 3장, 더하기·빼기로 목표수 만들기. 힌트를 볼 수 있어요.</p><p class="gold">성공하면 생활동 복귀!</p></div>
+<div class="zone" style="background:#3A1218"><h3 style="color:#FF6B7A">감옥동 · 개념 확인</h3><p>카드 4장, 더하기·빼기·곱하기로 오늘 배운 계산을 바로 써 봐요.</p><p class="gold">성공하면 피스 1개</p></div>
+<div class="zone" style="background:#12352C"><h3 style="color:#3EE0B5">생활동 · 심화 도전</h3><p>카드 5장, 사칙연산 모두. 30 이상 큰 목표수에 도전해요.</p><p class="gold">성공하면 피스 2개</p></div>
+</div>
+<p class="mut" style="margin-top:40px">층은 실력이 아니라 게임 결과일 뿐이에요. 유배지에 두 모둠 이상 있으면 유배지 매치로, 이기면 바로 생활동으로 돌아가요.</p>
+<aside>2022 개정 교육과정의 학생 맞춤형 교육 방향과 연결되는 활동입니다. 웹앱의 ‘섬 지도 → 층별 맞춤 과제’를 열고 타이머 3분으로 세 층이 동시에 도전하게 하세요. 모둠이 어디서 막혔는지(계산 순서, 괄호 등) 짧게 메모해 두면 과정 중심 평가 자료로 쓸 수 있습니다. 층을 ‘잘하는 반/못하는 반’으로 부르지 않도록 주의해 주세요.</aside>
+</section>
+<section id="wmap" class="guide">
+<p class="eyebrow">매 차시 공통</p>
+<h2>웹앱 사용법: 섬 지도</h2>
+<div class="gcols"><img src="screenshots/map.jpg" alt="섬 지도 화면: 생활동, 감옥동, 유배지 칸과 모둠"><div class="gsteps"><ol><li>메인 매치 뒤 <b>감옥 매치 소집</b>: 생활동 하위 2모둠이 감옥동으로.</li><li><b>마지막 돌</b>이나 <b>숫자 탐정</b>으로 결투를 골라요. 결과에 따라 자동 이동.</li><li>유배지에 2모둠 이상이면 <b>유배지 매치</b>로 복귀 대결.</li><li>모둠 카드의 버튼으로 층을 직접 옮길 수도 있어요.</li></ol><p class="gtip">동점이면 선생님이 직접 옮겨 주세요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="wtasks" class="guide">
+<p class="eyebrow">매 차시 공통</p>
+<h2>웹앱 사용법: 층별 맞춤 과제</h2>
+<div class="gcols"><img src="screenshots/tasks.jpg" alt="층별 맞춤 과제 화면: 유배지, 감옥동, 생활동 세 칸의 문제"><div class="gsteps"><ol><li>섬 지도에서 <b>층별 맞춤 과제</b>를 열어요.</li><li>타이머를 3분 정도로 맞추고 세 층이 동시에 도전해요.</li><li>모둠을 고르고 식을 입력해 <b>확인</b>. 유배지는 <b>힌트</b>를 쓸 수 있어요.</li><li>성공하면 복귀·피스가 자동 처리돼요.</li></ol><p class="gtip">층은 실력이 아니라 게임 결과라는 점을 꼭 말해 주세요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="promise">
+<p class="eyebrow">게임 시작 전 우리 반 약속</p>
+<h2>머리는 뜨겁게, 마음은 따뜻하게</h2>
+<div class="cols" style="gap:32px;flex:none">
+<div class="card" style="flex:1"><h3>아무도 탈락하지 않아요</h3><p>유배지에서도 메인 매치는 함께해요. 언제든 돌아올 수 있어요.</p></div>
+<div class="card" style="flex:1"><h3>배신은 게임 안에서만</h3><p>게임 속 선택은 전략일 뿐, 쉬는 시간까지 가져가지 않아요.</p></div>
+<div class="card" style="flex:1"><h3>말은 존중하게</h3><p>진 모둠을 놀리지 않고, 이긴 모둠에게 박수를 쳐요.</p></div>
+</div>
+<p class="q" style="margin-top:56px">“이기는 것보다 더 멋진 건, 좋은 전략을 친구에게 설명하는 것”</p>
+<aside>약속은 학생들과 함께 한두 가지를 더 정해 교실에 붙여 두면 좋습니다. 특히 5차시 신뢰의 저울 전에 ‘배신은 게임 안에서만’ 약속을 다시 확인해 주세요.</aside>
+</section>
+<section id="d1" class="divider">
+<p class="dbig">01</p>
+<p class="dno">1차시</p>
+<h1>숫자 탐정</h1>
+<p class="dsub">숨은 세 자리 수를 추리로 찾아내라</p>
+<p class="dtags"><span>메인 매치</span><span>수학 · 자릿값</span></p>
+<aside>1차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p1" class="plan">
+<p class="eyebrow">1차시 · 40분 수업 흐름 (교사용)</p>
+<h2>자릿값과 단서로 비밀 수를 추리할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:8"><span class="min">0–8분</span><h3>오리엔테이션</h3><p>모둠 이름 정하기, 역할 번호 1~4, 우리 반 약속</p></div><div class="blk" style="flex:6"><span class="min">8–14분</span><h3>규칙·시범</h3><p>그림 슬라이드 → 선생님 vs 반 전체 시범 1판</p></div><div class="blk" style="flex:18"><span class="min">14–32분</span><h3>메인 매치</h3><p>3자리 2~3판. 추측은 모둠 합의 후 그 판의 대표 번호 학생이 말하기</p></div><div class="blk" style="flex:5"><span class="min">32–37분</span><h3>개념 정리</h3><p>“0스트라이크 0볼은 쓸모없는 단서일까?” 발문</p></div><div class="blk" style="flex:4"><span class="min">37–40분</span><h3>출구 카드</h3><p>오늘 쓴 추리 전략 한 줄 (개인)</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>모둠 화이트보드·마커, 추리 기록표</p></div><div class="card"><h3>모두 참여 장치</h3><p>대표 번호는 차례마다 바꾸기. 기록자는 0~9 숫자판에서 지워 나가기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>단서로 가능한 숫자를 지워 나가는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. 1차시는 감옥 매치 없이 진행해요.</aside>
+</section>
+<section id="s1" class="lesson">
+<p class="num">01</p>
+<div class="lhead"><p class="eyebrow">1차시 · 메인 매치</p><h2>숫자 탐정</h2><p class="lede">숨은 세 자리 수를 추리로 찾아내라</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>컴퓨터가 서로 다른 숫자로 된 비밀 수를 정해요.</li>
+<li>모둠이 돌아가며 세 자리 수를 추측해요.</li>
+<li>숫자와 자리가 모두 맞으면 <b class="gold">스트라이크</b>, 숫자만 맞으면 <b class="gold">볼</b>.</li>
+<li>먼저 맞힌 모둠이 <b class="gold">피스 3개</b>!</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 수와 연산</span><span class="tag">자릿값</span><span class="tag">논리적 추론</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>자릿값을 이해하고, 단서를 모아 가능한 경우를 줄여 나갈 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“0스트라이크 0볼은 쓸모없는 단서일까?”</p></div>
+</div>
+<aside>오리엔테이션 10분(모둠 이름, 약속) 뒤 진행합니다. 첫 판은 선생님이 시범으로 1~2번 추측하며 스트라이크와 볼의 뜻을 보여 주세요. 모둠 화이트보드에 ‘확실히 아닌 숫자’를 지워 나가게 하면 추론 과정이 눈에 보입니다. 정리 때 0S 0B가 세 숫자를 한꺼번에 지워 주는 강력한 단서임을 짚어 주세요.</aside>
+</section>
+<section id="s1v" class="vis">
+<p class="eyebrow">1차시 · 그림으로 보는 게임 방법</p>
+<h2>숫자 탐정</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="물음표 카드 세 장과 예시 정답 3 2 7"><rect x="60" y="40" width="96" height="120" rx="16" fill="#E3263A"/><text x="108.0" y="127.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><rect x="180" y="40" width="96" height="120" rx="16" fill="#E3263A"/><text x="228.0" y="127.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><rect x="300" y="40" width="96" height="120" rx="16" fill="#E3263A"/><text x="348.0" y="127.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><text x="228" y="250" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="34" fill="#9A7D85" text-anchor="middle">예시 정답</text><text x="132" y="305" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="52" fill="#F2C14E" text-anchor="middle">3</text><text x="228" y="305" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="52" fill="#F2C14E" text-anchor="middle">2</text><text x="324" y="305" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="52" fill="#F2C14E" text-anchor="middle">7</text></svg><h3><span class="n">1</span> 비밀 수가 숨어 있어요</h3><p>서로 다른 숫자 3개. 예시의 정답은 3 2 7!</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="추측한 수 1 2 3 카드"><rect x="60" y="90" width="96" height="120" rx="16" fill="#F7F0F1"/><text x="108.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">1</text><rect x="180" y="90" width="96" height="120" rx="16" fill="#F7F0F1"/><text x="228.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">2</text><rect x="300" y="90" width="96" height="120" rx="16" fill="#F7F0F1"/><text x="348.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">3</text><text x="228" y="290" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F2C14E" text-anchor="middle">추측!</text></svg><h3><span class="n">2</span> 모둠이 수를 말해요</h3><p>우리 모둠의 추측: 1 2 3</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="1 2 3 아래 2는 스트라이크, 3은 볼 표시"><rect x="60" y="30" width="96" height="120" rx="16" fill="#2A1C22"/><text x="108.0" y="117.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#9A7D85" text-anchor="middle">1</text><rect x="180" y="30" width="96" height="120" rx="16" fill="#3EE0B5"/><text x="228.0" y="117.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">2</text><rect x="300" y="30" width="96" height="120" rx="16" fill="#F2C14E"/><text x="348.0" y="117.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">3</text><text x="228" y="228" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#3EE0B5" text-anchor="middle">1 스트라이크</text><text x="228" y="298" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#F2C14E" text-anchor="middle">1 볼</text></svg><h3><span class="n">3</span> 단서를 받아요</h3><p>2는 자리까지 맞음(스트라이크), 3은 숫자만 맞음(볼)</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w1" class="guide">
+<p class="eyebrow">1차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g1.jpg" alt="숫자 탐정 화면: 물음표 세 칸, 추측 입력칸, 스트라이크와 볼 기록표"><div class="gsteps"><ol><li>위쪽에서 <b>자리 수</b>(3·4)와 <b>보상 피스</b>를 정해요.</li><li><b>지금 차례</b> 모둠이 말한 수를 입력하고 <b>확인</b>(Enter).</li><li>아래 표에 스트라이크·볼이 쌓여요. 맞히면 피스가 자동 지급돼요.</li><li>막히면 <b>차례 넘기기</b>, 다음 판은 <b>새 문제</b>.</li></ol><p class="gtip">정답 공개 버튼은 선생님만 눌러 주세요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d2" class="divider">
+<p class="dbig">02</p>
+<p class="dno">2차시</p>
+<h1>목표수 만들기</h1>
+<p class="dsub">숫자 카드 4장으로 목표수를 완성하라</p>
+<p class="dtags"><span>메인 매치</span><span>수학 · 혼합 계산</span></p>
+<aside>2차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p2" class="plan">
+<p class="eyebrow">2차시 · 40분 수업 흐름 (교사용)</p>
+<h2>계산 순서와 괄호를 지켜 혼합 계산식을 만들 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>섬 지도·피스 확인, 계산 순서 복습 1문제</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>카드 4장으로 24 만들기 시범</p></div><div class="blk" style="flex:18"><span class="min">10–28분</span><h3>메인 매치</h3><p>문제당 2분 × 7문제. 모든 모둠이 화이트보드에 동시 풀이, 먼저 든 모둠부터 확인</p></div><div class="blk par" style="flex:7"><span class="min">28–35분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상: 하위 2모둠 바둑돌 대결 / 나머지: 전자칠판 층별 과제</p></div><div class="blk" style="flex:5"><span class="min">35–40분</span><h3>정리</h3><p>같은 문제의 다른 식 비교, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>화이트보드, 바둑돌 15개(감옥 매치)</p></div><div class="card"><h3>모두 참여 장치</h3><p>식은 한 사람이 한 단계씩 돌아가며 쓰기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>괄호와 계산 순서를 바르게 쓰는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. </aside>
+</section>
+<section id="s2" class="lesson">
+<p class="num">02</p>
+<div class="lhead"><p class="eyebrow">2차시 · 메인 매치</p><h2>목표수 만들기</h2><p class="lede">숫자 카드 4장으로 목표수를 완성하라</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>숫자 카드 4장과 목표수(기본 24)가 나와요.</li>
+<li>4장을 한 번씩 모두 쓰고 +, −, ×, ÷, 괄호로 식을 만들어요.</li>
+<li>완성한 모둠은 손을 들고 식을 말해요. 선생님이 입력해 확인!</li>
+<li>맞힌 모둠마다 <b class="gold">피스 2개</b>.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 수와 연산</span><span class="tag">자연수의 혼합 계산</span><span class="tag">괄호</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>계산 순서를 지켜 혼합 계산식을 만들고 계산할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“괄호 위치만 바꿨는데 답이 달라진 식을 찾아볼까?”</p></div>
+</div>
+<aside>한 문제에 1~2분 타이머를 겁니다. 어려워하면 ‘+ − × 만’ 모드로 바꾸세요. 같은 문제의 서로 다른 정답 식을 칠판에 모아 비교하면 계산 순서 개념이 자연스럽게 정리됩니다. 이 차시가 끝나면 첫 감옥 매치를 엽니다.</aside>
+</section>
+<section id="s2v" class="vis">
+<p class="eyebrow">2차시 · 그림으로 보는 게임 방법</p>
+<h2>목표수 만들기</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="숫자 카드 8 3 2 1"><rect x="22" y="95" width="94" height="124" rx="16" fill="#F7F0F1"/><text x="69.0" y="185.51999999999998" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">8</text><rect x="128" y="95" width="94" height="124" rx="16" fill="#F7F0F1"/><text x="175.0" y="185.51999999999998" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">3</text><rect x="234" y="95" width="94" height="124" rx="16" fill="#F7F0F1"/><text x="281.0" y="185.51999999999998" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">2</text><rect x="340" y="95" width="94" height="124" rx="16" fill="#F7F0F1"/><text x="387.0" y="185.51999999999998" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#0C090B" text-anchor="middle">1</text></svg><h3><span class="n">1</span> 카드 4장이 나와요</h3><p>8, 3, 2, 1을 모두 한 번씩 써요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="빨간 원 안의 목표수 24"><circle cx="228" cy="165" r="140" fill="#E3263A"/><text x="228" y="205" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="130" fill="#F7F0F1" text-anchor="middle">24</text></svg><h3><span class="n">2</span> 목표수를 확인해요</h3><p>이 카드로 24를 만들어 볼까요?</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="식 (8−2)×(3+1)=24"><text x="228" y="120" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="62" fill="#F7F0F1" text-anchor="middle">(8−2)×(3+1)</text><text x="228" y="200" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="52" fill="#CDB9BE" text-anchor="middle">= 6 × 4</text><text x="228" y="290" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="62" fill="#3EE0B5" text-anchor="middle">= 24 정답!</text></svg><h3><span class="n">3</span> 식을 완성해요</h3><p>괄호를 쓰면 계산 순서가 바뀌어요</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w2" class="guide">
+<p class="eyebrow">2차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g2.jpg" alt="목표수 만들기 화면: 숫자 카드 네 장, 목표수 24, 모둠 선택과 식 입력칸"><div class="gsteps"><ol><li><b>목표</b>(항상 24 / 바뀌는 목표수)와 <b>연산</b>을 골라요. 어려우면 “+ − × 만”.</li><li>상단 타이머를 맞추고 <b>새 문제</b>.</li><li>손 든 모둠을 고르고 식을 입력, <b>확인</b>. 아래 버튼으로 × ÷ ( )를 넣어요.</li><li>정답이면 피스 자동 지급(같은 모둠은 한 번만).</li></ol><p class="gtip">끝나면 풀이 보기로 여러 식을 비교해요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d3" class="divider">
+<p class="dbig">03</p>
+<p class="dno">3차시</p>
+<h1>마지막 돌</h1>
+<p class="dsub">마지막 돌을 가져가는 쪽이 진다</p>
+<p class="dtags"><span>메인 매치</span><span>수학 · 규칙과 대응</span></p>
+<aside>3차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p3" class="plan">
+<p class="eyebrow">3차시 · 40분 수업 흐름 (교사용)</p>
+<h2>이기는 상황의 규칙을 찾아 표로 나타낼 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>지난 시간 피스 확인</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>전자칠판 컴퓨터(고수) vs 반 전체 시범</p></div><div class="blk" style="flex:16"><span class="min">10–26분</span><h3>메인 매치</h3><p>모둠 짝 3쌍이 책상에서 바둑돌 21개로 동시 대결, 상대 바꿔 3판. 승리는 피스 빠른 지급 +3</p></div><div class="blk par" style="flex:7"><span class="min">26–33분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>감옥 매치는 결과만 섬 지도에 입력</p></div><div class="blk" style="flex:7"><span class="min">33–40분</span><h3>규칙 찾기·정리</h3><p>남은 돌 수와 승패 표 → 4로 나눈 나머지 1 발견, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>모둠별 바둑돌 21개, 승패 기록표</p></div><div class="card"><h3>모두 참여 장치</h3><p>대표 번호 학생이 돌을 가져가고, 나머지는 작전 속삭이기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>남은 돌과 승패의 관계를 규칙으로 말하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. </aside>
+</section>
+<section id="s3" class="lesson">
+<p class="num">03</p>
+<div class="lhead"><p class="eyebrow">3차시 · 메인 매치</p><h2>마지막 돌</h2><p class="lede">마지막 돌을 가져가는 쪽이 진다</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>돌무더기(기본 21개)에서 번갈아 1~3개씩 가져가요.</li>
+<li>마지막 돌을 가져가는 쪽이 져요.</li>
+<li>모둠 대 모둠, 또는 모둠 대 컴퓨터로 겨뤄요.</li>
+<li>이긴 모둠은 <b class="gold">피스 3개</b>!</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 변화와 관계</span><span class="tag">규칙과 대응</span><span class="tag">나눗셈의 나머지</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>이기는 상황의 규칙을 찾아 표와 식으로 나타낼 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“상대에게 몇 개를 남기면 반드시 이길까?”</p></div>
+</div>
+<aside>컴퓨터 ‘고수’ 모드는 항상 상대에게 4로 나눈 나머지가 1인 개수(1, 5, 9, 13…)를 남깁니다. 학생들이 몇 번 져 보게 한 뒤, 남은 돌 수와 결과를 표로 정리하게 하면 규칙을 스스로 발견합니다. 최대 개수를 2개, 4개로 바꾸면 규칙이 어떻게 바뀌는지도 확장 질문으로 좋습니다.</aside>
+</section>
+<section id="s3v" class="vis">
+<p class="eyebrow">3차시 · 그림으로 보는 게임 방법</p>
+<h2>마지막 돌</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="돌 21개 더미"><circle cx="70" cy="60" r="30" fill="#9A7D85"/><circle cx="61.0" cy="51.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="133" cy="60" r="30" fill="#9A7D85"/><circle cx="124.0" cy="51.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="196" cy="60" r="30" fill="#9A7D85"/><circle cx="187.0" cy="51.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="259" cy="60" r="30" fill="#9A7D85"/><circle cx="250.0" cy="51.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="322" cy="60" r="30" fill="#9A7D85"/><circle cx="313.0" cy="51.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="385" cy="60" r="30" fill="#9A7D85"/><circle cx="376.0" cy="51.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="70" cy="122" r="30" fill="#9A7D85"/><circle cx="61.0" cy="113.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="133" cy="122" r="30" fill="#9A7D85"/><circle cx="124.0" cy="113.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="196" cy="122" r="30" fill="#9A7D85"/><circle cx="187.0" cy="113.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="259" cy="122" r="30" fill="#9A7D85"/><circle cx="250.0" cy="113.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="322" cy="122" r="30" fill="#9A7D85"/><circle cx="313.0" cy="113.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="385" cy="122" r="30" fill="#9A7D85"/><circle cx="376.0" cy="113.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="70" cy="184" r="30" fill="#9A7D85"/><circle cx="61.0" cy="175.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="133" cy="184" r="30" fill="#9A7D85"/><circle cx="124.0" cy="175.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="196" cy="184" r="30" fill="#9A7D85"/><circle cx="187.0" cy="175.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="259" cy="184" r="30" fill="#9A7D85"/><circle cx="250.0" cy="175.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="322" cy="184" r="30" fill="#9A7D85"/><circle cx="313.0" cy="175.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="385" cy="184" r="30" fill="#9A7D85"/><circle cx="376.0" cy="175.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="70" cy="246" r="30" fill="#9A7D85"/><circle cx="61.0" cy="237.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="133" cy="246" r="30" fill="#9A7D85"/><circle cx="124.0" cy="237.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="196" cy="246" r="30" fill="#9A7D85"/><circle cx="187.0" cy="237.0" r="9.0" fill="#E9DCDF" opacity=".5"/></svg><h3><span class="n">1</span> 돌 21개로 시작해요</h3><p>두 모둠이 번갈아 가져가요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="1개, 2개, 3개 묶음"><circle cx="80" cy="150" r="34" fill="#9A7D85"/><circle cx="69.8" cy="139.8" r="10.2" fill="#E9DCDF" opacity=".5"/><circle cx="196" cy="150" r="34" fill="#9A7D85"/><circle cx="185.8" cy="139.8" r="10.2" fill="#E9DCDF" opacity=".5"/><circle cx="260" cy="150" r="34" fill="#9A7D85"/><circle cx="249.8" cy="139.8" r="10.2" fill="#E9DCDF" opacity=".5"/><circle cx="358" cy="120" r="30" fill="#9A7D85"/><circle cx="349.0" cy="111.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="410" cy="150" r="30" fill="#9A7D85"/><circle cx="401.0" cy="141.0" r="9.0" fill="#E9DCDF" opacity=".5"/><circle cx="358" cy="180" r="30" fill="#9A7D85"/><circle cx="349.0" cy="171.0" r="9.0" fill="#E9DCDF" opacity=".5"/><text x="80" y="280" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F2C14E" text-anchor="middle">1개</text><text x="228" y="280" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F2C14E" text-anchor="middle">2개</text><text x="384" y="280" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F2C14E" text-anchor="middle">3개</text></svg><h3><span class="n">2</span> 한 번에 1~3개</h3><p>몇 개 가져갈지 모둠이 정해요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="마지막 돌 하나에 빨간 X"><circle cx="228" cy="150" r="90" fill="#9A7D85"/><circle cx="201.0" cy="123.0" r="27.0" fill="#E9DCDF" opacity=".5"/><path d="M140 62l176 176M316 62L140 238" stroke="#E3263A" stroke-width="22" stroke-linecap="round"/><text x="228" y="312" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#E3263A" text-anchor="middle">가져가면 패배</text></svg><h3><span class="n">3</span> 마지막 돌을 가지면 져요</h3><p>마지막 1개를 상대에게 남겨야 이겨요</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w3" class="guide">
+<p class="eyebrow">3차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g3.jpg" alt="마지막 돌 화면: 남은 돌 개수, 돌 그림, 1개 2개 3개 버튼"><div class="gsteps"><ol><li><b>대결</b>: 모둠 vs 모둠, 또는 모둠 vs 컴퓨터를 골라요.</li><li>두 모둠(또는 컴퓨터 실력), 돌 개수와 최대 개수를 정하고 <b>대결 시작</b>.</li><li>차례 모둠이 <b>1개·2개·3개</b> 버튼을 눌러요.</li><li>마지막 돌을 가져간 쪽이 지고, 이긴 모둠에 피스 3개.</li></ol><p class="gtip">컴퓨터 ‘고수’에게 지면서 규칙을 찾게 해 보세요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d4" class="divider">
+<p class="dbig">04</p>
+<p class="dno">4차시</p>
+<h1>비밀 경매</h1>
+<p class="dsub">한정된 코인, 어디에 쓸 것인가</p>
+<p class="dtags"><span>메인 매치</span><span>사회 · 합리적 선택</span></p>
+<aside>4차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p4" class="plan">
+<p class="eyebrow">4차시 · 40분 수업 흐름 (교사용)</p>
+<h2>한정된 자원에서 기회비용을 생각하며 선택할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>“용돈으로 다 살 수 없다면?” 발문</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>코인 10개, 동점 무효, 물음표 상자</p></div><div class="blk" style="flex:17"><span class="min">10–27분</span><h3>메인 매치</h3><p>보물 5개 × 3분: 작전 1분 → 화이트보드에 금액 → 동시에 들기 → 입력·공개</p></div><div class="blk par" style="flex:7"><span class="min">27–34분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:6"><span class="min">34–40분</span><h3>정리</h3><p>“무엇을 포기했나?” 모둠별 한 문장, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>화이트보드(입찰용)</p></div><div class="card"><h3>모두 참여 장치</h3><p>입찰 금액 결정 전 모든 모둠원이 의견 한 번씩</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>선택의 이유를 비용과 이익으로 말하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. </aside>
+</section>
+<section id="s4" class="lesson">
+<p class="num">04</p>
+<div class="lhead"><p class="eyebrow">4차시 · 메인 매치</p><h2>비밀 경매</h2><p class="lede">한정된 코인, 어디에 쓸 것인가</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>모든 모둠은 경매 코인 10개로 시작해요(피스와 별개).</li>
+<li>보물 5개가 하나씩 나오면 몰래 입찰 금액을 적어요.</li>
+<li>가장 많이 쓴 모둠이 코인을 내고 보물의 피스를 얻어요. 최고액이 같으면 무효!</li>
+<li>물음표 상자는 낙찰 뒤에 가치가 공개돼요.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">사회 · 경제생활</span><span class="tag">희소성</span><span class="tag">합리적 선택</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>자원이 한정되어 있을 때 기회비용을 생각하며 선택할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“코인을 아낀 모둠과 다 쓴 모둠, 누가 더 현명했을까?”</p></div>
+</div>
+<aside>입찰은 웹앱의 가려진 입력칸에 한 모둠씩 넣거나, 미니 화이트보드에 적어 동시에 들어 올린 뒤 선생님이 입력합니다. 경매가 끝나면 남은 코인이 사라진다는 점을 처음에 알려 주세요. 정리 때 ‘무엇을 포기했는가(기회비용)’를 모둠별로 한 문장씩 말하게 합니다.</aside>
+</section>
+<section id="s4v" class="vis">
+<p class="eyebrow">4차시 · 그림으로 보는 게임 방법</p>
+<h2>비밀 경매</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="금화 열 개"><circle cx="70" cy="110" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="149" cy="110" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="228" cy="110" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="307" cy="110" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="386" cy="110" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="70" cy="200" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="149" cy="200" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="228" cy="200" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="307" cy="200" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="386" cy="200" r="34" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><text x="228" y="310" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#F2C14E" text-anchor="middle">10코인</text></svg><h3><span class="n">1</span> 코인 10개로 시작</h3><p>보물 5개에 나눠 써요. 피스와는 달라요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="화이트보드에 적은 숫자 4"><rect x="98" y="30" width="260" height="210" rx="20" fill="#F7F0F1"/><rect x="98" y="30" width="260" height="210" rx="20" fill="none" stroke="#9A7D85" stroke-width="8"/><text x="228" y="190" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="150" fill="#0C090B" text-anchor="middle">4</text><text x="228" y="305" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F2C14E" text-anchor="middle">쉿! 비밀</text></svg><h3><span class="n">2</span> 몰래 금액을 적어요</h3><p>화이트보드에 쓰고 다 함께 들어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="막대 그래프 4, 2, 3 중 4가 낙찰"><rect x="40" y="40" width="250" height="60" rx="12" fill="#F2C14E"/><text x="310" y="82" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F7F0F1" text-anchor="start">4 낙찰</text><rect x="40" y="130" width="125" height="60" rx="12" fill="#4CC9F0"/><text x="185" y="172" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F7F0F1" text-anchor="start">2</text><rect x="40" y="220" width="188" height="60" rx="12" fill="#4CC9F0"/><text x="248" y="262" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="44" fill="#F7F0F1" text-anchor="start">3</text></svg><h3><span class="n">3</span> 가장 많이 쓴 모둠이 낙찰</h3><p>최고 금액이 같으면 무효!</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w4" class="guide">
+<p class="eyebrow">4차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g4.jpg" alt="비밀 경매 화면: 보물 카드와 모둠별 가려진 입찰 입력칸"><div class="gsteps"><ol><li><b>시작 코인</b>을 정하고 첫 보물을 보여 줘요.</li><li>모둠별 칸에 금액을 입력해요. 숫자는 가려져요.</li><li><b>입찰 공개</b>를 누르면 막대그래프와 낙찰 결과가 나와요.</li><li><b>다음 보물</b>로 5라운드 진행.</li></ol><p class="gtip">화이트보드에 적어 동시에 든 뒤 선생님이 입력해도 좋아요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d5" class="divider">
+<p class="dbig">05</p>
+<p class="dno">5차시</p>
+<h1>신뢰의 저울</h1>
+<p class="dsub">협력할까, 배신할까</p>
+<p class="dtags"><span>메인 매치</span><span>도덕 · 협력과 신뢰</span></p>
+<aside>5차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p5" class="plan">
+<p class="eyebrow">5차시 · 40분 수업 흐름 (교사용)</p>
+<h2>신뢰와 협력이 모두에게 이로운 까닭을 설명할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>약속 다시 읽기: 배신은 게임 안에서만</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>점수표 읽기 연습</p></div><div class="blk" style="flex:14"><span class="min">10–24분</span><h3>메인 매치</h3><p>3라운드 × 4분: 짝 모둠 대화 30초 → 몰래 선택 → 동시에 공개</p></div><div class="blk par" style="flex:7"><span class="min">24–31분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:9"><span class="min">31–40분</span><h3>토의·정리</h3><p>모두 협력했다면 반 전체 피스는? 생활 속 사례, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>협력/배신 카드(또는 화이트보드)</p></div><div class="card"><h3>모두 참여 장치</h3><p>선택은 모둠 투표로, 대표 번호 학생이 공개</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>협력의 가치를 자기 경험과 연결하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. 짝 모둠 대화는 선생님 근처에서 짧게.</aside>
+</section>
+<section id="s5" class="lesson">
+<p class="num">05</p>
+<div class="lhead"><p class="eyebrow">5차시 · 메인 매치</p><h2>신뢰의 저울</h2><p class="lede">협력할까, 배신할까</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>두 모둠씩 짝이 되어 몰래 <b class="gold">협력</b> 또는 <b class="red">배신</b>을 골라요.</li>
+<li>둘 다 협력: 각각 +2 · 둘 다 배신: 둘 다 0</li>
+<li>한쪽만 배신: 배신한 쪽 +3, 협력한 쪽 0</li>
+<li>3라운드 진행. 짝이 없는 모둠은 따라쟁이 로봇과 겨뤄요.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">도덕 · 타인과의 관계</span><span class="tag">협력과 신뢰</span><span class="tag">공동체</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>신뢰와 협력이 모두에게 이로운 까닭을 경험을 바탕으로 설명할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“모두가 협력했다면 우리 반 피스는 몇 개였을까?”</p></div>
+</div>
+<aside>시작 전에 ‘배신은 게임 안에서만’ 약속을 다시 읽습니다. 라운드 사이에 짝 모둠끼리 30초 대화 시간을 주면 약속과 신뢰가 생기는 과정을 볼 수 있습니다. 정리 때 반 전체 피스 합계를 ‘모두 협력’과 비교해 공동체의 이익을 이야기해 주세요.</aside>
+</section>
+<section id="s5v" class="vis">
+<p class="eyebrow">5차시 · 그림으로 보는 게임 방법</p>
+<h2>신뢰의 저울</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="협력 협력, 각각 +2"><rect x="30" y="40" width="180" height="150" rx="24" fill="#3EE0B5"/><text x="120" y="135" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="54" fill="#0C090B" text-anchor="middle">협력</text><text x="120" y="275" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="72" fill="#3EE0B5" text-anchor="middle">+2</text><rect x="246" y="40" width="180" height="150" rx="24" fill="#3EE0B5"/><text x="336" y="135" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="54" fill="#0C090B" text-anchor="middle">협력</text><text x="336" y="275" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="72" fill="#3EE0B5" text-anchor="middle">+2</text></svg><h3><span class="n">1</span> 둘 다 협력하면</h3><p>두 모둠 모두 +2, 함께 웃어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="배신 +3, 협력 0"><rect x="30" y="40" width="180" height="150" rx="24" fill="#E3263A"/><text x="120" y="135" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="54" fill="#0C090B" text-anchor="middle">배신</text><text x="120" y="275" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="72" fill="#E3263A" text-anchor="middle">+3</text><rect x="246" y="40" width="180" height="150" rx="24" fill="#3EE0B5"/><text x="336" y="135" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="54" fill="#0C090B" text-anchor="middle">협력</text><text x="336" y="275" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="72" fill="#3EE0B5" text-anchor="middle">0</text></svg><h3><span class="n">2</span> 한쪽만 배신하면</h3><p>배신한 쪽 +3, 믿은 쪽은 0</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="배신 배신, 둘 다 0"><rect x="30" y="40" width="180" height="150" rx="24" fill="#E3263A"/><text x="120" y="135" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="54" fill="#0C090B" text-anchor="middle">배신</text><text x="120" y="275" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="72" fill="#E3263A" text-anchor="middle">0</text><rect x="246" y="40" width="180" height="150" rx="24" fill="#E3263A"/><text x="336" y="135" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="54" fill="#0C090B" text-anchor="middle">배신</text><text x="336" y="275" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="72" fill="#E3263A" text-anchor="middle">0</text></svg><h3><span class="n">3</span> 둘 다 배신하면</h3><p>둘 다 0. 아무도 얻지 못해요</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w5" class="guide">
+<p class="eyebrow">5차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g5.jpg" alt="신뢰의 저울 화면: 짝 모둠마다 협력과 배신 버튼"><div class="gsteps"><ol><li>짝은 자동으로 정해져요. 바꾸려면 <b>짝 다시 정하기</b>.</li><li>각 모둠이 <b>협력</b>·<b>배신</b> 중 하나를 눌러요. 화면엔 “선택 완료”만 보여요.</li><li><b>동시에 공개</b>를 누르면 점수가 자동 반영돼요.</li><li><b>다음 라운드</b>로 3라운드.</li></ol><p class="gtip">짝 없는 모둠은 따라쟁이 로봇과 겨뤄요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d6" class="divider">
+<p class="dbig">06</p>
+<p class="dno">6차시</p>
+<h1>하노이의 탑</h1>
+<p class="dsub">최소 이동으로 탑을 옮겨라</p>
+<p class="dtags"><span>메인 매치</span><span>수학 · 규칙 찾기</span></p>
+<aside>6차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p6" class="plan">
+<p class="eyebrow">6차시 · 40분 수업 흐름 (교사용)</p>
+<h2>원판 수와 최소 이동 횟수의 규칙을 찾을 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>탑 옮기기 문제 제시</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>전자칠판에서 원판 3개 시범</p></div><div class="blk" style="flex:16"><span class="min">10–26분</span><h3>메인 매치</h3><p>모든 모둠이 책상에서 종이 원판으로 동시 도전(3→4→5개). 성공 모둠 대표는 전자칠판 공식 도전</p></div><div class="blk par" style="flex:7"><span class="min">26–33분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:7"><span class="min">33–40분</span><h3>규칙 찾기·정리</h3><p>1, 3, 7, 15, 31 표 완성 → 앞의 수 × 2 + 1, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>모둠별 종이 원판 5장과 기둥 판, 기록표</p></div><div class="card"><h3>모두 참여 장치</h3><p>원판은 돌아가며 한 번씩 옮기기, 기록자는 횟수 세기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>표의 규칙을 말이나 식으로 설명하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. </aside>
+</section>
+<section id="s6" class="lesson">
+<p class="num">06</p>
+<div class="lhead"><p class="eyebrow">6차시 · 메인 매치</p><h2>하노이의 탑</h2><p class="lede">최소 이동으로 탑을 옮겨라</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>왼쪽 기둥의 원판을 모두 오른쪽 기둥으로 옮겨요.</li>
+<li>한 번에 한 장, 맨 위 원판만 옮길 수 있어요.</li>
+<li>큰 원판은 작은 원판 위에 올릴 수 없어요.</li>
+<li>최소 이동 성공 <b class="gold">피스 3개</b>, 그냥 성공 <b class="gold">피스 1개</b>.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 변화와 관계</span><span class="tag">규칙 찾기</span><span class="tag">문제 해결</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>원판 수와 최소 이동 횟수 사이의 규칙을 찾아 설명할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“원판이 하나 늘면 이동 횟수는 어떻게 변할까?”</p></div>
+</div>
+<aside>원판 3개(최소 7번)로 모든 모둠이 연습한 뒤, 모둠 대표가 4개(15번), 5개(31번)에 도전합니다. 웹앱의 ‘규칙 찾기 표’를 눌러 하나씩 확인하며 ‘앞의 수 × 2 + 1’ 규칙을 이끌어 내세요. 바둑돌이나 종이 원판으로 모둠별 실물 연습을 함께 하면 좋습니다.</aside>
+</section>
+<section id="s6v" class="vis">
+<p class="eyebrow">6차시 · 그림으로 보는 게임 방법</p>
+<h2>하노이의 탑</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="왼쪽 기둥에 원판 3개"><rect x="10" y="290" width="436" height="14" rx="7" fill="#2A1C22"/><rect x="74" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="12.0" y="264" width="136" height="26" rx="8" fill="#E3263A"/><rect x="28.0" y="234" width="104" height="26" rx="8" fill="#F2C14E"/><rect x="44.0" y="204" width="72" height="26" rx="8" fill="#3EE0B5"/><rect x="222" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="370" y="70" width="12" height="220" rx="6" fill="#5A3A42"/></svg><h3><span class="n">1</span> 왼쪽 탑에서 출발</h3><p>원판을 모두 오른쪽 기둥으로 옮겨요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="작은 원판 위 큰 원판 금지"><rect x="10" y="290" width="436" height="14" rx="7" fill="#2A1C22"/><rect x="74" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="12.0" y="264" width="136" height="26" rx="8" fill="#E3263A"/><rect x="222" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="192.0" y="264" width="72" height="26" rx="8" fill="#3EE0B5"/><rect x="370" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="164" y="150" width="128" height="26" rx="8" fill="#F2C14E" opacity=".9"/><path d="M178 110l100 100M278 110L178 210" stroke="#E3263A" stroke-width="16" stroke-linecap="round"/></svg><h3><span class="n">2</span> 큰 원판은 아래로</h3><p>작은 원판 위에 큰 원판은 안 돼요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="오른쪽 기둥에 탑 완성, 7번"><rect x="10" y="290" width="436" height="14" rx="7" fill="#2A1C22"/><rect x="74" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="222" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="370" y="70" width="12" height="220" rx="6" fill="#5A3A42"/><rect x="308.0" y="264" width="136" height="26" rx="8" fill="#E3263A"/><rect x="324.0" y="234" width="104" height="26" rx="8" fill="#F2C14E"/><rect x="340.0" y="204" width="72" height="26" rx="8" fill="#3EE0B5"/><text x="150" y="60" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="56" fill="#F2C14E" text-anchor="middle">7번!</text></svg><h3><span class="n">3</span> 최소 7번에 도전!</h3><p>원판 3개는 7번이면 옮길 수 있어요</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w6" class="guide">
+<p class="eyebrow">6차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g6.jpg" alt="하노이의 탑 화면: 세 기둥과 원판, 이동 횟수"><div class="gsteps"><ol><li><b>원판 수</b>와 <b>도전 모둠</b>을 골라요.</li><li>기둥을 눌러 맨 위 원판을 집고, 다른 기둥을 눌러 놓아요.</li><li>이동 횟수가 자동으로 세어지고, 완성하면 피스가 지급돼요.</li><li><b>규칙 찾기 표</b>를 눌러 최소 이동을 하나씩 확인해요.</li></ol><p class="gtip">잘못 놓으면 경고가 뜨고 원판은 제자리로 돌아와요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d7" class="divider">
+<p class="dbig">07</p>
+<p class="dno">7차시</p>
+<h1>소수의 선택</h1>
+<p class="dsub">적은 쪽을 고른 모둠이 이긴다</p>
+<p class="dtags"><span>메인 매치</span><span>사회 · 다수결과 소수 의견</span></p>
+<aside>7차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p7" class="plan">
+<p class="eyebrow">7차시 · 40분 수업 흐름 (교사용)</p>
+<h2>다수결의 장점과 한계를 알고 소수 의견을 존중할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>학급 회의 경험 떠올리기</p></div><div class="blk" style="flex:4"><span class="min">5–8분</span><h3>규칙</h3><p>적은 쪽이 이긴다</p></div><div class="blk" style="flex:14"><span class="min">8–22분</span><h3>메인 매치</h3><p>질문 8개 × 1.5분. 후반 4개는 모둠이 만든 질문</p></div><div class="blk par" style="flex:7"><span class="min">22–29분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:11"><span class="min">29–40분</span><h3>토의·정리</h3><p>다수결로 정할 때 소수 의견을 지키는 방법, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>화이트보드(A/B 선택), 질문 만들기 쪽지</p></div><div class="card"><h3>모두 참여 장치</h3><p>선택 전 모둠 안에서 다른 모둠 예측 근거 말하기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>소수 의견 존중의 방법을 구체적으로 말하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. </aside>
+</section>
+<section id="s7" class="lesson">
+<p class="num">07</p>
+<div class="lhead"><p class="eyebrow">7차시 · 메인 매치</p><h2>소수의 선택</h2><p class="lede">적은 쪽을 고른 모둠이 이긴다</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>‘짜장면 vs 짬뽕’ 같은 두 가지 선택지가 나와요.</li>
+<li>각 모둠은 몰래 A 또는 B를 골라요.</li>
+<li>공개했을 때 더 적은 모둠이 고른 쪽이 이겨요(<b class="gold">피스 2개</b>).</li>
+<li>양쪽 수가 같으면 아무도 얻지 못해요.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">사회 · 민주주의</span><span class="tag">다수결의 원칙</span><span class="tag">소수 의견 존중</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>다수결의 장점과 한계를 알고 소수 의견을 존중하는 태도를 기른다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“다수결로 정할 때 적은 쪽의 생각은 어떻게 지킬 수 있을까?”</p></div>
+</div>
+<aside>학생들이 직접 질문을 만들게 하면 더 즐겁습니다(웹앱의 ‘직접 만들기’ 칸). 게임 뒤에는 실제 학급 회의에서 다수결로 정하기 어려웠던 경험을 떠올려 보고, 소수 의견을 존중하는 방법(충분한 토의, 의견 반영, 다음 기회 보장)을 정리합니다.</aside>
+</section>
+<section id="s7v" class="vis">
+<p class="eyebrow">7차시 · 그림으로 보는 게임 방법</p>
+<h2>소수의 선택</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="A 카드와 B 카드"><rect x="40" y="50" width="170" height="200" rx="22" fill="#4CC9F0"/><text x="125.0" y="182.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="90" fill="#0C090B" text-anchor="middle">A</text><rect x="246" y="50" width="170" height="200" rx="22" fill="#E3263A"/><text x="331.0" y="182.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="90" fill="#F7F0F1" text-anchor="middle">B</text><text x="125" y="300" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="40" fill="#F7F0F1" text-anchor="middle">짜장면</text><text x="331" y="300" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="40" fill="#F7F0F1" text-anchor="middle">짬뽕</text></svg><h3><span class="n">1</span> 두 가지 중 하나</h3><p>예: A 짜장면 vs B 짬뽕</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="뒤집힌 카드 여섯 장"><rect x="30" y="30" width="116" height="120" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="88" y="112" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#9A7D85" text-anchor="middle">?</text><rect x="170" y="30" width="116" height="120" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="228" y="112" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#9A7D85" text-anchor="middle">?</text><rect x="310" y="30" width="116" height="120" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="368" y="112" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#9A7D85" text-anchor="middle">?</text><rect x="30" y="170" width="116" height="120" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="88" y="252" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#9A7D85" text-anchor="middle">?</text><rect x="170" y="170" width="116" height="120" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="228" y="252" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#9A7D85" text-anchor="middle">?</text><rect x="310" y="170" width="116" height="120" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="368" y="252" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#9A7D85" text-anchor="middle">?</text></svg><h3><span class="n">2</span> 모둠마다 몰래 골라요</h3><p>다른 모둠이 뭘 고를지 예상해요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="A 두 모둠, B 네 모둠, A 승리"><circle cx="60" cy="80" r="28" fill="#4CC9F0"/><circle cx="130" cy="80" r="28" fill="#4CC9F0"/><text x="380" y="95" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="52" fill="#4CC9F0" text-anchor="middle">A 2</text><circle cx="60" cy="190" r="28" fill="#E3263A"/><circle cx="130" cy="190" r="28" fill="#E3263A"/><circle cx="200" cy="190" r="28" fill="#E3263A"/><circle cx="270" cy="190" r="28" fill="#E3263A"/><text x="380" y="205" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="52" fill="#E3263A" text-anchor="middle">B 4</text><text x="228" y="305" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="56" fill="#3EE0B5" text-anchor="middle">A 승리!</text></svg><h3><span class="n">3</span> 적은 쪽이 이겨요</h3><p>A 2모둠, B 4모둠이면 A 승리!</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w7" class="guide">
+<p class="eyebrow">7차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g7.jpg" alt="소수의 선택 화면: A 짜장면, B 짬뽕 카드와 모둠별 A B 버튼"><div class="gsteps"><ol><li><b>다음 질문</b>으로 넘기거나, A·B 칸에 직접 적고 <b>적용</b>.</li><li>각 모둠이 A 또는 B를 눌러요. “선택 완료”만 보여요.</li><li><b>동시에 공개</b>하면 적은 쪽 모둠에 피스가 자동 지급.</li><li>양쪽 수가 같으면 무승부예요.</li></ol><p class="gtip">학생이 만든 질문으로 해 보면 더 즐거워요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="dx1" class="divider">
+<p class="dbig">A</p>
+<p class="dno">추가 매치 A</p>
+<h1>기억의 방</h1>
+<p class="dsub">같은 값을 가진 카드 짝을 찾아라</p>
+<p class="dtags"><span>추가 매치</span><span>수학 · 분수와 소수</span></p>
+<aside>추가 매치 A 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="px1" class="plan">
+<p class="eyebrow">추가 매치 A · 40분 수업 흐름 (교사용)</p>
+<h2>분수와 소수, 곱셈식과 값의 관계를 알 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>분수 ↔ 소수 복습</p></div><div class="blk" style="flex:4"><span class="min">5–9분</span><h3>규칙</h3><p>카드 두 장, 짝이면 한 번 더</p></div><div class="blk" style="flex:16"><span class="min">9–25분</span><h3>메인 매치</h3><p>분수 판 1판, 곱셈 판 1판. 기다리는 모둠은 열린 카드 기록지 작성</p></div><div class="blk par" style="flex:7"><span class="min">25–32분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:8"><span class="min">32–40분</span><h3>정리</h3><p>같은 수의 다른 표현 정리, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>카드 위치 기록지</p></div><div class="card"><h3>모두 참여 장치</h3><p>짝을 맞힌 모둠은 왜 같은지 한 문장 말하기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>크기가 같은 분수와 소수를 찾는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. 다른 차시 대신, 또는 남는 시간에 써요.</aside>
+</section>
+<section id="x1" class="lesson">
+<p class="num">A</p>
+<div class="lhead"><p class="eyebrow">추가 매치 A</p><h2>기억의 방</h2><p class="lede">같은 값을 가진 카드 짝을 찾아라</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>카드 16장이 뒤집혀 있어요. 모둠이 돌아가며 두 장을 뒤집어요.</li>
+<li>값이 같은 두 장(예: 1/2과 0.5)을 찾으면 <b class="gold">피스 1개</b>, 한 번 더!</li>
+<li>다르면 다시 덮고 다음 모둠 차례예요.</li>
+<li>카드 모드: 분수 ↔ 소수, 곱셈 ↔ 답</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 수와 연산</span><span class="tag">분수와 소수</span><span class="tag">곱셈구구</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>분수와 소수의 관계를 알고 크기가 같은 수를 찾을 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“3/10과 0.3이 같은 수인 까닭을 설명해 볼까?”</p></div>
+</div>
+<aside>어느 차시에나 10~15분 활동으로 끼워 넣을 수 있습니다. 3~4학년은 곱셈 모드로 운영하세요. 짝을 맞힐 때마다 모둠이 ‘왜 같은지’ 한 문장으로 말하게 하면 개념 확인이 됩니다.</aside>
+</section>
+<section id="x1v" class="vis">
+<p class="eyebrow">추가 매치 A · 그림으로 보는 게임 방법</p>
+<h2>기억의 방</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="뒤집힌 카드 여섯 장 중 두 장이 열림"><rect x="18" y="10" width="128" height="150" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="82.0" y="103.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#9A7D85" text-anchor="middle">?</text><rect x="164" y="10" width="128" height="150" rx="16" fill="#F7F0F1" stroke="#5A3A42" stroke-width="0"/><text x="228.0" y="103.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#0C090B" text-anchor="middle">1/2</text><rect x="310" y="10" width="128" height="150" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="374.0" y="103.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#9A7D85" text-anchor="middle">?</text><rect x="18" y="175" width="128" height="150" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="82.0" y="268.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#9A7D85" text-anchor="middle">?</text><rect x="164" y="175" width="128" height="150" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="228.0" y="268.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#9A7D85" text-anchor="middle">?</text><rect x="310" y="175" width="128" height="150" rx="16" fill="#2A1C22" stroke="#5A3A42" stroke-width="5"/><text x="374.0" y="268.0" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#9A7D85" text-anchor="middle">?</text></svg><h3><span class="n">1</span> 카드 두 장을 뒤집어요</h3><p>모둠마다 한 번에 두 장씩</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="1/2 카드와 0.5 카드가 등호로 연결"><rect x="40" y="70" width="150" height="190" rx="16" fill="#F7F0F1" stroke="#5A3A42" stroke-width="0"/><text x="115.0" y="187.8" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#0C090B" text-anchor="middle">1/2</text><text x="228" y="185" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="90" fill="#F2C14E" text-anchor="middle">=</text><rect x="266" y="70" width="150" height="190" rx="16" fill="#F7F0F1" stroke="#5A3A42" stroke-width="0"/><text x="341.0" y="187.8" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#0C090B" text-anchor="middle">0.5</text><text x="228" y="315" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="38" fill="#3EE0B5" text-anchor="middle">피스 +1, 한 번 더!</text></svg><h3><span class="n">2</span> 값이 같으면 짝!</h3><p>1/2과 0.5는 같은 수예요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="3/4와 0.2 카드, 짝 아님"><rect x="40" y="70" width="150" height="190" rx="16" fill="#F7F0F1" stroke="#5A3A42" stroke-width="0"/><text x="115.0" y="187.8" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#0C090B" text-anchor="middle">3/4</text><text x="228" y="185" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="90" fill="#E3263A" text-anchor="middle">≠</text><rect x="266" y="70" width="150" height="190" rx="16" fill="#F7F0F1" stroke="#5A3A42" stroke-width="0"/><text x="341.0" y="187.8" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="64" fill="#0C090B" text-anchor="middle">0.2</text><text x="228" y="315" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="40" fill="#F2C14E" text-anchor="middle">기억하기!</text></svg><h3><span class="n">3</span> 다르면 다시 덮어요</h3><p>어디에 있었는지 기억해 두세요</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 1번, 2번, 3번 순서로 규칙을 설명해 주세요.</aside>
+</section>
+<section id="wx1" class="guide">
+<p class="eyebrow">추가 매치 A · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g8.jpg" alt="기억의 방 화면: 16장 카드 중 두 장이 열린 모습"><div class="gsteps"><ol><li><b>카드</b> 모드(분수 ↔ 소수, 곱셈 ↔ 답)를 골라요.</li><li>차례 모둠이 카드 두 장을 눌러요.</li><li>짝이면 피스 1개와 한 번 더, 아니면 잠시 뒤 덮이고 다음 모둠.</li><li>다음 판은 <b>새 판</b>.</li></ol><p class="gtip">짝을 맞히면 왜 같은지 한 문장으로 말하게 해요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="dx2" class="divider">
+<p class="dbig">B</p>
+<p class="dno">추가 매치 B</p>
+<h1>모두의 금고</h1>
+<p class="dsub">나눌까, 지킬까</p>
+<p class="dtags"><span>추가 매치</span><span>사회 · 공동체</span></p>
+<aside>추가 매치 B 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="px2" class="plan">
+<p class="eyebrow">추가 매치 B · 40분 수업 흐름 (교사용)</p>
+<h2>공동의 이익을 위한 협력의 의미를 설명할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>신뢰의 저울 결과 떠올리기</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>두 배 · 똑같이 나누기 계산 시범</p></div><div class="blk" style="flex:14"><span class="min">10–24분</span><h3>메인 매치</h3><p>3라운드 × 4분: 몰래 0~2개 → 금고 열기 → 결과 표 읽기</p></div><div class="blk par" style="flex:7"><span class="min">24–31분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:9"><span class="min">31–40분</span><h3>토의·정리</h3><p>공원, 도서관 같은 공공재와 연결, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>화이트보드</p></div><div class="card"><h3>모두 참여 장치</h3><p>넣을 개수는 모둠 투표로</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>나눗셈 결과와 공동 이익을 연결해 말하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. 5차시 뒤에 이어서 하면 좋아요.</aside>
+</section>
+<section id="x2" class="lesson">
+<p class="num">B</p>
+<div class="lhead"><p class="eyebrow">추가 매치 B</p><h2>모두의 금고</h2><p class="lede">나눌까, 지킬까</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>매 라운드 각 모둠이 몰래 피스 0~2개를 공동 금고에 넣어요.</li>
+<li>금고의 피스는 <b class="gold">두 배</b>가 되어 모든 모둠에게 똑같이 나눠져요.</li>
+<li>나누고 남은 피스는 사라져요.</li>
+<li>3라운드 진행 후 반 전체에 가장 좋은 방법을 이야기해요.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">사회 · 공동체와 공공의 이익</span><span class="tag">도덕 · 협력</span><span class="tag">수학 · 몫과 나머지</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>공동의 이익을 위해 협력하는 것이 왜 중요한지 경험을 바탕으로 설명할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“아무도 안 넣으면 어떻게 될까? 모두 넣으면?”</p></div>
+</div>
+<aside>신뢰의 저울(5차시) 뒤에 이어서 하면 ‘둘 사이의 신뢰’에서 ‘반 전체의 협력’으로 생각을 넓힐 수 있습니다. 결과 표의 나눗셈 식(모인 피스×2 ÷ 모둠 수)을 함께 읽으며 몫과 나머지도 짚어 주세요.</aside>
+</section>
+<section id="x2v" class="vis">
+<p class="eyebrow">추가 매치 B · 그림으로 보는 게임 방법</p>
+<h2>모두의 금고</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="모둠들이 금고에 피스를 넣는 모습"><rect x="118" y="140" width="220" height="170" rx="20" fill="#9A7D85"/><rect x="118" y="140" width="220" height="40" rx="20" fill="#5A3A42"/><circle cx="228.0" cy="245" r="34" fill="#5A3A42"/><text x="228.0" y="262" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="46" fill="#F2C14E" text-anchor="middle">?</text><circle cx="80" cy="70" r="28" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="180" cy="70" r="28" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="280" cy="70" r="28" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="380" cy="70" r="28" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><path d="M80 105L190 150" stroke="#F2C14E" stroke-width="5" stroke-dasharray="6 8"/><path d="M180 105L215 150" stroke="#F2C14E" stroke-width="5" stroke-dasharray="6 8"/><path d="M280 105L240 150" stroke="#F2C14E" stroke-width="5" stroke-dasharray="6 8"/><path d="M380 105L265 150" stroke="#F2C14E" stroke-width="5" stroke-dasharray="6 8"/></svg><h3><span class="n">1</span> 몰래 0~2개를 넣어요</h3><p>각 모둠이 화이트보드에 적어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="금고 6이 12로 두 배"><rect x="10" y="80" width="190" height="170" rx="20" fill="#9A7D85"/><rect x="10" y="80" width="190" height="40" rx="20" fill="#5A3A42"/><circle cx="105.0" cy="185" r="34" fill="#5A3A42"/><text x="105.0" y="202" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="46" fill="#F2C14E" text-anchor="middle">6</text><text x="228" y="185" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="60" fill="#F2C14E" text-anchor="middle">×2</text><rect x="256" y="80" width="190" height="170" rx="20" fill="#9A7D85"/><rect x="256" y="80" width="190" height="40" rx="20" fill="#5A3A42"/><circle cx="351.0" cy="185" r="34" fill="#5A3A42"/><text x="351.0" y="202" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="46" fill="#F2C14E" text-anchor="middle">12</text></svg><h3><span class="n">2</span> 금고는 두 배가 돼요</h3><p>모인 피스 6개 → 12개</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="여섯 모둠에게 2개씩"><circle cx="58" cy="90" r="26" fill="#E3263A"/><circle cx="126" cy="90" r="26" fill="#F2C14E"/><circle cx="194" cy="90" r="26" fill="#3EE0B5"/><circle cx="262" cy="90" r="26" fill="#4CC9F0"/><circle cx="330" cy="90" r="26" fill="#B388FF"/><circle cx="398" cy="90" r="26" fill="#FF9F43"/><circle cx="44" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="72" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="112" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="140" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="180" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="208" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="248" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="276" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="316" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="344" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="384" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><circle cx="412" cy="170" r="16" fill="#F2C14E" stroke="#B8862A" stroke-width="5"/><text x="228" y="300" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="56" fill="#F7F0F1" text-anchor="middle">12 ÷ 6 = 2</text></svg><h3><span class="n">3</span> 모두에게 똑같이 나눠요</h3><p>12개 ÷ 6모둠 = 한 모둠에 2개</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 1번, 2번, 3번 순서로 규칙을 설명해 주세요.</aside>
+</section>
+<section id="wx2" class="guide">
+<p class="eyebrow">추가 매치 B · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g9.jpg" alt="모두의 금고 화면: 모둠별 가려진 입력칸과 금고 열기 버튼"><div class="gsteps"><ol><li>각 모둠 칸에 넣을 피스(0~2)를 입력해요. 숫자는 가려져요.</li><li><b>금고 열기</b>: 모인 피스 × 2 ÷ 모둠 수가 계산돼요.</li><li>표에서 넣은·받은·결과 피스를 확인해요. 점수는 자동 반영.</li><li><b>다음 라운드</b>로 3라운드.</li></ol><p class="gtip">나머지가 사라지는 까닭을 나눗셈 식으로 짚어 주세요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="dx3" class="divider">
+<p class="dbig">C</p>
+<p class="dno">추가 매치 C</p>
+<h1>선 긋기 땅따먹기</h1>
+<p class="dsub">마지막 선을 긋는 쪽이 땅을 차지한다</p>
+<p class="dtags"><span>추가 매치</span><span>수학 · 도형과 측정</span></p>
+<aside>추가 매치 C 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="px3" class="plan">
+<p class="eyebrow">추가 매치 C · 40분 수업 흐름 (교사용)</p>
+<h2>사각형의 구성 요소를 알고 칸 수로 넓이를 비교할 수 있다</h2>
+<div class="tl"><div class="blk" style="flex:5"><span class="min">0–5분</span><h3>도입</h3><p>사각형의 변과 꼭짓점</p></div><div class="blk" style="flex:5"><span class="min">5–10분</span><h3>규칙·시범</h3><p>2×3 연습판 시범</p></div><div class="blk" style="flex:18"><span class="min">10–28분</span><h3>메인 매치</h3><p>모둠 짝 3쌍이 종이 점판(3×4)으로 동시 대결 2판, 전자칠판에서 대표 결승 1판</p></div><div class="blk par" style="flex:6"><span class="min">28–34분</span><h3>감옥 매치 ∥ 층별 과제</h3><p>앞 책상 결투와 전자칠판 과제를 동시에</p></div><div class="blk" style="flex:6"><span class="min">34–40분</span><h3>정리</h3><p>차지한 칸 = 단위넓이의 개수, 출구 카드</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>모둠별 점판 학습지, 색연필 2색</p></div><div class="card"><h3>모두 참여 장치</h3><p>선은 모둠원이 돌아가며 한 번씩 긋기</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>세 번째 변의 위험을 설명하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. </aside>
+</section>
+<section id="x3" class="lesson">
+<p class="num">C</p>
+<div class="lhead"><p class="eyebrow">추가 매치 C</p><h2>선 긋기 땅따먹기</h2><p class="lede">마지막 선을 긋는 쪽이 땅을 차지한다</p></div>
+<div class="cols lcols">
+<div class="col"><h3>게임 방법</h3><ol>
+<li>두 모둠이 번갈아 점과 점 사이에 선을 하나씩 그어요.</li>
+<li>네 변이 닫힌 칸을 만들면 그 땅을 차지하고 한 번 더!</li>
+<li>모든 칸이 채워지면 땅이 많은 모둠이 <b class="gold">피스 3개</b>.</li>
+<li>판 크기: 2×3(연습), 3×4, 4×5</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">수학 · 도형과 측정</span><span class="tag">사각형</span><span class="tag">전략과 규칙 찾기</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>사각형의 구성 요소를 이해하고, 수를 세어 차지한 넓이를 비교할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“세 번째 변을 그으면 왜 위험할까?”</p></div>
+</div>
+<aside>감옥 매치나 유배지 매치 대신 써도 좋은 1:1 게임입니다. 끝난 뒤 차지한 칸 수를 넓이(단위넓이의 개수)로 말해 보게 하면 넓이 개념과 연결됩니다.</aside>
+</section>
+<section id="x3v" class="vis">
+<p class="eyebrow">추가 매치 C · 그림으로 보는 게임 방법</p>
+<h2>선 긋기 땅따먹기</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="점판에 선 두 개"><line x1="63" y1="50" x2="173" y2="50" stroke="#E3263A" stroke-width="10" stroke-linecap="round"/><line x1="173" y1="160" x2="173" y2="270" stroke="#F2C14E" stroke-width="10" stroke-linecap="round"/><circle cx="63" cy="50" r="9" fill="#F7F0F1"/><circle cx="173" cy="50" r="9" fill="#F7F0F1"/><circle cx="283" cy="50" r="9" fill="#F7F0F1"/><circle cx="393" cy="50" r="9" fill="#F7F0F1"/><circle cx="63" cy="160" r="9" fill="#F7F0F1"/><circle cx="173" cy="160" r="9" fill="#F7F0F1"/><circle cx="283" cy="160" r="9" fill="#F7F0F1"/><circle cx="393" cy="160" r="9" fill="#F7F0F1"/><circle cx="63" cy="270" r="9" fill="#F7F0F1"/><circle cx="173" cy="270" r="9" fill="#F7F0F1"/><circle cx="283" cy="270" r="9" fill="#F7F0F1"/><circle cx="393" cy="270" r="9" fill="#F7F0F1"/></svg><h3><span class="n">1</span> 번갈아 선 하나씩</h3><p>점과 점 사이를 이어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="네 변이 닫힌 칸이 빨간 땅"><rect x="69" y="56" width="98" height="98" rx="8" fill="#E3263A"/><line x1="63" y1="50" x2="173" y2="50" stroke="#E3263A" stroke-width="10" stroke-linecap="round"/><line x1="63" y1="50" x2="63" y2="160" stroke="#F2C14E" stroke-width="10" stroke-linecap="round"/><line x1="173" y1="50" x2="173" y2="160" stroke="#E3263A" stroke-width="10" stroke-linecap="round"/><line x1="63" y1="160" x2="173" y2="160" stroke="#E3263A" stroke-width="10" stroke-linecap="round"/><circle cx="63" cy="50" r="9" fill="#F7F0F1"/><circle cx="173" cy="50" r="9" fill="#F7F0F1"/><circle cx="283" cy="50" r="9" fill="#F7F0F1"/><circle cx="393" cy="50" r="9" fill="#F7F0F1"/><circle cx="63" cy="160" r="9" fill="#F7F0F1"/><circle cx="173" cy="160" r="9" fill="#F7F0F1"/><circle cx="283" cy="160" r="9" fill="#F7F0F1"/><circle cx="393" cy="160" r="9" fill="#F7F0F1"/><circle cx="63" cy="270" r="9" fill="#F7F0F1"/><circle cx="173" cy="270" r="9" fill="#F7F0F1"/><circle cx="283" cy="270" r="9" fill="#F7F0F1"/><circle cx="393" cy="270" r="9" fill="#F7F0F1"/></svg><h3><span class="n">2</span> 네 변을 닫으면 내 땅</h3><p>칸을 차지하고 한 번 더 그어요</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="빨강 4칸 노랑 2칸"><rect x="69" y="56" width="98" height="98" rx="8" fill="#E3263A"/><rect x="179" y="56" width="98" height="98" rx="8" fill="#E3263A"/><rect x="69" y="166" width="98" height="98" rx="8" fill="#E3263A"/><rect x="179" y="166" width="98" height="98" rx="8" fill="#E3263A"/><rect x="289" y="56" width="98" height="98" rx="8" fill="#F2C14E"/><rect x="289" y="166" width="98" height="98" rx="8" fill="#F2C14E"/><circle cx="63" cy="50" r="9" fill="#F7F0F1"/><circle cx="173" cy="50" r="9" fill="#F7F0F1"/><circle cx="283" cy="50" r="9" fill="#F7F0F1"/><circle cx="393" cy="50" r="9" fill="#F7F0F1"/><circle cx="63" cy="160" r="9" fill="#F7F0F1"/><circle cx="173" cy="160" r="9" fill="#F7F0F1"/><circle cx="283" cy="160" r="9" fill="#F7F0F1"/><circle cx="393" cy="160" r="9" fill="#F7F0F1"/><circle cx="63" cy="270" r="9" fill="#F7F0F1"/><circle cx="173" cy="270" r="9" fill="#F7F0F1"/><circle cx="283" cy="270" r="9" fill="#F7F0F1"/><circle cx="393" cy="270" r="9" fill="#F7F0F1"/></svg><h3><span class="n">3</span> 땅이 많은 쪽이 승리</h3><p>빨강 4칸, 노랑 2칸이면 빨강 승!</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 1번, 2번, 3번 순서로 규칙을 설명해 주세요.</aside>
+</section>
+<section id="wx3" class="guide">
+<p class="eyebrow">추가 매치 C · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/g10.jpg" alt="선 긋기 땅따먹기 화면: 점판 위의 선과 차지한 칸"><div class="gsteps"><ol><li>두 모둠과 <b>판 크기</b>(2×3 연습, 3×4, 4×5)를 골라 <b>대결 시작</b>.</li><li>차례 모둠이 점선을 눌러 선을 그어요.</li><li>칸을 닫으면 모둠 색으로 칠해지고 한 번 더.</li><li>다 채우면 승리 모둠에 피스 3개(무승부 각 1개).</li></ol><p class="gtip">감옥·유배지 매치 대신 1:1 결투로도 써요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="d8" class="divider">
+<p class="dbig">08</p>
+<p class="dno">8차시</p>
+<h1>최종 결전</h1>
+<p class="dsub">피스 순위 발표와 결승전</p>
+<p class="dtags"><span>파이널</span><span>국어 · 근거 들어 발표하기</span></p>
+<aside>8차시 시작. 제목을 함께 읽고 지난 차시 피스 순위와 섬 지도를 잠깐 확인한 뒤 게임 설명으로 넘어가세요.</aside>
+</section>
+<section id="p8" class="plan">
+<p class="eyebrow">8차시 · 40분 수업 흐름 (교사용)</p>
+<h2>게임에서 쓴 전략을 근거를 들어 발표할 수 있다</h2>
+<div class="tl"><div class="blk par" style="flex:6"><span class="min">0–6분</span><h3>마지막 부활 기회</h3><p>유배지 매치·미션 ∥ 나머지 층별 과제</p></div><div class="blk" style="flex:4"><span class="min">6–10분</span><h3>순위 발표</h3><p>시상대, 결승 2모둠 확인</p></div><div class="blk" style="flex:14"><span class="min">10–24분</span><h3>결승전</h3><p>네 자리 숫자 탐정. 나머지 모둠은 화이트보드로 함께 추리하는 해설위원</p></div><div class="blk" style="flex:12"><span class="min">24–36분</span><h3>전략 발표</h3><p>모둠별 1분 30초, 근거 들어 말하기</p></div><div class="blk" style="flex:4"><span class="min">36–40분</span><h3>시상·소감</h3><p>전략상·협력상·역전상, 소감 한 줄</p></div></div>
+<div class="pinfo"><div class="card"><h3>준비물</h3><p>화이트보드, 시상 카드</p></div><div class="card"><h3>모두 참여 장치</h3><p>결승에 못 나간 모둠도 해설위원으로 추리 참여</p></div><div class="card"><h3>관찰 포인트(과정 평가)</h3><p>근거를 들어 전략을 설명하는가</p></div></div>
+<aside>모둠전(6모둠, 모둠당 4명 안팎)으로 운영합니다. 상단 ‘대표 N번’ 버튼으로 라운드마다 대표 번호를 바꿔 모든 학생이 한 번씩 대표가 되게 하세요. 초록 테두리 블록은 두 활동을 동시에 진행하는 시간입니다. 책상 대결 결과는 ‘피스’ 빠른 지급과 섬 지도의 승리 버튼으로 입력합니다. 순위와 상관없이 모든 모둠이 상을 받게 해 주세요.</aside>
+</section>
+<section id="s8" class="lesson">
+<p class="num">08</p>
+<div class="lhead"><p class="eyebrow">8차시 · 파이널</p><h2>최종 결전</h2><p class="lede">피스 순위 발표와 결승전</p></div>
+<div class="cols lcols">
+<div class="col"><h3>진행 순서</h3><ol>
+<li>마지막 부활 미션으로 유배지 모둠에게 기회를 줘요.</li>
+<li>피스 순위 발표! 생활동 상위 2모둠이 결승 진출.</li>
+<li>결승전: 네 자리 숫자 탐정, 승리 모둠 <b class="gold">피스 5개</b>.</li>
+<li>모든 모둠이 ‘가장 기억에 남는 전략’을 발표해요.</li>
+</ol></div>
+<div class="col"><h3>교과 연계</h3><p><span class="tag">국어 · 듣기·말하기</span><span class="tag">근거 들어 발표하기</span><span class="tag">창체 · 공동체</span></p>
+<h3 style="margin-top:20px">학습 목표</h3><p>게임에서 사용한 전략을 근거를 들어 설명하고, 친구의 전략을 경청할 수 있다.</p>
+<h3 style="margin-top:28px">생각 질문</h3><p class="q">“다음 시즌이 열린다면 우리 모둠은 무엇을 바꿀까?”</p></div>
+</div>
+<aside>결승에 나가지 못한 모둠은 결승 모둠의 추측을 함께 추리하며 ‘해설 위원’ 역할을 맡기면 모두가 참여할 수 있습니다. 마지막에 우수 전략상, 협력상, 역전상처럼 다양한 상을 주면 순위와 상관없이 성취감을 느낄 수 있습니다.</aside>
+</section>
+<section id="s8v" class="vis">
+<p class="eyebrow">8차시 · 그림으로 보는 게임 방법</p>
+<h2>최종 결전</h2>
+<div class="row3"><div class="vstep"><svg viewBox="0 0 456 330" aria-label="1, 2, 3위 시상대"><rect x="168" y="90" width="120" height="210" rx="10" fill="#F2C14E"/><rect x="40" y="160" width="120" height="140" rx="10" fill="#CDB9BE"/><rect x="296" y="200" width="120" height="100" rx="10" fill="#9A7D85"/><text x="228" y="170" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="90" fill="#0C090B" text-anchor="middle">1</text><text x="100" y="240" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="80" fill="#0C090B" text-anchor="middle">2</text><text x="356" y="270" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="70" fill="#0C090B" text-anchor="middle">3</text></svg><h3><span class="n">1</span> 피스 순위 발표</h3><p>생활동 상위 2모둠이 결승에!</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="물음표 카드 네 장"><rect x="14" y="90" width="98" height="120" rx="16" fill="#E3263A"/><text x="63.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><rect x="124" y="90" width="98" height="120" rx="16" fill="#E3263A"/><text x="173.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><rect x="234" y="90" width="98" height="120" rx="16" fill="#E3263A"/><text x="283.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><rect x="344" y="90" width="98" height="120" rx="16" fill="#E3263A"/><text x="393.0" y="177.6" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="78" fill="#F7F0F1" text-anchor="middle">?</text><text x="228" y="300" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="48" fill="#F2C14E" text-anchor="middle">결승전</text></svg><h3><span class="n">2</span> 네 자리 숫자 탐정</h3><p>결승 승리 모둠은 피스 5개!</p></div><div class="vstep"><svg viewBox="0 0 456 330" aria-label="마이크와 말풍선"><rect x="190" y="60" width="76" height="130" rx="38" fill="#F7F0F1"/><path d="M160 150a68 68 0 0 0 136 0" stroke="#F7F0F1" stroke-width="12" fill="none"/><rect x="222" y="218" width="12" height="50" fill="#F7F0F1"/><rect x="180" y="268" width="96" height="14" rx="7" fill="#F7F0F1"/><path d="M310 40h120v80h-70l-30 26v-26h-20z" fill="#F2C14E"/><text x="370" y="95" font-family="Black Han Sans, Noto Sans KR, sans-serif" font-size="34" fill="#0C090B" text-anchor="middle">전략!</text></svg><h3><span class="n">3</span> 우리 모둠 전략 발표</h3><p>가장 기억에 남는 전략을 말해요</p></div></div>
+<aside>학생들이 함께 보는 화면입니다. 그림을 하나씩 가리키며 “1번, 2번, 3번” 순서로 규칙을 설명해 주세요. 예시 숫자는 설명용입니다.</aside>
+</section>
+<section id="w8" class="guide">
+<p class="eyebrow">8차시 · 웹앱 사용법</p>
+<h2>웹앱에서 이렇게 진행해요</h2>
+<div class="gcols"><img src="screenshots/final.jpg" alt="최종 결전 화면: 시상대와 피스 순위 막대, 결승 모둠 선택"><div class="gsteps"><ol><li>시상대와 순위 막대가 자동으로 나와요.</li><li>결승 모둠(생활동 상위 2모둠)을 확인하고 필요하면 바꿔요.</li><li><b>결승전 시작</b>: 네 자리 숫자 탐정으로 이동해요.</li><li>결승 승리 모둠에 피스 5개.</li></ol><p class="gtip">끝나면 모둠별 전략 발표와 시상으로 마무리해요.</p></div></div>
+<aside>웹앱(브레인 아일랜드)을 전자칠판에 띄우고 이 순서대로 진행하세요. 버튼 이름은 굵게 표시했습니다.</aside>
+</section>
+<section id="tips" class="light">
+<p class="eyebrow">선생님 운영 팁</p>
+<h2>수업 전에 준비할 것</h2>
+<div class="cols" style="gap:32px;flex:none">
+<div class="card" style="flex:1"><h3>웹앱 띄우기</h3><p>전자칠판에서 <a href="https://claude.ai/artifact/A1vAG8ZF4Bfmj2zvPYHkCC">브레인 아일랜드 웹앱</a>을 열고 ‘모둠 설정’에서 모둠 수와 이름을 정해요. 점수는 그 기기의 브라우저에 저장돼요.</p></div>
+<div class="card" style="flex:1"><h3>비밀 선택하기</h3><p>경매·신뢰·소수의 선택은 미니 화이트보드나 쪽지에 적어 동시에 공개한 뒤 선생님이 입력하면 빠르고 공정해요.</p></div>
+<div class="card" style="flex:1"><h3>준비물</h3><p>모둠별 미니 화이트보드와 보드마커, 하노이 연습용 종이 원판(선택), 성찰 활동지.</p></div>
+</div>
+<p class="mut" style="margin-top:48px">게임 출처·영감: 넷플릭스 「데블스 플랜: 데드 어게인」(시즌3). 공식 콘텐츠가 아니며, 게임 규칙은 초등 교실용으로 새로 만들었습니다.</p>
+<aside>같은 기기와 브라우저로 계속 진행해야 피스와 섬 지도가 이어집니다. 다른 컴퓨터로 옮기면 처음부터 시작하므로, 차시가 끝날 때 상단 점수판을 사진으로 남겨 두면 안전합니다. 모둠 설정에서 각 모둠의 피스를 직접 더하고 빼서 복원할 수 있습니다.</aside>
+</section>
+</div></div>
+<div id="toc" role="dialog" aria-label="차시 목록"><button data-go="0">게임 소개, 섬의 규칙, 웹앱 준비와 공통 운영</button><button data-go="10">1차시 숫자 탐정</button><button data-go="15">2차시 목표수 만들기</button><button data-go="20">3차시 마지막 돌</button><button data-go="25">4차시 비밀 경매</button><button data-go="30">5차시 신뢰의 저울</button><button data-go="35">6차시 하노이의 탑</button><button data-go="40">7차시 소수의 선택</button><button data-go="45">추가 매치 A 기억의 방</button><button data-go="50">추가 매치 B 모두의 금고</button><button data-go="55">추가 매치 C 선 긋기 땅따먹기</button><button data-go="60">8차시 최종 결전</button><button data-go="65">선생님 운영 팁</button></div>
+<div id="notes" role="dialog" aria-label="발표자 노트"></div>
+<div id="ui"><button id="prev" aria-label="이전">◀ 이전</button><span id="cnt"></span><button id="next" aria-label="다음">다음 ▶</button><button id="tocb">차시 목록</button><button id="noteb">노트(N)</button><button id="fsb">전체 화면(F)</button><a href="../" style="color:#f2c14e;padding:0 8px">웹앱 열기</a></div>
+<script>{
+const S=[...document.querySelectorAll('#deck>section')],N=S.length;let i=0;
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('deck').style.transform=`scale(${k})`};
+const go=n=>{i=Math.max(0,Math.min(N-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('cnt').textContent=`${i+1} / ${N}`;
+ const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'(노트 없음)';history.replaceState(null,'','#slide-'+(i+1))};
+const m=location.hash.match(/slide-(\d+)/);addEventListener('resize',fit);fit();go(m?+m[1]-1:0);
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+const tog=id=>document.getElementById(id).classList.toggle('show');
+document.getElementById('tocb').onclick=()=>tog('toc');document.getElementById('noteb').onclick=()=>tog('notes');
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};document.getElementById('fsb').onclick=fs;
+document.querySelectorAll('#toc [data-go]').forEach(b=>b.onclick=()=>{go(+b.dataset.go);tog('toc')});
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='n'||e.key==='N')tog('notes');else if(e.key==='f'||e.key==='F')fs()});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth/3?i+1:i-1)});
+let x0=null;addEventListener('touchstart',e=>{document.body.classList.add('touch');x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null});
+}</script></body></html>

@@ -235,7 +235,7 @@ const gm=id=>GM.find(g=>g.id===id);
 function home(){
  $('#view').innerHTML=`<section class="hero"><div><p class="tag" style="color:var(--gold)">데블스 플랜 시즌3에서 영감을 받은 교실판</p><h1>브레인<br><em>아일랜드</em></h1>
  <p>모둠끼리 머리를 맞대고 연합과 배신, 추리와 계산으로 겨루는 우리 반 두뇌 서바이벌. 매 차시 <b style="color:var(--red)">메인 매치</b>에서 <b style="color:var(--gold)">피스</b>를 모으고, 마지막 차시에 최종 결전을 치릅니다.</p>
- <div class="row"><a href="#g1"><button class="hot">1차시 시작하기</button></a><a href="#map"><button class="gold">섬 지도</button></a><a href="#teams"><button>모둠 설정</button></a></div></div>
+ <div class="row"><a href="#g1"><button class="hot">1차시 시작하기</button></a><a href="#map"><button class="gold">섬 지도</button></a><a href="#teams"><button>모둠 설정</button></a><a href="https://yuna123-tech.github.io/brain-island/slides/"><button>수업 슬라이드</button></a></div></div>
  <svg viewBox="0 0 400 260" aria-label="밤의 섬과 붉은 달, 피스 그림"><circle cx="300" cy="80" r="46" fill="#e3263a"/><circle cx="318" cy="70" r="40" fill="#0c090b"/><ellipse cx="200" cy="215" rx="185" ry="30" fill="#2a1c22"/><path d="M60 215q40-90 140-95t140 95z" fill="#3a2329"/><path d="M120 215q30-60 80-62t80 62z" fill="#4c2d35"/><rect x="170" y="150" width="56" height="40" fill="#191216"/><rect x="180" y="160" width="10" height="12" fill="#f2c14e"/><rect x="206" y="160" width="10" height="12" fill="#f2c14e"/><path d="M164 152l34-22 34 22z" fill="#e3263a"/>
  
  ${[[60,60,16],[120,30,9],[360,150,12],[90,130,10],[240,40,8]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) scale(${r/10})" d="M0-10l2.9 6 6.6.9-4.8 4.6 1.2 6.5L0 4.9l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#f2c14e"/>`).join('')}

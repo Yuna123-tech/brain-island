@@ -29,3 +29,4 @@
 
 ## 슬라이드
 - `slides/project/`는 Claude Slides 형식 원본입니다. 원본 덱은 Claude 아티팩트에도 있습니다(DEVLOG 참고).
+- 슬라이드를 고치면 `python3 slides/build_web_slides.py`로 `slides/index.html`(공유용 웹 버전)을 다시 만들고, PDF(`slides/brain-island-slides.pdf`)도 브라우저 인쇄(1920×1080, 여백 0, 배경 포함)로 다시 뽑으세요.
